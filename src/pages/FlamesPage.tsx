@@ -281,7 +281,7 @@ export const FlamesPage: React.FC<Props> = ({ onNavigate }) => {
       />
 
       {/* Header Section */}
-      <div className="text-center max-w-3xl mx-auto mb-10">
+      <div className="text-center max-w-5xl mx-auto mb-10">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200 shadow-2xs">
           <Flame className="w-3.5 h-3.5 text-amber-600 fill-amber-500" />
           <span>Nostalgic FLAMES Calculator &amp; FLAMES Game Online</span>
@@ -289,14 +289,7 @@ export const FlamesPage: React.FC<Props> = ({ onNavigate }) => {
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight font-display mb-3 text-balance">
           FLAMES Calculator: Free FLAMES Game &amp; Name Matching Online
         </h1>
-        <blockquote className="my-6 rounded-r-2xl border-l-4 border-rose-500 bg-rose-50/70 px-5 py-4 text-left">
-          <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-            <strong>Quick answer: </strong>A <strong>FLAMES calculator</strong>{' '}
-            turns two names into one of six results: Friends, Lovers, Affection, Marriage, Enemies or Siblings. It cancels the letters the two names share, one for one, counts what is left, then counts that number around{' '}
-            <strong>F-L-A-M-E-S</strong> until one letter stands. It is a game, not a prediction.
-          </p>
-        </blockquote>
-        <p className="text-sm sm:text-base text-slate-600 leading-relaxed text-balance">
+        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
           FLAMES is a classic name game that turns two names into one of six outcomes: Friends, Lovers, Affection, Marriage, Enemies or Siblings. Type both names and the calculator cancels the letters the two names share, one for one, then counts what is left and eliminates letters from F-L-A-M-E-S until one remains. The surviving letter is your result, a lighthearted read on the pair that you can download as a shareable card.
         </p>
       </div>
@@ -601,6 +594,15 @@ export const FlamesPage: React.FC<Props> = ({ onNavigate }) => {
           </div>
         )}
       </div>
+
+      {/* Quick answer: below the calculator so the tool sits above the fold */}
+      <blockquote className="mb-12 rounded-r-2xl border-l-4 border-rose-500 bg-rose-50/70 px-5 py-4 text-left">
+        <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+          <strong>Quick answer: </strong>A <strong>FLAMES calculator</strong>{' '}
+          turns two names into one of six results: Friends, Lovers, Affection, Marriage, Enemies or Siblings. It cancels the letters the two names share, one for one, counts what is left, then counts that number around{' '}
+          <strong>F-L-A-M-E-S</strong> until one letter stands. It is a game, not a prediction.
+        </p>
+      </blockquote>
 
       {/* Unique In-Depth Editorial Showcase & Guide Section */}
       <div className="mt-12 space-y-12 [&_p]:text-justify">
