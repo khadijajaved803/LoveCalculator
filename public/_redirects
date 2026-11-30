@@ -1,0 +1,32 @@
+# Cloudflare Pages redirects — converted from vercel.json (2026-11-30)
+# Keep in sync with vercel.json until Vercel is retired.
+/astrology/birth-chart-calculator/ /birth-chart-calculator/ 301
+/astrology/birth-chart-calculator /birth-chart-calculator/ 301
+/natal-chart-calculator/ /birth-chart-calculator/ 301
+/natal-chart-calculator /birth-chart-calculator/ 301
+/how-to-calculate-love-percentage/ /love-percentage-on-paper/ 301
+/how-to-calculate-love-percentage /love-percentage-on-paper/ 301
+/jathagam-porutham/ /porutham/ 301
+/jathagam-porutham /porutham/ 301
+/thirumana-porutham/ /porutham/ 301
+/thirumana-porutham /porutham/ 301
+/love-calculator-by-name/ /love-calculator/ 301
+/love-calculator-by-name /love-calculator/ 301
+/love-percentage-calculator/ /love-calculator/ 301
+/love-percentage-calculator /love-calculator/ 301
+/true-love-calculator/ /love-calculator/ 301
+/true-love-calculator /love-calculator/ 301
+/love-compatibility-calculator/ /love-calculator/ 301
+/love-compatibility-calculator /love-calculator/ 301
+/love-compatibility-by-date-of-birth/ /love-calculator-by-date-of-birth/ 301
+/love-compatibility-by-date-of-birth /love-calculator-by-date-of-birth/ 301
+/love-language-quiz/ /love-language-test/ 301
+/love-language-quiz /love-language-test/ 301
+/love-languages-test/ /love-language-test/ 301
+/love-languages-test /love-language-test/ 301
+/marriage-prediction/ /love-or-arranged-marriage-calculator/ 301
+/marriage-prediction /love-or-arranged-marriage-calculator/ 301
+/name-numerology/ /numerology/name-numerology/ 301
+/name-numerology /numerology/name-numerology/ 301
+/numerology/numerology-calculator/ /numerology-calculator/ 301
+/numerology/numerology-calculator /numerology-calculator/ 301
