@@ -21,11 +21,9 @@ import {
   Lightbulb,
   Heart,
   CheckCircle2,
-  BookOpen,
   Smile,
   Users,
   Gem,
-  Award,
   Calendar,
   ArrowRight,
 } from 'lucide-react';
@@ -217,39 +215,79 @@ export const FlamesPage: React.FC<Props> = ({ onNavigate }) => {
 
   const faqs = [
     {
-      question: 'What is the FLAMES full form and flames name game meaning?',
+      question: 'What is the full form of FLAMES?',
       answer:
-        'FLAMES stands for Friends, Lovers, Affection, Marriage, Enemies and Siblings. Each letter names one relationship the game can land on. The full form is the whole point of the game: the count decides which of the six words describes the pair, and the calculator shows the meaning beside the letter so the result is never just an initial.',
+        'The love test full form is Friends, Lovers, Affection, Marriage, Enemies and Siblings. Some people read A as Affectionate and S as Sister, but the counting is the same. In modern versions S sometimes means Soulmates instead of Siblings.',
     },
     {
-      question: 'How does the FLAMES calculator calculate the flames love calculator percentage?',
+      question: 'What is the FLAMES game and how does it work?',
       answer:
-        'There is no percentage number. The flames calculator percentage people ask about is the affinity reading the result card gives you: the letter\'s meaning, suggestion and tip. The calculator counts the uncancelled letters from both names, applies cyclic elimination across F-L-A-M-E-S, then shows the full working, every cancelled letter, the remaining count and each elimination round, so you can see exactly how the result was reached.',
+        'FLAMES is the school notebook game. Two names go in, their shared letters are struck out, and the leftover count walks round F-L-A-M-E-S until a single letter survives. That letter is the result. The game takes about a minute on paper and one second online.',
     },
     {
-      question: 'Should I enter my flames real name or a nickname in the FLAMES calculator?',
+      question: 'Is the FLAMES calculator accurate?',
       answer:
-        'Use the name people actually call you by. A legal first name and a nickname can give different counts, and both are fair to try, because the game runs on whatever names you type. The game has no official rulebook, so the name you actually go by is the honest choice, and a nickname is a fair second test. Neither is more correct than the other.',
+        'No. FLAMES is a paper game, not a test, so it cannot predict a real relationship or tell you how someone feels. Only a real conversation can do that. A flames calculator love result is the one most people hope for, and it is still fun to share even when you know it is only letters.',
     },
     {
-      question: 'How does letter cancellation work in the FLAMES name calculator?',
+      question: 'What does A stand for in FLAMES?',
       answer:
-        'Common letters between the two names are struck out on a strict 1-to-1 basis. If one name has two As and the other has one A, only one A is cancelled from each name. The letters left over are counted together, and that total, N, is used in the modular countdown across the six letters.',
+        'A stands for Affection: warmth and care that is more than friendship but not quite love. Some versions say Affectionate, Adore or Admiration. The letter is the same and the counting is the same.',
     },
     {
-      question: 'Can you calculate love flames by date of birth?',
+      question: 'What does S stand for, Siblings or Soulmates?',
       answer:
-        'The original FLAMES game is strictly a name game: it counts letters, never birth dates. To check love flames by date of birth, use the companion Date of Birth Love Calculator, which reads the two birth dates instead. Comparing the FLAMES letter with a birth-date reading gives you two different lenses on the same pair, one from the names and one from the dates.',
+        'In the classic 1990s game S stands for Siblings, a brother-and-sister bond. Modern versions often read it as Soulmates instead. This calculator uses Siblings.',
     },
     {
-      question: 'What does flames name compatibility say about "Enemies" or "Siblings"?',
+      question: 'Should I use first names or full names?',
       answer:
-        'FLAMES is a lighthearted game, and neither word means what it sounds like. An Enemies result usually means spirited banter, playful friction or stubborn pride, the kind of friction that keeps two people talking. A Siblings result means fierce protective loyalty and unconditional support, the way family looks out for each other. Neither is a warning about the real relationship.',
+        'First names are enough, and that is how most people play it. Full names, nicknames or middle names change the letter count, so they can change the result. Pick one style and use it for both people.',
     },
     {
-      question: 'Why is CalculateLove’s online FLAMES calculator better than other sites?',
+      question: 'What happens if both names cancel out?',
       answer:
-        'Most FLAMES sites show you a letter and stop there. This calculator shows the whole working: every cancelled letter, the remaining count and each elimination round, so you can check the result yourself. It also gives you a shareable certificate card with the meaning, suggestion and tip, and a result chart that lets you look up any count from 1 to 30 without counting at all.',
+        'Identical names, or anagrams like Amit and Mati, cancel out completely. With a count of zero the paper game cannot start. Add a surname or a middle name to one or both names and play again. On this calculator a count of 0 is treated as 6, which lands on Marriage.',
+    },
+    {
+      question: 'Does the order of names matter?',
+      answer:
+        'No. Crossing out works the same both ways, so the total left over is the same whichever name you write first. Swapping the names never changes the result.',
+    },
+    {
+      question: 'Can I use nicknames?',
+      answer:
+        'Yes. The game only looks at letters, so a nickname or a pet name works just as well as a full name. It will usually give a different answer, because the spelling is different.',
+    },
+    {
+      question: 'How to check FLAMES between two names?',
+      answer:
+        'Type both names into the calculator above and press Calculate FLAMES. That is how to find out your result in one second. The result appears at once, with the count and the elimination shown. You can also check it by hand with the steps above.',
+    },
+    {
+      question: 'Can FLAMES give a love percentage?',
+      answer:
+        'No. FLAMES gives one of six words, never a number. A love test percentage comes from a different game, the TRUE LOVE count, or from a love meter that turns two names into a score. This page gives the FLAMES letter only.',
+    },
+    {
+      question: 'Is the FLAMES calculator free to play online?',
+      answer:
+        'Yes, and it costs nothing. There is no signup and no download, and the calculation runs in your browser. Your names are never sent to a server or stored anywhere. You can also find FLAMES apps on Google Play, but this page needs nothing installed.',
+    },
+    {
+      question: 'Are the names I enter saved?',
+      answer:
+        'No. Nothing you type leaves your browser: the counting happens on your own device, and this page stores no names. Closing the page clears everything.',
+    },
+    {
+      question: 'Is FLAMES the same as a love calculator?',
+      answer:
+        'No. A love calculator turns two names into a percentage score, while FLAMES turns them into one of six words. The two answers come from different counts, so they do not have to agree. Neither game knows anything about the two people behind the names.',
+    },
+    {
+      question: 'What is the game where a name decides your future?',
+      answer:
+        'That game is FLAMES: you take a person\'s name and a second name, and the count determines which of six futures the letters point to. It is the same game this page plays.',
     },
   ];
 
@@ -258,7 +296,7 @@ export const FlamesPage: React.FC<Props> = ({ onNavigate }) => {
     '@type': 'WebApplication',
     'name': 'FLAMES Calculator: FLAMES Game Online',
     'url': 'https://calculatelove.online/flames-calculator/',
-    'description': 'Play the authentic FLAMES calculator and FLAMES game online. Free flames name game with step-by-step letter elimination, flames love calculator percentage, and downloadable certificate cards.',
+    'description': 'Flames calculator by name: cross out shared letters, count what is left and land on one of six results.',
     'applicationCategory': 'EntertainmentApplication',
     'operatingSystem': 'All',
   };
@@ -266,8 +304,8 @@ export const FlamesPage: React.FC<Props> = ({ onNavigate }) => {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
       <SEOHead
-        title="FLAMES Calculator Online | FLAMES Game by Name"
-        description="Play the FLAMES calculator and FLAMES game online. Free flames name game with 1-on-1 letter cancellation, FLAMES full form and instant result cards."
+        title="Flames Calculator by Name: Free Love Test and Percentage"
+        description="Flames calculator by name: cross out shared letters, count what is left and land on one of six results."
         canonicalPath="/flames-calculator/"
         schemaJson={schemaJson}
       />
@@ -287,10 +325,10 @@ export const FlamesPage: React.FC<Props> = ({ onNavigate }) => {
           <span>Nostalgic FLAMES Calculator &amp; FLAMES Game Online</span>
         </div>
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight font-display mb-3 text-balance">
-          FLAMES Calculator: Free FLAMES Game &amp; Name Matching Online
+          FLAMES Calculator: Free FLAMES Game by Name Online
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-          FLAMES is a classic name game that turns two names into one of six outcomes: Friends, Lovers, Affection, Marriage, Enemies or Siblings. Type both names and the calculator cancels the letters the two names share, one for one, then counts what is left and eliminates letters from F-L-A-M-E-S until one remains. The surviving letter is your result, a lighthearted read on the pair that you can download as a shareable card.
+          A flames calculator takes two names, strikes out the letters they share, counts what is left and counts round F-L-A-M-E-S until one letter survives. That letter names the relationship: Friends, Love, Affection, Marriage, Enemies or Siblings. It is the same game Indian schoolchildren played on the last page of their notebooks, now done in one second. Type two names below and the result appears at once, with every step shown.
         </p>
       </div>
 
@@ -557,7 +595,7 @@ export const FlamesPage: React.FC<Props> = ({ onNavigate }) => {
                 <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-amber-50 to-rose-50/50 border border-amber-200/80 shadow-xs space-y-2.5">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900 uppercase tracking-wider">
                     <Sparkles className="w-4 h-4 text-amber-600 fill-amber-500 shrink-0" />
-                    <span>FLAMES Love Calculator Percentage &amp; Relationship Insights</span>
+                    <span>FLAMES Result &amp; Relationship Insights</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">
                     {result.hinglishSuggestion}
@@ -598,64 +636,31 @@ export const FlamesPage: React.FC<Props> = ({ onNavigate }) => {
       {/* Quick answer: below the calculator so the tool sits above the fold */}
       <blockquote className="mb-12 rounded-r-2xl border-l-4 border-rose-500 bg-rose-50/70 px-5 py-4 text-left">
         <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-          <strong>Quick answer: </strong>A <strong>FLAMES calculator</strong>{' '}
-          turns two names into one of six results: Friends, Lovers, Affection, Marriage, Enemies or Siblings. It cancels the letters the two names share, one for one, counts what is left, then counts that number around{' '}
-          <strong>F-L-A-M-E-S</strong> until one letter stands. It is a game, not a prediction.
+          The calculator sits at the top of this page: type two names and your result appears at once.{' '}
+          <a href="#how-flames-calculator-works" className="text-rose-600 hover:underline font-semibold">
+            See how the counting works
+          </a>
+          {' '}if you want the method explained first.
         </p>
       </blockquote>
 
       {/* Unique In-Depth Editorial Showcase & Guide Section */}
       <div className="mt-12 space-y-12 [&_p]:text-justify">
-        {/* Featured Editorial Banner with Generated Image */}
-        <div className="rounded-3xl overflow-hidden border border-amber-200 bg-slate-900 text-white shadow-lg relative">
-          <div className="grid grid-cols-1 md:grid-cols-2 items-center">
-            <div className="p-8 sm:p-10 space-y-4">
-              <span className="text-xs uppercase tracking-widest text-amber-300 font-semibold flex items-center gap-1.5">
-                <BookOpen className="w-3.5 h-3.5 text-amber-300" />
-                <span>The Legendary Back-Page Notebook Game</span>
-              </span>
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold font-display leading-tight text-white">
-                FLAMES Calculator &amp; FLAMES Game Online: Relive School Romance
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Remember tearing out the last page of your rough notebook during boring math lectures to test your crush&apos;s name? The <strong>FLAMES game</strong> has entertained generations of students across India, turning simple letter cancellation into a rite of passage and a playground suspense: what will the two names turn out to be?
-              </p>
-              <div className="pt-2 flex flex-wrap gap-2 text-xs">
-                <span className="px-3 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">
-                  ✓ Friends, Lovers, Affection
-                </span>
-                <span className="px-3 py-1 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/30">
-                  ✓ Marriage, Enemies, Siblings
-                </span>
-                <span className="px-3 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30">
-                  ✓ 1-on-1 Strike-Out Verification
-                </span>
-              </div>
-            </div>
-            <div className="h-64 md:h-full aspect-4/3 overflow-hidden bg-slate-950 flex items-center justify-center">
-              <img
-                src={flamesImage}
-                alt="Nostalgic school notebook open with pen doodles hearts and hand-drawn FLAMES game letters"
-                className="w-full h-full object-cover opacity-90 transition-transform duration-500 hover:scale-105"
-                loading="lazy"
-                referrerPolicy="no-referrer"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Section 1: The 6 Letters of FLAMES Explained */}
+        {/* Section 1: What is FLAMES? */}
         <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
               <span>The Six Destinies</span>
             </div>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
-              FLAMES Full Form: What Each Letter in F-L-A-M-E-S Truly Signifies
+            <h2 id="what-is-flames" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              What is FLAMES?
             </h2>
             <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-              Each letter in the <strong>FLAMES full form</strong> stands for one relationship. F is Friends, L is Lovers, A is Affection, M is Marriage, E is Enemies and S is Siblings. The game hands you one of these six, depending on how many letters survive the name matching. Some classrooms read A as Admiration and S as Sisters, which are local variants, and the calculator on this page uses the Affection and Siblings reading. The full form sits beside your result, so the letter you land on never stays a mystery.
+              FLAMES is a name game. You write two names, cross out the letters both names share, count what is left and count round the six letters F-L-A-M-E-S until one remains. The surviving letter is your answer.
+            </p>
+            <p className="text-sm text-slate-600 mt-3 leading-relaxed">
+              A flames calculator is simply the online version of that game: it does the crossing out and the counting for you. Three of the six results are romantic, Lovers, Affection and Marriage, and the other three are Friends, Enemies and Siblings.
             </p>
           </div>
 
@@ -663,104 +668,93 @@ export const FlamesPage: React.FC<Props> = ({ onNavigate }) => {
             <div className="p-5 rounded-2xl bg-amber-50/50 border border-amber-200/80 space-y-2">
               <div className="flex items-center gap-2">
                 <span className="w-8 h-8 rounded-full bg-amber-600 text-white font-black text-sm flex items-center justify-center">F</span>
-                <h3 className="font-bold text-sm text-slate-900">Friends (Dosti)</h3>
+                <h3 className="font-bold text-sm text-slate-900">Friends</h3>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                The most resilient of all bonds. Zero pressure, pure laughter, comfortable silences, and an unshakable vault for life&apos;s deepest secrets.
+                Friends means an easy, loyal bond with no romance in it. Plenty of love stories start here, so it is a good result even when it is not the one you hoped for.
               </p>
             </div>
 
             <div className="p-5 rounded-2xl bg-rose-50/50 border border-rose-200/80 space-y-2">
               <div className="flex items-center gap-2">
                 <span className="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-sm flex items-center justify-center">L</span>
-                <h3 className="font-bold text-sm text-slate-900">Lovers (Pyaar)</h3>
+                <h3 className="font-bold text-sm text-slate-900">Lovers</h3>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Magnetic attraction, electric butterflies, and intense romantic yearning. You cannot stop thinking about each other from morning to night.
+                Lovers is the result most people play for: a romantic love match. It is also the rarest result, which is part of why it feels special.
               </p>
             </div>
 
             <div className="p-5 rounded-2xl bg-pink-50/50 border border-pink-200/80 space-y-2">
               <div className="flex items-center gap-2">
                 <span className="w-8 h-8 rounded-full bg-pink-600 text-white font-black text-sm flex items-center justify-center">A</span>
-                <h3 className="font-bold text-sm text-slate-900">Affection (Sneha)</h3>
+                <h3 className="font-bold text-sm text-slate-900">Affection</h3>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Gentle emotional tenderness, warmth, and care without demanding expectations. A soothing connection that calms life&apos;s daily anxieties.
+                Affection is warmth and care that has not become a relationship yet. It is more than friendship and less than love, and it survives distance well.
               </p>
             </div>
 
             <div className="p-5 rounded-2xl bg-purple-50/50 border border-purple-200/80 space-y-2">
               <div className="flex items-center gap-2">
                 <span className="w-8 h-8 rounded-full bg-purple-600 text-white font-black text-sm flex items-center justify-center">M</span>
-                <h3 className="font-bold text-sm text-slate-900">Marriage (Shaadi)</h3>
+                <h3 className="font-bold text-sm text-slate-900">Marriage</h3>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                The ultimate long-term companion jackpot. Complete compatibility in future dreams, domestic harmony, and building a blessed life together.
+                Marriage is the long-term result, the one that gets the loudest reaction in a classroom. It says the letters point to a future together, not that a wedding is booked.
               </p>
             </div>
 
             <div className="p-5 rounded-2xl bg-red-50/50 border border-red-200/80 space-y-2">
               <div className="flex items-center gap-2">
                 <span className="w-8 h-8 rounded-full bg-red-600 text-white font-black text-sm flex items-center justify-center">E</span>
-                <h3 className="font-bold text-sm text-slate-900">Enemies (Nok-Jhok)</h3>
+                <h3 className="font-bold text-sm text-slate-900">Enemies</h3>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Fiery banter and clashing egos. It sounds dramatic, but in this game Enemies usually means spirited teasing and stubborn pride, the kind of friction that keeps two people talking.
+                Enemies means playful rivalry, two strong personalities who argue a lot. It is the most common result, so do not panic if it lands here.
               </p>
             </div>
 
             <div className="p-5 rounded-2xl bg-indigo-50/50 border border-indigo-200/80 space-y-2">
               <div className="flex items-center gap-2">
                 <span className="w-8 h-8 rounded-full bg-indigo-600 text-white font-black text-sm flex items-center justify-center">S</span>
-                <h3 className="font-bold text-sm text-slate-900">Siblings (Parivaar)</h3>
+                <h3 className="font-bold text-sm text-slate-900">Siblings</h3>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Fierce protective loyalty and playful childhood teasing. A bond rooted in looking out for one another against the rest of the world.
+                Siblings means a brother-and-sister bond: teasing, loyalty and no romance. It is the result nobody wants from a crush, and the second rarest after Lovers.
               </p>
             </div>
           </div>
+
+          <p className="text-sm text-slate-600 leading-relaxed max-w-3xl">
+            The words behind the letters vary from school to school. Some read A as Affectionate and S as Sister, and in the Philippines the game is often played as Friends, Lovers, Anger, Marriage, Engagement and Soulmates. In Hindi the six results are दोस्त, प्रेमी, लगाव, शादी, दुश्मन and भाई-बहन. The counting stays the same everywhere; only the words change.
+          </p>
         </section>
 
-        {/* Section 2: The Mathematics Behind Circular Elimination */}
+        {/* Section 2: How the flames calculator works */}
         <section className="bg-gradient-to-br from-slate-900 via-amber-950 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-lg space-y-6">
           <div className="max-w-3xl">
             <span className="text-xs uppercase tracking-widest text-amber-300 font-semibold block mb-2">
-              Combinatorial Mathematics
+              Step by Step
             </span>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold font-display">
-              How the FLAMES Calculator Works: Combinatorial Circular Elimination &amp; Name Matching
+            <h2 id="how-flames-calculator-works" className="text-xl sm:text-2xl md:text-3xl font-extrabold font-display">
+              How the flames calculator works
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
-              Behind the classroom fun sits a real piece of mathematics: a counting-out elimination closely related to the famous <strong>Josephus Problem</strong>. Here is how the calculator turns two names into one letter, and the section below tells the story of the 1st-century historian the problem is named after.
+              Flames calculator results depend only on how many letters are left, not on which letters they are. Two pairs of names with the same count always get the same word. That is why the whole game fits in one chart, which you will find below.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+              Here is how to find FLAMES between two names. Here is how to do it on paper, step by step.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
-            <div className="p-5 rounded-2xl bg-white/10 border border-white/10 backdrop-blur-sm space-y-2">
-              <span className="text-xs font-bold text-amber-300 uppercase tracking-wider block">Step 1: Clean &amp; Sanitize</span>
-              <h3 className="font-bold text-base text-white">Character Normalization</h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                All spaces, special symbols, and capital letters are stripped away. Both names are converted to lowercase letters, so the matching treats both names the same way.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white/10 border border-white/10 backdrop-blur-sm space-y-2">
-              <span className="text-xs font-bold text-rose-300 uppercase tracking-wider block">Step 2: 1-on-1 Cancellation</span>
-              <h3 className="font-bold text-base text-white">Symmetric Strike-Out</h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                If Name 1 has two &apos;a&apos;s and Name 2 has one &apos;a&apos;, only one &apos;a&apos; from each is cancelled. The letters left over are counted together, and that total is the count, <strong>N</strong>, the number the whole game turns on.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white/10 border border-white/10 backdrop-blur-sm space-y-2">
-              <span className="text-xs font-bold text-purple-300 uppercase tracking-wider block">Step 3: Cyclic Countdown</span>
-              <h3 className="font-bold text-base text-white">Modular Elimination</h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                Starting from F, the count advances by <strong>N</strong>. The letter landed on is removed, and counting resumes from the next letter, until one survivor remains. That survivor is your result.
-              </p>
-            </div>
-          </div>
+          <ol className="max-w-3xl list-decimal space-y-3 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <li>Write both names in small letters, leaving out spaces, dots and hyphens.</li>
+            <li>Strike out every letter the two names share, one for one. If one name has two Ns and the other has one, only one N is struck.</li>
+            <li>Count the letters left in both names and add them together. That number is the count.</li>
+            <li>Write F-L-A-M-E-S and count that many places round it, starting at F. Cross out the letter you land on.</li>
+            <li>Start the next count on the letter after the one you crossed out, skipping crossed-out letters. Repeat until one letter is left: that letter is your result.</li>
+          </ol>
         </section>
 
         {/* Section 2b: Worked Example: How to Calculate FLAMES */}
@@ -780,25 +774,11 @@ export const FlamesPage: React.FC<Props> = ({ onNavigate }) => {
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
               <span>Worked Example</span>
             </div>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
-              How to Calculate FLAMES Between Two Names
+            <h2 id="worked-example-liam-emma" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Worked example: Liam and Emma
             </h2>
             <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-              The FLAMES game is the paper-and-pen cousin of a{' '}
-              <a
-                href="/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                love calculator
-              </a>
-              {' '}, and it asks whether two names go together, but it answers with a letter instead of a number. Checking love flames by name takes about a minute and needs nothing but the two first names: no birth dates, no signs, and no flames calculator app to install.
-            </p>
-            <p className="text-sm text-slate-600 mt-3 leading-relaxed">
-              Here is how to calculate love flames on paper. Write the two names side by side and cross out the letters they share, one for one, then count what is left. Take Liam and Emma. The letter A appears in both names, so one A is crossed out from each; the letter M appears once in Liam and twice in Emma, so one M is crossed out from each. Four letters stay behind, L and I from Liam, E and M from Emma, and that count, 4, is the number the whole game turns on.
+              Liam and Emma share the letters A and M, so 4 letters are left. Counting 4 round F-L-A-M-E-S strikes M, then L, then F, then A, then S, leaving E. Liam and Emma land on Enemies.
             </p>
             <div className="mt-4 p-4 bg-slate-50 rounded-xl font-mono text-xs text-slate-700 leading-relaxed space-y-1 border border-slate-100">
               <div>Liam + Emma</div>
@@ -808,35 +788,10 @@ export const FlamesPage: React.FC<Props> = ({ onNavigate }) => {
               <div>Letter left standing: <span className="font-bold text-rose-600">E, Enemies</span></div>
             </div>
             <p className="text-sm text-slate-600 mt-4 leading-relaxed">
-              Counting 4 around the letters strikes out M first, then L, F, A and S, and E is the letter left standing, so Liam and Emma land on Enemies. That sounds harsher than it is: in this game Enemies usually means spirited banter and stubborn pride, the kind of friction that keeps two people talking, and the FAQ below explains why it is rarely a real warning. If the letter had come out Lovers instead, the{' '}
-              <a
-                href="/crush-calculator/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/crush-calculator/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                crush calculator
-              </a>
-              {' '}is the next playful check, reading the same two names for crush chemistry rather than letter counts.
+              Two more pairs show how the count decides everything. Aditi and Rohan share only A, leaving 8 letters, and 8 lands on Affection. Rahul and Priya share R and A, leaving 6 letters, and 6 lands on Marriage. Famous pairs follow the same rule: Romeo and Juliet leave 9 letters and land on Enemies, while Jack and Rose leave 8 and land on Affection.
             </p>
             <p className="text-sm text-slate-600 mt-3 leading-relaxed">
-              The flames calculator percentage people ask about is the affinity reading that comes with the letter: the meaning, the suggestion and the tip on the result card, not a second score hiding behind it. There is no separate flames percentage to chase. The game gives you one letter and the count that produced it, so the strength of the match is visible in the working rather than in a number. No flames percentage calculator can give you a second score, because the game has only one number: the count. That is also what makes a flames calculator love test different from a flames love meter: the game measures how two names line up on paper, not how two people actually feel.
-            </p>
-            <p className="text-sm text-slate-600 mt-3 leading-relaxed">
-              Think of it as a flames love test, not a verdict. A real flames calculator shows its working, the cancelled letters, the count and every round, so you can check the result yourself instead of taking it on trust. The calculator above generates the letter, the working and the shareable card in one go, free, in the browser, no sign-up. Use it whenever you want a quick, playful read on two names, or try{' '}
-              <a
-                href="/name-compatibility/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/name-compatibility/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                name compatibility
-              </a>
-              {' '}for a different lens on the same two names, one that reads sound and spelling patterns instead of shared letters.
+              That is the whole method a flames calculator follows, and it never changes.
             </p>
           </div>
         </section>
@@ -848,11 +803,11 @@ export const FlamesPage: React.FC<Props> = ({ onNavigate }) => {
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
               <span>Look It Up</span>
             </div>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
-              The FLAMES Result Chart: Which Count Gives Which Letter
+            <h2 id="flames-result-chart" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              FLAMES result chart: every count from 1 to 30
             </h2>
             <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-              The <strong>flames calculator</strong> does the counting for you, but you can also look the answer up. The result depends on one number only: how many letters are left after the shared ones are crossed out. Count your leftover letters, find the number below, and you have the result without counting around the word at all.
+              FLAMES is a compatibility game, so the answer depends only on the count and the whole game fits in one table. Find your count below and read across. The pattern repeats every 60 counts, and 60 is the smallest repeat: counts 61 to 90 give the same results as counts 1 to 30.
             </p>
           </div>
           <div className="overflow-x-auto">
@@ -881,75 +836,93 @@ export const FlamesPage: React.FC<Props> = ({ onNavigate }) => {
               What the Chart Shows
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Count the table and one pattern jumps out. Enemies turns up 8 times in the first 30 counts, more than any other letter, and Lovers turns up only twice. Friends turns up 7 times, Affection 6, Marriage 4, and Siblings 3. That is not a judgment on your names. It is just how the counting falls: the elimination lands on some letters more often than others.
+              Enemies is the most common result, landing on 8 of the 30 counts, while Lovers is the rarest, landing on only 2. Siblings is almost as rare: between 2 and 20 letters left, no count ends on S at all. The first cut depends only on the count modulo 6, since the ring has six letters.
             </p>
             <h4 className="text-base sm:text-lg font-extrabold text-slate-900 font-display">
               The Pattern Repeats Every 60 Counts
             </h4>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Here is the part no other FLAMES page tells you. The pattern does not run on forever. It repeats every 60 counts: count 61 gives the same letter as count 1, count 62 the same as count 2, and so on. The reason is simple arithmetic. As the letters are struck out, the circle shrinks through 6, 5, 4, 3 and 2 letters, and 60 is the smallest number that divides evenly by all of them. Add 60 to any count and every round lands on the same letter, so the whole game, for any two names, lives inside one 60-count cycle.
+              The pattern repeats every 60 counts, and 60 is the smallest repeat: counts 61 to 90 give the same results as counts 1 to 30. As the letters are struck out, the circle shrinks through 6, 5, 4, 3 and 2 letters, and 60 is the smallest number that divides evenly by all of them. Add 60 to any count and every round lands on the same letter, so the whole game, for any two names, lives inside one 60-count cycle.
             </p>
           </div>
         </section>
 
-        {/* Section 2d: FLAMES and the Josephus Problem */}
-        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-4">
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-              <span>Two Thousand Years Old</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
-              FLAMES and the Josephus Problem: A Counting Game From the 1st Century
-            </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              FLAMES is not the first counting-out game. It is the newest version of one. The method, count around a circle and strike out every Nth item until one is left, is called the <strong>Josephus Problem</strong>, and it is named after Flavius Josephus, a Jewish historian of the 1st century. In his account of the siege of Yodfat in 67 CE, Josephus wrote that he and 40 soldiers were trapped in a cave by Roman troops and agreed to draw lots rather than be captured. They stood in a circle and counted, and Josephus and one other man were the last two left. The two surrendered. The story is told in Book 3 of his history, The Jewish War.
-            </p>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              The circle-and-count idea did not stay in that cave. In 1612, the French mathematician Claude Gaspard Bachet described the same counting game with 41 men and a step of three, and worked out that the safe places were the 16th and the 31st. It became a puzzle mathematicians still teach, and the counting rhyme children use to pick who is it, eeny, meeny, miny, moe, works the same way: count around, strike one out, keep going. FLAMES is that game with six letters instead of 41 men. The count is the leftover letters, the circle is F-L-A-M-E-S, and the last letter standing is the survivor. The game in your notebook is two thousand years old, even if the letters are new.
-            </p>
-          </div>
-        </section>
-
-        {/* Section 3: FLAMES Real Name vs Nicknames & Name Generator */}
+        {/* Section 3: The flames calculator by name */}
         <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-4">
           <div className="flex items-center gap-2 text-xs font-bold text-rose-700 uppercase tracking-wider">
             <Users className="w-4 h-4 text-rose-600" />
             <span>Name Rules &amp; Tips</span>
           </div>
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display">
-            FLAMES Real Name vs. Nicknames: How to Play the FLAMES Name Game
+          <h2 id="flames-calculator-by-name" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display">
+            The flames calculator by name
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Should you enter your real name or a playful nickname into the <strong>flames calculator</strong>? In Indian school classrooms and college canteens, friends tested both, formal names and pet nicknames, to see if the result changed. It can, because a nickname changes the letters, and the letters decide the count. Try both and compare, but treat the full name as the main result and the nickname as the fun second test.
+            FLAMES is a name game, nothing more. No date of birth, no kundli and no questionnaire goes into it. It works only from the spelling of the two names you type, which is also why the same pair always gives the same letter.
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-            <div className="p-4 rounded-2xl bg-rose-50/40 border border-rose-100 space-y-1.5">
-              <h3 className="text-xs font-bold text-rose-950 uppercase tracking-wide">Using Your FLAMES Real Name</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Entering full, official names gives a stable, reproducible result. This is the one to use when you want the standard answer, the one you would have written in the notebook.
-              </p>
-            </div>
-            <div className="p-4 rounded-2xl bg-amber-50/40 border border-amber-100 space-y-1.5">
-              <h3 className="text-xs font-bold text-amber-950 uppercase tracking-wide">Testing Pet Names &amp; Nicknames</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Shortened nicknames (like Sonu, Chintu, or Priya) change the uncancelled letter count N, so the result can come out different. That is the fun of it, not a flaw: a nickname is a different pair of names.
-              </p>
-            </div>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Use first names, the way the game was played on paper. Full names still work, but longer names share more letters, so the count changes and the result often changes too. The only rule that matters is consistency: use the same kind of name for both people, because comparing a nickname against a full legal name compares two different things.
+          </p>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Priya and Priya Sharma are two different inputs, and the game has no way of knowing they are the same person. Nicknames work the same way: Priyanka and Pri are two different spellings, so they usually land on different results. Small changes matter too: Priya and Pria can land on different letters, which is the fastest proof that spelling, not feeling, decides the answer.
+          </p>
+        </section>
+
+        {/* Flames calculator percentage: the honest answer */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-4">
+          <div className="max-w-3xl space-y-4">
+            <h2 id="flames-percentage" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Flames calculator percentage: the honest answer
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Classic FLAMES gives no percentage. It gives one letter, and there is no number out of 100 at the end of the game. If a site shows a percentage next to a FLAMES result, that number comes from a different game, not from FLAMES.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The percentage most sites use comes from the TRUE LOVE counting game. You write TRUE LOVE under both names, count how many times each of those letters appears, and add neighbouring digits pair by pair until two digits are left. John and Jane, for example, reduce to 61 percent. That is a love percentage game with its own rules, and it has nothing to do with the FLAMES count.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              If you want a percentage from two names, try the{' '}
+              <a
+                href="/love-calculator/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/love-calculator/');
+                }}
+                className="text-rose-600 hover:underline font-semibold"
+              >
+                love calculator by name
+              </a>. It turns the same two names into a score out of 100, while FLAMES turns them into one of six words. Both are games, and neither measures a real relationship.
+            </p>
           </div>
         </section>
 
-        {/* Section 4: Love FLAMES by Date of Birth vs. FLAMES Name Matching */}
+        {/* Section 4: Love FLAMES by date of birth */}
         <section className="bg-gradient-to-br from-amber-50/40 via-white to-rose-50/30 rounded-3xl border border-amber-200/90 p-6 sm:p-10 shadow-sm space-y-4">
           <div className="flex items-center gap-2 text-xs font-bold text-amber-800 uppercase tracking-wider">
             <Calendar className="w-4 h-4 text-amber-600" />
             <span>Alternative Compatibility Methods</span>
           </div>
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display">
-            Love FLAMES by Date of Birth vs. FLAMES Calculator by Name
+          <h2 id="love-flames-by-date-of-birth" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display">
+            Love FLAMES by date of birth
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Many people look for <strong>love flames by date of birth</strong>. The traditional FLAMES game is strictly a name game, a formula based on character cancellation, and it never looks at a birth date. If you want a birth-date reading as well, the Date of Birth Love Calculator reads the two birth dates, and the two results together give you a fuller picture than either one alone.
+            Classic FLAMES cannot use a birth date. The method counts letters, and there is nothing in it that could consume a number, so a birthday changes nothing. If a site asks for a date of birth and calls the result FLAMES, it is playing a different game with the same name.
+          </p>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Date-of-birth versions work with digits instead of letters. Write both birth dates as digits, cross out the digits both dates share, count what is left and count through F-L-A-M-E-S the same way. For example, 14 02 1998 and 26 01 2000 leave 10 digits, which lands on Lovers. Some versions instead add the digits of each date down to one number and match it to a letter.
+          </p>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Birth dates belong to astrology, not to FLAMES. If you want a reading from two birth dates, try the{' '}
+            <a
+              href="/love-calculator-by-date-of-birth/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/love-calculator-by-date-of-birth/');
+              }}
+              className="text-rose-600 hover:underline font-semibold"
+            >
+              date of birth calculator
+            </a>
+            {' '}instead. It works from the dates themselves, which FLAMES never does.
           </p>
           <div className="p-4 rounded-2xl bg-white border border-amber-200/80 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="space-y-1">
@@ -974,7 +947,157 @@ export const FlamesPage: React.FC<Props> = ({ onNavigate }) => {
           </div>
         </section>
 
-        {/* Section 4b: Twin Flame Calculator vs the FLAMES Game */}
+        {/* Is FLAMES accurate? */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-4">
+          <div className="max-w-3xl space-y-4">
+            <h2 id="is-flames-accurate" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Is FLAMES accurate?
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              FLAMES is a real game and a fake test. The arithmetic is genuine: the procedure is fixed, the same two names always give the same result, and you can redo it on paper and land on the same letter. What it cannot do is tell you anything about two people, because it reads the spelling of two names and nothing else.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The psychology behind the game is simple: people look for patterns, and a name game gives them one to talk about. A result becomes a reason to message a crush or laugh with friends, and that reaction is the real point. No true love test can measure real love, because letters carry no information about compatibility or how two people treat each other.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Three tips to improve relationship harmony after any result: talk to the person instead of trusting the letters, treat an Enemies result as a joke rather than a verdict, and never let a game decide a real conversation. Real relationship harmony comes from how two people talk and listen, not from a count.
+            </p>
+          </div>
+        </section>
+
+        {/* FLAMES rules and why other sites disagree */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-4">
+          <div className="max-w-3xl space-y-4">
+            <h2 id="flames-rules-variations" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              FLAMES rules and why other sites disagree
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              FLAMES has no official rulebook, so different schools play it a little differently. Three rule changes explain nearly every disagreement between sites. None of them is wrong; they are just different games, so agree on the rules before you start. ROHAN and LENNA show it best: one-for-one crossing out gives Marriage, and every-copy crossing out gives Friends.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                <caption className="sr-only">Crossing-out rule, the ROHAN and LENNA result, and the FLAMES letter it gives</caption>
+                <thead>
+                  <tr className="bg-slate-900 text-white">
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Crossing-out rule</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">ROHAN and LENNA</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-slate-100 bg-white">
+                    <td className="px-4 py-2 text-slate-700">One for one</td>
+                    <td className="px-4 py-2 font-mono text-slate-700">6 letters left</td>
+                    <td className="px-4 py-2 font-bold text-rose-600">Marriage</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Every copy</td>
+                    <td className="px-4 py-2 font-mono text-slate-700">5 letters left</td>
+                    <td className="px-4 py-2 font-bold text-rose-600">Friends</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The most common slip on paper is restarting each count at F. Always start the next count on the letter after the one you crossed out, or every result shifts. Romeo and Juliet land on Enemies by the usual rule and on Marriage if every count restarts at F. Some groups also drop the S and play with five letters, FLAME, which is a different game entirely.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              If both names use exactly the same letters, nothing is left to count, so the paper game has no answer. Players add a surname and play again. On this calculator a count of 0 is treated as 6, which lands on Marriage, while other sites answer differently: some say no result and some say Siblings.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 5: Where the FLAMES game came from */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-4">
+          <div className="rounded-2xl overflow-hidden border border-slate-200">
+            <img
+              src={flamesImage}
+              alt="Nostalgic school notebook open with pen doodles hearts and hand-drawn FLAMES game letters"
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className="w-full h-auto"
+            />
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <h2 id="where-flames-came-from" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Where the FLAMES game came from
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              FLAMES spread through Indian school culture in the 1980s and 1990s, passed from notebook to notebook with no single inventor and no published origin. It travelled to other countries through diaspora communities and shared classroom traditions, and moved online in the 2000s. The game has no owner, which is why small variations grew up in every school.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              FLAMES outlasted MASH, HOPE and CAMEL because it finishes in under a minute with only a pen. MASH predicts a whole future life, a house, a spouse, a job and children, while FLAMES answers one question about two names. That speed is why it crossed a classroom in an afternoon.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Love test games like FLAMES all run on paper. Here is how to play the best-known ones:
+            </p>
+            <ul className="list-disc space-y-2 pl-5 text-sm text-slate-600 leading-relaxed">
+              <li>MASH (Mansion, Apartment, Shack, House): list four choices in each category, then count round them with a spiral number until one future is left.</li>
+              <li>HOPE (Hate, Order, Passion, Enemy): the HOPE love game uses a four-letter elimination cycle, the same idea as FLAMES with fewer letters.</li>
+              <li>CAMEL: a classroom acronym romance game from the same trio of paper fortune games.</li>
+              <li>Cootie catcher: a folded paper fortune teller with eight flaps, each hiding a prediction.</li>
+              <li>TRUE LOVE percentage game: count the letters of TRUE LOVE and add down to two digits.</li>
+            </ul>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Other love games like the cootie catcher need folding, not counting. FLAMES needs only two names and a pen.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              FLAMES also works for other occasions: friendships, family bonds, work icebreakers and parties. People play it to test a friend, tease a sibling or break the ice with a coworker. The tool is the same; only the pair of names changes.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A flames calculator online runs in your browser: the result appears at once, nothing is stored, and you can send the result link to the other person. Play the love game online free, with no signup and no download.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The benefits of using an online tool are speed, privacy and sharing. FLAMES apps exist on Google Play too, but the web version needs no install and works on any phone.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Some sites call their tool a FLAMES generator. It is the same game under another name: it generates one result from two names, nothing more.
+            </p>
+          </div>
+        </section>
+
+        {/* The counting trick behind FLAMES: the Josephus problem */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-4">
+          <div className="max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
+              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+              <span>Two Thousand Years Old</span>
+            </div>
+            <h2 id="flames-josephus" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              The counting trick behind FLAMES: the Josephus problem
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The elimination at the heart of FLAMES is a famous counting puzzle called the Josephus problem. It is named after Flavius Josephus, a Jewish historian of the first century. In Book 3 of The Jewish War he wrote that he and 40 soldiers were trapped in a cave at Yodfat in 67 CE, and drew lots to kill each other by counting every third man. Josephus and one other man were the last two left, and they surrendered to the Romans instead.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              In 1612 Claude Gaspard Bachet de Meziriac worked out the counting: with 41 men and a step of three, the safe places are the 16th and the 31st. Josephus had placed himself in position 31. Programmers know the same puzzle as the Josephus permutation, and the survivor can be found without crossing anything out.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The same counting-out idea powers the playground rhyme eeny meeny miny moe: each stressed syllable counts one person, and the last one counted is out. FLAMES works the same way, with a number instead of a rhyme. The same elimination is easy to rebuild in code: a C program for FLAMES and a Python program for FLAMES both do the same two things, cancel shared letters, then count round the ring.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 6: FLAMES on screen: the TVF web series */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-4">
+          <div className="max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
+              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+              <span>On Screen</span>
+            </div>
+            <h2 id="flames-tv-series" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              FLAMES on screen: the TVF web series
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The game gave its name to a web series. Flames is a Hindi-language coming-of-age drama by The Viral Fever, starring Ritvik Sahore as Rajat and Tanya Maniktala as Ishita. Season 1 premiered on 5 January 2018, season 2 followed on 18 October 2019, season 3 arrived in October 2022 and season 4 on 21 December 2023.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The story follows two students at Sunshine Tuition Centre in west Delhi, and its tagline is Padhai aur Pyaar, studies and love. The show works because it treats the game the way players do: as a small ritual of teenage life, not as a prediction. If you grew up playing FLAMES in class, the first episode feels like going back.
+            </p>
+          </div>
+        </section>
+
+        {/* FLAMES is not a twin flame calculator */}
         <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10">
           <div className="grid grid-cols-1 md:grid-cols-[1fr,280px] gap-6 items-start">
             <div className="space-y-4">
@@ -982,50 +1105,27 @@ export const FlamesPage: React.FC<Props> = ({ onNavigate }) => {
                 <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
                 <span>Not the Same Game</span>
               </div>
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
-                Twin Flame Calculator vs the FLAMES Game
+              <h2 id="twin-flame-calculator" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                FLAMES is not a twin flame calculator
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Twin flames are described as two halves of one soul, split apart and looking for each other across lifetimes, and a twin flame calculator claims to tell you whether two people fit that story, usually from their birth dates. That is a different kind of check from the FLAMES game, which only counts the letters in two names and never looks at a birth date. The two ideas share the word flame and almost nothing else, so a twin flame result and a FLAMES result cannot be compared with each other.
+                Despite the shared word, FLAMES has nothing to do with twin flames. A twin flame is a spiritual idea: two halves of the same soul, meant to reunite. FLAMES counts letters; twin flame readings read birth charts.
               </p>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Most twin flame calculator pages call themselves free, and they ask for two birth dates before they answer. A free twin flame calculator usually returns a yes-or-no verdict, sometimes with a percentage, and the ones that go further ask for full birth details: a twin flame birthday calculator works from the two birthdays alone, while a twin flame birth chart calculator compares the two full charts. The ones that go furthest lay two birth charts side by side instead of just comparing birthdays, and that comparison is what a twin flame synastry chart calculator promises.
+                A free twin flame calculator works from birth dates, not names. It draws both birth charts and lays one over the other in a synastry chart, then reads where the charts pull together and where they clash. The readings prioritise the Vertex, the South Node and Pluto contacts to personal planets, not Venus or the Sun. Your birthday fixes the Sun and Moon positions; only the rising sign needs an exact birth time.
               </p>
               <p className="text-sm text-slate-600 leading-relaxed">
-                If what you actually want is a birth-date reading, this site has better tools for it than a twin flame verdict. The{' '}
+                If you want astrology rather than letters, try the{' '}
                 <a
-                  href="/love-calculator-by-date-of-birth/"
+                  href="/birth-chart-calculator/"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('/love-calculator-by-date-of-birth/');
+                    onNavigate('/birth-chart-calculator/');
                   }}
                   className="text-rose-600 hover:underline font-semibold"
                 >
-                  love calculator by date of birth
-                </a>
-                {' '}compares two birth dates the way the FLAMES game compares two names, and the{' '}
-                <a
-                  href="/love-compatibility-by-zodiac-sign/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/love-compatibility-by-zodiac-sign/');
-                  }}
-                  className="text-rose-600 hover:underline font-semibold"
-                >
-                  zodiac sign compatibility
-                </a>
-                {' '}reading looks at the two signs together. For the soulmate idea behind twin flames, the{' '}
-                <a
-                  href="/blog/what-is-a-soulmate/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/blog/what-is-a-soulmate/');
-                  }}
-                  className="text-rose-600 hover:underline font-semibold"
-                >
-                  soulmate guide
-                </a>
-                {' '}explains what a soulmate is supposed to be and how people claim to recognise one. None of those is a twin flame calculator either. They are the closest honest checks this site offers for two people wondering how they fit.
+                  birth chart calculator
+                </a>. Love calculators and astrology tools on this site work from birth dates instead, which is a different kind of evidence from spelling. FLAMES never asks for a birth date, and a birth chart never counts letters.
               </p>
             </div>
             <div className="rounded-2xl overflow-hidden border border-slate-200 h-72 md:h-full min-h-[18rem]">
@@ -1038,39 +1138,6 @@ export const FlamesPage: React.FC<Props> = ({ onNavigate }) => {
                 className="w-full h-full object-cover"
               />
             </div>
-          </div>
-        </section>
-
-        {/* Section 5: School Nostalgia */}
-        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-4">
-          <div className="flex items-center gap-2 text-xs font-bold text-amber-800 uppercase tracking-wider">
-            <Award className="w-4 h-4 text-amber-600" />
-            <span>Childhood Memories</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 font-display">
-            The School Notebook Legacy: India&apos;s Favorite FLAMES Game
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            In an era before smartphones, dating apps, and social media reels, the <strong>FLAMES calculator</strong> was the ultimate playground icebreaker. Friends would crowd around wooden school benches during tiffin breaks, giggling whenever a classmate&apos;s crush ended on M (Marriage) or teasing them endlessly when it landed on S (Siblings). The game needed nothing but a notebook and two names, and that is why it travelled so far. Any classroom could play it, and it never needed a battery.
-          </p>
-        </section>
-
-        {/* Section 6: FLAMES on Screen */}
-        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-4">
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-              <span>On Screen</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
-              FLAMES on Screen: The TV Show Named After the Game
-            </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              The game is famous enough to have a television show named after it. Flames, a Hindi coming-of-age series from The Viral Fever (TVF), premiered on 5 January 2018 and follows Rajat, a studious teenager, and Ishita, the new girl at his tuition centre in west Delhi. The tagline is Padhai aur Pyaar, studies and love, and the title is a direct nod to the notebook game: first love, worked out the way schoolchildren always have.
-            </p>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              The show ran for four seasons, the last in 2023, and streams on Amazon Prime Video. Its leads, Ritvik Sahore and Tanya Maniktala, play two students whose friendship turns into a first love in the middle of tuition classes and board exam pressure. If the game feels like your school days, that is the point. The show is the game, stretched into a love story.
-            </p>
           </div>
         </section>
       </div>
