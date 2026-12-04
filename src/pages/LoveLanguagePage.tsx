@@ -395,10 +395,10 @@ export const LoveLanguagePage: React.FC<Props> = ({ onNavigate }) => {
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               How to speak your partner's love language is the question that follows, and the answer is specific actions, not good intentions. Love language compatibility is not about matching scores: two people with different top languages can do well if each one learns the other's. Try{' '}
               <a
-                href="/games-for-couples/"
+                href="/blog/games-for-couples/"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('/games-for-couples/');
+                  onNavigate('/blog/games-for-couples/');
                 }}
                 className="text-rose-600 hover:underline font-semibold"
               >
