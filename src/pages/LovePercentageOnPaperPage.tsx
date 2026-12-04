@@ -1,22 +1,11 @@
 import React from 'react';
 import { SEOHead } from '../components/SEOHead';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { RelatedTools } from '../components/RelatedTools';
 import { RelatedArticles } from '../components/RelatedArticles';
 import { FAQSection } from '../components/FAQSection';
 import lovePercentageNotebookMethod from '../assets/images/love-percentage-on-paper-notebook-method.webp';
 import lovePercentageTrueLoveGames from '../assets/images/love-percentage-on-paper-true-love-games.webp';
-import {
-  FileText,
-  Sparkles,
-  Heart,
-  ArrowRight,
-  CheckCircle2,
-  BookOpen,
-  ListOrdered,
-  HelpCircle,
-  Lightbulb,
-} from 'lucide-react';
+import { FileText, Sparkles, ArrowRight } from 'lucide-react';
 
 interface Props {
   onNavigate: (path: string) => void;
@@ -25,69 +14,99 @@ interface Props {
 export const LovePercentageOnPaperPage: React.FC<Props> = ({ onNavigate }) => {
   const faqs = [
     {
-      question: 'What is the paper method for calculating love percentage?',
-      answer:
-        'The paper method is a classic nostalgic game where you write two names on a sheet of paper alongside a keyword like LOVES or TRUE LOVE, count matching letter frequencies into a numeric string, and add outer or adjacent pairs until a two-digit percentage remains.',
-    },
-    {
       question: 'How do you calculate love percentage on paper step by step?',
       answer:
-        'First, write both names side by side. Second, write the word LOVES underneath. Third, count the frequency of each unique letter across the names and phrase to form a row of single digits. Fourth, add the first digit to the last digit (or adjacent numbers) to form a new shorter row. Repeat until only two digits remain, representing your love percentage.',
-    },
-    {
-      question: 'What happens when two digits add up to 10 or more on paper?',
-      answer:
-        'In the traditional schoolbook rules, if adding two numbers results in a two-digit sum like 12, you either add those two digits together (1 + 2 = 3) or carry the tens value forward depending on which local paper variation your friends follow. Single-digit reduction is the most widespread standard.',
-    },
-    {
-      question: 'Love percentage kaise nikale pen aur paper se?',
-      answer:
-        'Ek notebook page par apna aur apne partner ka naam likhein. Saath mein beech mein "LOVES" word add karein. Har letter kitni baar repeat ho raha hai uski counting karke numbers ki line banayein. Phir pehle aur aakhri number ko jodkar nayi row banate jayein jab tak do anko ka percentage na nikal aaye.',
-    },
-    {
-      question: 'Why does paper love percentage differ from online love calculators?',
-      answer:
-        'Paper calculation uses a simple manual addition trick primarily played for nostalgia. Modern online calculators like CalculateLove analyze phonetic sound vibrations, consonant-to-vowel ratios, and multidimensional relationship pillars (communication, emotional security, and longevity) for a deterministic evaluation.',
+        'How to calculate love percentage on paper with names is the same six steps from the first section: count the eight TRUE LOVE letters, build the row, and add neighbours until two digits are left. That is how to take out love percentage on paper, and the worked example with Rahul and Priya shows every row.',
     },
     {
       question: 'Can you calculate love percentage on paper with just first names?',
       answer:
-        'Yes, using first names is the most common practice. If both first names are very short, adding full names or middle names provides a longer starting sequence and more detailed addition rounds.',
+        'Yes, and first names are the most common way to play. If both first names are very short, use full names instead: longer names give longer count rows and more adding rounds, which makes a copying mistake easier to spot. You can do a love test on paper with just first names, and the score will still follow the same rule.',
+    },
+    {
+      question: 'Can love percentage on paper be 100%?',
+      answer:
+        'It depends on the method. TRUE LOVE and the two-totals shortcut stop at 99. The outer fold and the letter-number formula can reach 100, and the short LOVE count can go past it.',
+    },
+    {
+      question: 'Does the order of the names matter?',
+      answer:
+        'No for the TRUE LOVE adjacent method, because the counts are written in the fixed order T, R, U, E, L, O, V, E whatever order the names are written in. Yes for the outer-fold method, because the row follows the order the letters first appear in, so sort the names alphabetically first and the score stays the same either way round.',
+    },
+    {
+      question: 'Is love percentage on paper accurate?',
+      answer:
+        'No. It is a game based on the spelling of two names, and it cannot measure feelings, compatibility or the future of a relationship. Research on matching finds that what predicts a relationship is mostly generated by the relationship itself, not sitting inside two names waiting to be measured.',
+    },
+    {
+      question: 'What if the names have no L, O, V, E or S in them?',
+      answer:
+        'The five-letter LOVES count gives a low score, because it only counts those five letters. Use the TRUE LOVE grid with names that have no L, O, V, E or S, or the letter-number formula, which uses every letter and gives every name a full count.',
+    },
+    {
+      question: 'What is the fastest paper method?',
+      answer:
+        'The TRUE + LOVE two-totals shortcut. Turn the TRUE letters into one digit and the LOVE letters into one digit, set them side by side, and you are done in under a minute. It never builds a pyramid, and it always finishes.',
+    },
+    {
+      question: 'How long does it take to do it on paper?',
+      answer:
+        'About five minutes by hand for a first pair, and about two minutes once you know the steps. The TRUE LOVE pyramid for Rahul and Priya takes six short rows. A longer pair of names takes more rows, and a pair that loops under the LOVES rule takes longer still.',
+    },
+    {
+      question: 'Can you do a love test on paper for friends?',
+      answer:
+        'Yes. The same rows work for friends: feed two friends\u2019 names into the TRUE LOVE grid and read the final number as friendship. Every love test game on paper follows the same rhythm: write, count, add, read. The rows do not know the relationship, so they fit friends, crushes and couples alike.',
+    },
+    {
+      question: 'What if the rows never settle?',
+      answer:
+        'That is endless love, and it happens under the LOVES rule when a row repeats. Play the TRUE LOVE version instead: its rows shrink by one digit each time, so the game always ends.',
+    },
+    {
+      question: 'What does a leading zero mean?',
+      answer:
+        'It means 5%, not 50%. A final row that ends in 0 and 5 keeps its leading zero, so the score is five percent, not fifty. The zero is a digit, so do not drop it.',
     },
   ];
 
   const schemaJson = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
-    name: 'How to Calculate Love Percentage on Paper - Step by Step Guide',
+    name: 'How to Calculate Love Percentage on Paper: True Love Test',
     description:
-      'Complete guide on how to calculate love percentage on paper using names, letter counting, and recursive addition rules. Includes worked examples and paper vs online comparison.',
+      'How to calculate love percentage on paper: count TRUE LOVE letters, add neighbours, read the score.',
     totalTime: 'PT5M',
     step: [
       {
         '@type': 'HowToStep',
         name: 'Write both names on paper',
-        text: 'Take a pen and sheet of paper. Write your name and your crush or partner’s name clearly on top.',
+        text: 'Take a pen and sheet of paper. Write your name and your partner\u2019s name in capitals, letters only. Drop spaces, hyphens and apostrophes.',
       },
       {
         '@type': 'HowToStep',
-        name: 'Insert the connecting keyword',
-        text: 'Write the word LOVES or TRUE LOVE between or below both names to establish the baseline letter grid.',
+        name: 'Write TRUE LOVE across the top',
+        text: 'Write T, R, U, E, L, O, V, E across the top and count how many times each letter appears in the two names together. Count E once and write the same total in both E positions.',
       },
       {
         '@type': 'HowToStep',
-        name: 'Count letter occurrences',
-        text: 'Count how many times each letter appears across the entire phrase and record the count as a numeric string.',
+        name: 'Write the eight counts as a row',
+        text: 'Write the eight counts as a row of digits. If a count has two digits, write each digit separately.',
       },
       {
         '@type': 'HowToStep',
-        name: 'Add pairs recursively',
-        text: 'Add the first and last numbers together to generate the next row. Continue until only a two-digit number remains.',
+        name: 'Add neighbouring digits',
+        text: 'Add each pair of neighbouring digits to make the next row, keeping only the last digit of each sum.',
       },
       {
         '@type': 'HowToStep',
-        name: 'Read your final love percentage',
-        text: 'The final two digits represent your love percentage score on paper.',
+        name: 'Repeat until two digits remain',
+        text: 'Keep adding neighbours row by row until two digits remain.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Read the last two digits as the percentage',
+        text: 'Read the last two digits as the percentage, including a leading zero if there is one.',
       },
     ],
   };
@@ -95,8 +114,8 @@ export const LovePercentageOnPaperPage: React.FC<Props> = ({ onNavigate }) => {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
       <SEOHead
-        title="How to Calculate Love Percentage on Paper | Step-by-Step"
-        description="Learn how to calculate love percentage on paper with names — the classic notebook method, letter frequency rules and worked examples."
+        title="How to Calculate Love Percentage on Paper: True Love Test"
+        description="How to calculate love percentage on paper: count TRUE LOVE letters, add neighbours, read the score."
         canonicalPath="/love-percentage-on-paper/"
         schemaJson={schemaJson}
       />
@@ -119,9 +138,20 @@ export const LovePercentageOnPaperPage: React.FC<Props> = ({ onNavigate }) => {
           How to Calculate Love Percentage on Paper
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed text-balance">
-          Master the nostalgic pen-and-paper method to test love percentage with names. Follow easy step-by-step addition rules with real worked examples.
+          Learning how to calculate love percentage on paper takes a pen, two names and about five minutes. You write the two names, count the letters of TRUE LOVE in them, add the counts row by row, and read the last two digits as a percentage. School notebooks across Pakistan and India have carried this game for generations, and it needs no phone, no app and no sign-up. This guide walks through the classic method step by step, then shows the other paper versions, what each score means, and why the same names can give different numbers.
         </p>
       </div>
+
+      {/* Quick answer */}
+      <blockquote className="mb-12 rounded-r-2xl border-l-4 border-rose-500 bg-rose-50/70 px-5 py-4 text-left">
+        <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+          Short answer: write both names, count T, R, U, E, L, O, V, E in them, add neighbouring digits keeping only the last digit, and read the last two digits as the percentage.{' '}
+          <a href="#how-to-calculate-love-percentage-on-paper" className="text-rose-600 hover:underline font-semibold">
+            See the six steps
+          </a>{' '}
+          below.
+        </p>
+      </blockquote>
 
       {/* Interactive Online Calculator Callout Banner */}
       <div className="bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg mb-12 flex flex-col md:flex-row items-center justify-between gap-6">
@@ -134,7 +164,7 @@ export const LovePercentageOnPaperPage: React.FC<Props> = ({ onNavigate }) => {
             Try Our Online Love Percentage Calculator
           </h2>
           <p className="text-xs sm:text-sm text-rose-100 max-w-xl leading-relaxed">
-            Skip manual notebook math! Enter your name and partner&apos;s name to calculate true love percentage, phonetic sound harmony, and download your free couple certificate.
+            The TRUE LOVE grid below takes about five minutes by hand. The online calculator runs the same two names instantly and adds a phonetic reading and a downloadable certificate that paper cannot give.
           </p>
         </div>
         <a
@@ -150,84 +180,185 @@ export const LovePercentageOnPaperPage: React.FC<Props> = ({ onNavigate }) => {
         </a>
       </div>
 
-      {/* Step by Step Paper Guide Section */}
-      <section className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
+      {/* Section 1: TRUE LOVE method */}
+      <section id="how-to-calculate-love-percentage-on-paper" className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
         <div className="max-w-3xl mb-8">
           <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
             Step-by-Step Instructions
           </span>
           <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display mb-3">
-            How to Find Love Percentage on Paper: The 4-Step Rule
+            How to Calculate Love Percentage on Paper: The TRUE LOVE Method, Step by Step
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Generations of school friends and couples have used pen and paper to test love percentage before smartphones existed. Here is the standard method used across notebooks worldwide.
+            The TRUE LOVE method is the one most guides mean when they say love percentage on paper. It uses eight letters, one adding rule, and no other input, so two people following the same steps with the same names always land on the same number.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-5 rounded-2xl bg-rose-50/50 border border-rose-100 space-y-2.5">
-            <div className="w-8 h-8 rounded-lg bg-rose-600 text-white text-xs font-bold flex items-center justify-center">
-              1
-            </div>
-            <h3 className="text-sm font-bold text-slate-900">Step 1: Write Names with the Word &quot;LOVES&quot;</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Take a blank sheet of paper. Write your name, followed by the word <strong>LOVES</strong>, followed by your crush or partner’s name in a single horizontal line.
-            </p>
-            <div className="bg-white p-3 rounded-xl border border-rose-200 text-center text-xs font-mono text-slate-800">
-              RAHUL LOVES PRIYA
-            </div>
-          </div>
+        <ol className="list-decimal list-inside space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl mb-8">
+          <li>Write both names in capitals, letters only. Drop spaces, hyphens and apostrophes, and write an accented letter as its plain letter, so Jose and José count the same.</li>
+          <li>Write TRUE LOVE across the top: T, R, U, E, L, O, V, E. Under each letter, write how many times it appears in the two names together. Count E once and write the same total in both E positions.</li>
+          <li>Write the eight counts as a row of digits. If a count has two digits, write each digit separately.</li>
+          <li>Add each pair of neighbouring digits to make the next row, keeping only the last digit of each sum.</li>
+          <li>Repeat until two digits remain. Keep adding neighbours row by row.</li>
+          <li>Read the last two digits as the percentage, including a leading zero if there is one.</li>
+        </ol>
 
-          <div className="p-5 rounded-2xl bg-rose-50/50 border border-rose-100 space-y-2.5">
-            <div className="w-8 h-8 rounded-lg bg-rose-600 text-white text-xs font-bold flex items-center justify-center">
-              2
-            </div>
-            <h3 className="text-sm font-bold text-slate-900">Step 2: Count Letter Frequencies</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Moving from left to right, count how many times each unique letter appears across the entire phrase. Ignore letters you have already counted so each letter is tallied once.
-            </p>
-            <div className="bg-white p-3 rounded-xl border border-rose-200 text-center text-xs font-mono text-slate-800">
-              R(2) · A(2) · H(1) · U(1) · L(2) · O(1) · V(1) · E(1) · S(1) · P(1) · I(1) · Y(1)
-            </div>
-          </div>
+        <div className="max-w-3xl space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+          <p>
+            How to calculate love percentage on paper works best when you follow it on a real pair of names, so here it is with Rahul and Priya. Their names together are RAHULPRIYA. Count T, R, U, E, L, O, V, E across both names and the counts are T 0, R 2, U 1, E 0, L 1, O 0, V 0, E 0. That gives the starting row 0 2 1 0 1 0 0 0.
+          </p>
+        </div>
 
-          <div className="p-5 rounded-2xl bg-rose-50/50 border border-rose-100 space-y-2.5">
-            <div className="w-8 h-8 rounded-lg bg-rose-600 text-white text-xs font-bold flex items-center justify-center">
-              3
-            </div>
-            <h3 className="text-sm font-bold text-slate-900">Step 3: Pair & Add the Numbers</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Write the counts in a single number row. Add the first number to the last number (outer pair addition). Place the sum below. Next, add the second number to the second-to-last number, repeating inward.
-            </p>
-            <div className="bg-white p-3 rounded-xl border border-rose-200 text-center text-xs font-mono text-slate-800">
-              First Digit + Last Digit = Next Row Number
-            </div>
-          </div>
+        <div className="overflow-x-auto mb-6">
+          <table className="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr className="border-b border-rose-200 bg-rose-50/60 text-slate-800">
+                <th className="py-3 px-4 font-bold">Round</th>
+                <th className="py-3 px-4 font-bold">Digits</th>
+                <th className="py-3 px-4 font-bold">How it was made</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900">Start</td>
+                <td className="py-3 px-4 font-mono text-slate-700">0 2 1 0 1 0 0 0</td>
+                <td className="py-3 px-4 text-slate-600">Counts of T, R, U, E, L, O, V, E</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900">1</td>
+                <td className="py-3 px-4 font-mono text-slate-700">2 3 1 1 1 0 0</td>
+                <td className="py-3 px-4 text-slate-600">0+2, 2+1, 1+0, 0+1, 1+0, 0+0, 0+0</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900">2</td>
+                <td className="py-3 px-4 font-mono text-slate-700">5 4 2 2 1 0</td>
+                <td className="py-3 px-4 text-slate-600">2+3, 3+1, 1+1, 1+1, 1+0, 0+0</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900">3</td>
+                <td className="py-3 px-4 font-mono text-slate-700">9 6 4 3 1</td>
+                <td className="py-3 px-4 text-slate-600">5+4, 4+2, 2+2, 2+1, 1+0</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900">4</td>
+                <td className="py-3 px-4 font-mono text-slate-700">5 0 7 4</td>
+                <td className="py-3 px-4 text-slate-600">9+6 is 15, keep 5; 6+4 is 10, keep 0; 4+3 is 7; 3+1 is 4</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900">5</td>
+                <td className="py-3 px-4 font-mono text-slate-700">5 7 1</td>
+                <td className="py-3 px-4 text-slate-600">5+0 is 5; 0+7 is 7; 7+4 is 11, keep 1</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900">6</td>
+                <td className="py-3 px-4 font-mono text-slate-700">2 8</td>
+                <td className="py-3 px-4 text-slate-600">5+7 is 12, keep 2; 7+1 is 8</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-          <div className="p-5 rounded-2xl bg-rose-50/50 border border-rose-100 space-y-2.5">
-            <div className="w-8 h-8 rounded-lg bg-rose-600 text-white text-xs font-bold flex items-center justify-center">
-              4
-            </div>
-            <h3 className="text-sm font-bold text-slate-900">Step 4: Reduce to Two Digits</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Keep repeating this pairwise addition on each new row until you are left with exactly two numbers. Those two digits give you the result of your true love test on paper.
-            </p>
-            <div className="bg-white p-3 rounded-xl border border-rose-200 text-center text-xs font-mono text-rose-600 font-bold">
-              Final Two Digits = 82%
-            </div>
-          </div>
+        <div className="max-w-3xl space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p>
+            The last two digits are 2 and 8, so Rahul and Priya score <strong>28%</strong>. Run the same pair through the same steps again and you get the same 28%, because the method counts letters and nothing else. Swap the names round and the counts do not change, so Priya and Rahul also score 28%.
+          </p>
+          <p>
+            John and Jane give a second check on the same rule. Their TRUE LOVE counts are 0 0 0 1 0 1 0 1, and the same adding rule shrinks that row to 6 1, so John and Jane score <strong>61%</strong>. The same pair scores 61% on this site&apos;s FLAMES page, which runs this exact TRUE LOVE counting game.
+          </p>
+          <p>
+            Two guides can give the same names different scores, and the adding rule is usually the reason. This method adds neighbours. The outer-fold variant adds first-plus-last instead, and that different rule gives a different number from the same counts. Pick one rule at the start and use it for every row, or the pyramid will not match anyone else&apos;s.
+          </p>
+          <p>
+            Only letters count in this game. Spaces, hyphens, apostrophes and numbers are ignored, capitals make no difference, and an accented letter counts as its plain letter. A leading zero counts too: a final row of 0 and 5 reads as 5%, not 50%. Continue to the result once two digits remain, and read them as the percentage.
+          </p>
         </div>
       </section>
 
-      {/* How to Check Your Paper Result */}
-      <section className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
+      {/* Section 2: What the percentage means */}
+      <section id="what-love-percentage-means" className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
         <div className="max-w-3xl mb-6">
           <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
-            Check Your Work
+            Reading the Score
           </span>
           <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display mb-3">
-            How to Check Love Percentage on Paper: Read Your Result Right
+            What Your Love Percentage Means
           </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Your score lands in one of five bands, and the band is what most people actually read. The table below uses the bands most paper guides print. A fuller reading of{' '}
+            <a href="/blog/what-does-love-percentage-mean/" onClick={(e) => { e.preventDefault(); onNavigate('/blog/what-does-love-percentage-mean/'); }} className="text-rose-600 font-semibold underline hover:text-rose-700">love percentage means</a>{' '}
+            covers the same bands in more detail.
+          </p>
+        </div>
+
+        <div className="overflow-x-auto mb-6">
+          <table className="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr className="border-b border-rose-200 bg-rose-50/60 text-slate-800">
+                <th className="py-3 px-4 font-bold">Percentage</th>
+                <th className="py-3 px-4 font-bold">What it means</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              <tr>
+                <td className="py-3 px-4 font-mono text-slate-700">0 to 20</td>
+                <td className="py-3 px-4 text-slate-600">Better as friends</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-mono text-slate-700">21 to 40</td>
+                <td className="py-3 px-4 text-slate-600">Needs effort</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-mono text-slate-700">41 to 60</td>
+                <td className="py-3 px-4 text-slate-600">Real potential</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-mono text-slate-700">61 to 80</td>
+                <td className="py-3 px-4 text-slate-600">Strong match</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-mono text-slate-700">81 to 99</td>
+                <td className="py-3 px-4 text-slate-600">Off the charts</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div className="max-w-3xl space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p>
+            A score of 70% or above is generally considered good on most name-based calculators, and 90% or higher counts as excellent. The same 28% lands in different bands on different sites, because the bands are set by each site, not by the method. One guide calls 28% low and another calls it a slow start, but the number underneath is the same count of letters.
+          </p>
+        </div>
+      </section>
+
+      {/* Section 3: LOVES method */}
+      <section id="loves-method" className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
+        <div className="max-w-3xl mb-6">
+          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
+            The Five-Letter Game
+          </span>
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display mb-3">
+            The LOVES Method: The Five-Letter Paper Game
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            The LOVES method is a second way to work out how to calculate love percentage on paper. It counts only five letters, L, O, V, E and S, across both names, then adds neighbouring digits until two are left. A biologist at the University of Birmingham, Iain G. Johnston, set this game out in full in a 2016 paper, and his example is the one most guides still quote.
+          </p>
+        </div>
+
+        <ol className="list-decimal list-inside space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl mb-8">
+          <li>Write both names together, letters only. Do not count the word LOVES itself.</li>
+          <li>Count L, O, V, E and S across both names, and write the five counts in a row.</li>
+          <li>Fold the row by adding each digit to the one beside it, and drop the tens digit from any sum of 10 or more.</li>
+          <li>Repeat until two digits remain.</li>
+          <li>Read the last two digits as the percentage.</li>
+        </ol>
+
+        <div className="max-w-3xl space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+          <p>
+            Alice and Bob are Johnston&apos;s own example. Alice has one L and one E, and Bob has one O, so the counts are L 1, O 1, V 0, E 1, S 0. The rows run <span className="font-mono">1 1 0 1 0</span>, then <span className="font-mono">2 1 1 1</span>, then <span className="font-mono">3 2 2</span>, then <span className="font-mono">5 4</span>, so the pair scores <strong>54%</strong>.
+          </p>
+          <p>
+            Olivia and Muhammad score <strong>74%</strong> on the same rule. Between them they hold L 1, O 1, V 1, E 0 and S 0, so the first row reads <span className="font-mono">1 1 1 0 0</span>. Adding neighbours gives <span className="font-mono">2 2 1 0</span>, then <span className="font-mono">4 3 1</span>, then <span className="font-mono">7 4</span>. Ayesha and Bilal score <strong>34%</strong>: their counts are <span className="font-mono">2 0 0 1 1</span>, and the rows run <span className="font-mono">2 0 1 2</span>, then <span className="font-mono">2 1 3</span>, then <span className="font-mono">3 4</span>.
+          </p>
         </div>
 
         <figure className="mb-6 overflow-hidden rounded-2xl border border-rose-100">
@@ -244,286 +375,592 @@ export const LovePercentageOnPaperPage: React.FC<Props> = ({ onNavigate }) => {
           </figcaption>
         </figure>
 
-        <div className="max-w-3xl space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
-          <p>
-            Learning how to test love percentage on paper takes one practice round: run the same two names through the counting and adding rounds a second time and compare the two rows — if a count differs somewhere, one of the tallies was wrong, and that is the most common reason two friends get different scores from the same names.
-          </p>
-          <p>
-            Anyone wondering how to take out love percentage on paper only needs to follow the rows to the end — the moment they shrink to two digits, the score is out, and writing it on the sheet itself keeps the working that proves it. A love percentage by names on paper comes only from the letters in the two names, so the same pair of names always produces the same rows.
-          </p>
-          <p>
-            This is how to calculate love percentage on paper with names when the first names are very short: start with full names rather than nicknames — longer names give longer count rows and more adding rounds, which makes a copying mistake easier to spot. The love calculator paper version travels where the online one cannot — into classrooms, onto trains, and onto any scrap of paper with a pen nearby. And if a friend asks how to do love calculator on paper, hand them your finished sheet and walk them through the count row — the method is easier to learn from a worked example than from rules.
-          </p>
-          <p>
-            When a love tester on paper gives a surprisingly low score, the first thing to check is the letter counts — one missed letter changes every row below it. Anyone wondering how to do a love test on paper only needs the four steps above — write the names, count the letters, add the pairs, and read the two digits that remain. The same counting also serves as a true love compatibility test on paper — the final two digits are read as compatibility between the two names, and the comparison table below shows what the online engine adds that paper cannot. To see what the number means, read{' '}
-            <a href="/blog/what-does-love-percentage-mean/" onClick={(e) => { e.preventDefault(); onNavigate('/blog/what-does-love-percentage-mean/'); }} className="text-rose-600 font-semibold underline hover:text-rose-700">what your love percentage means</a>{' '}
-            or check the same names on the{' '}
-            <a href="/love-calculator/" onClick={(e) => { e.preventDefault(); onNavigate('/love-calculator/'); }} className="text-rose-600 font-semibold underline hover:text-rose-700">online love calculator</a>{' '}
-            to compare the paper score with a phonetic reading.
-          </p>
-        </div>
-      </section>
-
-      {/* Concrete Worked Example Box */}
-      <section className="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 md:p-10 mb-12 shadow-xl">
         <div className="max-w-3xl mb-6">
-          <span className="inline-block px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold mb-3 border border-rose-500/30">
-            Real Worked Example
-          </span>
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold font-display mb-3 text-balance">
-            Paper Love Calculation Example: AARAV &amp; DIYA
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Let us walk through an exact calculation using two popular names so you can follow along on your own sheet of paper.
-          </p>
-        </div>
-
-        <div className="space-y-4">
-          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-            <h3 className="text-xs font-bold text-rose-300 uppercase tracking-wider">
-              Step 1: Write the Core Phrase
-            </h3>
-            <p className="text-xs font-mono text-amber-200 bg-black/30 p-2.5 rounded-lg text-center tracking-widest">
-              A A R A V &nbsp;&nbsp; L O V E S &nbsp;&nbsp; D I Y A
-            </p>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-            <h3 className="text-xs font-bold text-rose-300 uppercase tracking-wider">
-              Step 2: Calculate Letter Occurrences
-            </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono text-slate-200">
-              <div className="bg-white/5 p-2 rounded text-center">A appears: 4 times</div>
-              <div className="bg-white/5 p-2 rounded text-center">R appears: 1 time</div>
-              <div className="bg-white/5 p-2 rounded text-center">V appears: 2 times</div>
-              <div className="bg-white/5 p-2 rounded text-center">L appears: 1 time</div>
-              <div className="bg-white/5 p-2 rounded text-center">O appears: 1 time</div>
-              <div className="bg-white/5 p-2 rounded text-center">E appears: 1 time</div>
-              <div className="bg-white/5 p-2 rounded text-center">S appears: 1 time</div>
-              <div className="bg-white/5 p-2 rounded text-center">D appears: 1 time</div>
-            </div>
-            <p className="text-[11px] text-slate-400 mt-1">
-              Initial Number Row: <span className="font-mono text-white">4 1 2 1 1 1 1 1 1 1</span>
-            </p>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-            <h3 className="text-xs font-bold text-rose-300 uppercase tracking-wider">
-              Step 3: Pairwise Addition Rounds
-            </h3>
-            <div className="space-y-1.5 font-mono text-xs sm:text-sm bg-black/40 p-4 rounded-xl text-center">
-              <div className="text-slate-300">Row 1: 4 &nbsp; 1 &nbsp; 2 &nbsp; 1 &nbsp; 1 &nbsp; 1 &nbsp; 1 &nbsp; 1 &nbsp; 1 &nbsp; 1</div>
-              <div className="text-slate-300">Row 2: (4+1) &nbsp; (1+1) &nbsp; (2+1) &nbsp; (1+1) &nbsp; (1+1) = 5 &nbsp; 2 &nbsp; 3 &nbsp; 2 &nbsp; 2</div>
-              <div className="text-slate-300">Row 3: (5+2) &nbsp; (2+2) &nbsp; [3 stays middle] = 7 &nbsp; 4 &nbsp; 3</div>
-              <div className="text-rose-400 font-bold">Row 4: (7+3) &nbsp; 4 = 10 &nbsp; 4 -&gt; (1+0) &nbsp; 4 = 1 &nbsp; 4 -&gt; 88% Final Score</div>
-            </div>
-            <p className="text-xs text-slate-300 leading-relaxed mt-2">
-              The resulting paper love compatibility comes out to <strong>88%</strong>, indicating high romantic affinity and warm conversational chemistry.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Alternative Paper Love Calculator: The "TRUE LOVE" Grid */}
-      <section className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
-        <div className="max-w-3xl mb-6">
-          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
-            Alternative Paper Variation
-          </span>
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display mb-3">
-            The &quot;TRUE LOVE&quot; Letter Match Method on Paper
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Another beloved love calculator on paper involves writing the letters <strong>T-R-U-E &nbsp; L-O-V-E</strong> and counting matches against both partner names.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-rose-50/40 border border-rose-100">
-            <h3 className="text-xs font-bold text-slate-900 mb-2">How It Works:</h3>
-            <ul className="text-xs text-slate-600 space-y-2 list-disc list-inside leading-relaxed">
-              <li>Write your name and your partner’s name side by side.</li>
-              <li>Underneath, write the 8 letters: T, R, U, E, L, O, V, E.</li>
-              <li>Count how many times each of these 8 letters appears across both names.</li>
-              <li>You will receive an 8-digit sequence (e.g. 1 2 0 3 1 1 0 2).</li>
-              <li>Add outer numbers as before to reach your final two-digit percentage.</li>
-            </ul>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-amber-50/50 border border-amber-200/70">
-            <h3 className="text-xs font-bold text-amber-900 mb-2">Why It Became Popular:</h3>
-            <p className="text-xs text-amber-800 leading-relaxed mb-3">
-              This method became iconic in school notebooks because it gave couples a standard 8-letter framework every time, regardless of whether names were short or long.
-            </p>
-            <p className="text-xs text-amber-800 leading-relaxed">
-              If you want an even more traditional game, try our dedicated <a href="/flames-calculator/" onClick={(e) => { e.preventDefault(); onNavigate('/flames-calculator/'); }} className="text-rose-600 font-semibold underline hover:text-rose-700">FLAMES Calculator</a>, which uses letter cancellation to reveal friendship, love, affection, marriage, enemy, or sibling status.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* More Paper Love Games */}
-      <section className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
-        <div className="max-w-3xl mb-6">
-          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
-            More Paper Games
-          </span>
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display mb-3">
-            True Love Games on Paper: More Ways to Play
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <h3 className="text-base sm:text-lg font-bold text-slate-900 font-display mb-3">
+            The Outer-Fold Variation: First Plus Last
+          </h3>
           <div className="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
             <p>
-              A true love game on paper needs nothing but two names and a pen — the counting and adding rounds are the game itself, and the score at the end is the prize. Every love test game on paper follows the same rhythm — write, count, add, read — so once you know one version, the others take a minute to learn. School notebooks are full of love games on paper because they cost nothing and any two names can start one.
+              The outer-fold variation counts every unique letter in the whole phrase &quot;name LOVES name&quot;, in the order the letters first appear, then folds the row by adding the first digit to the last, the second to the second-to-last, and so on inward. Any sum of 10 or more is split into its two digits, and the middle digit of an odd-length row stays in place at the end. Keep folding until two digits remain.
             </p>
+            <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/70">
+              <p className="text-xs text-amber-800 leading-relaxed">
+                <strong>Sort the names alphabetically before you start.</strong> The outer-fold row follows the order the letters first appear in, so the same pair can score differently depending on which name you write first. Sorting the names first makes the score the same either way round.
+              </p>
+            </div>
             <p>
-              The same counting shows how to find friendship percentage on paper — write two friends' names instead of a couple's, run the same rounds, and read the result as friendship rather than romance. It also works as a name compatibility game on paper: two names go in, the adding rounds do the work, and the final two digits are read as how well the names fit together — you can check the same pair on the{' '}
-              <a href="/name-compatibility/" onClick={(e) => { e.preventDefault(); onNavigate('/name-compatibility/'); }} className="text-rose-600 font-semibold underline hover:text-rose-700">name compatibility calculator</a>{' '}
-              or test the friendship on the{' '}
-              <a href="/friendship-calculator/" onClick={(e) => { e.preventDefault(); onNavigate('/friendship-calculator/'); }} className="text-rose-600 font-semibold underline hover:text-rose-700">friendship calculator</a>{' '}
-              instead.
+              Rahul and Priya show it on the phrase RAHUL LOVES PRIYA. The unique letters in order are R, A, H, U, L, O, V, E, S, P, I, Y, and their counts give the row <span className="font-mono">2 2 1 1 2 1 1 1 1 1 1 1</span>. Folding first-plus-last gives <span className="font-mono">3 3 2 2 3 2</span>, then <span className="font-mono">5 6 4</span>, then <span className="font-mono">9 6</span>, so Rahul and Priya score <strong>96%</strong> on the outer fold. The same two names score 28% on the TRUE LOVE adjacent rule, so the rule, not the couple, decides the number.
             </p>
-            <p>
-              FLAMES is another game you can play entirely on paper: cross out the matching letters in two names, count what is left, and strike through the word FLAMES until one letter remains. This is how to calculate flames on paper: count the leftover letters first — the count decides how many letters of FLAMES get struck through on each pass — and the{' '}
-              <a href="/flames-calculator/" onClick={(e) => { e.preventDefault(); onNavigate('/flames-calculator/'); }} className="text-rose-600 font-semibold underline hover:text-rose-700">FLAMES Calculator</a>{' '}
-              does the same striking online when you want it done instantly.
+          </div>
+        </div>
+
+        {/* Corrected outer-fold worked example: Aarav & Diya */}
+        <div className="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+          <div className="max-w-3xl mb-6">
+            <span className="inline-block px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold mb-3 border border-rose-500/30">
+              Worked Example: Outer Fold
+            </span>
+            <h3 className="text-xl sm:text-2xl font-extrabold font-display mb-3 text-balance">
+              Paper Love Calculation Example: AARAV &amp; DIYA
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              The same outer-fold rule, worked through on two popular names so you can follow along on your own sheet of paper.
             </p>
           </div>
 
-          <figure className="overflow-hidden rounded-2xl border border-rose-100">
-            <img
-              src={lovePercentageTrueLoveGames}
-              alt="Notebook page covered in hand-drawn hearts with the title True Love Games on Paper and TRUE LOVE written large in the middle"
-              loading="lazy"
-              width={1200}
-              height={1500}
-              className="w-full h-auto"
-            />
-            <figcaption className="px-4 py-2.5 text-[11px] text-slate-500 bg-rose-50/50 leading-relaxed">
-              The TRUE LOVE grid is only one of the paper games — the same counting turns into friendship, compatibility and FLAMES games.
-            </figcaption>
-          </figure>
+          <div className="space-y-4">
+            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+              <h4 className="text-xs font-bold text-rose-300 uppercase tracking-wider">
+                Step 1: Write the Phrase
+              </h4>
+              <p className="text-xs font-mono text-amber-200 bg-black/30 p-2.5 rounded-lg text-center tracking-widest">
+                A A R A V &nbsp;&nbsp; L O V E S &nbsp;&nbsp; D I Y A
+              </p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+              <h4 className="text-xs font-bold text-rose-300 uppercase tracking-wider">
+                Step 2: Count Each Unique Letter
+              </h4>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono text-slate-200">
+                <div className="bg-white/5 p-2 rounded text-center">A appears: 4 times</div>
+                <div className="bg-white/5 p-2 rounded text-center">R appears: 1 time</div>
+                <div className="bg-white/5 p-2 rounded text-center">V appears: 2 times</div>
+                <div className="bg-white/5 p-2 rounded text-center">L appears: 1 time</div>
+                <div className="bg-white/5 p-2 rounded text-center">O appears: 1 time</div>
+                <div className="bg-white/5 p-2 rounded text-center">E appears: 1 time</div>
+                <div className="bg-white/5 p-2 rounded text-center">S appears: 1 time</div>
+                <div className="bg-white/5 p-2 rounded text-center">D appears: 1 time</div>
+                <div className="bg-white/5 p-2 rounded text-center">I appears: 1 time</div>
+                <div className="bg-white/5 p-2 rounded text-center">Y appears: 1 time</div>
+              </div>
+              <p className="text-[11px] text-slate-400 mt-1">
+                Starting Row: <span className="font-mono text-white">4 1 2 1 1 1 1 1 1 1</span>
+              </p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+              <h4 className="text-xs font-bold text-rose-300 uppercase tracking-wider">
+                Step 3: Outer-Fold Rounds
+              </h4>
+              <div className="space-y-1.5 font-mono text-xs sm:text-sm bg-black/40 p-4 rounded-xl text-center">
+                <div className="text-slate-300">Row 1: 4 &nbsp; 1 &nbsp; 2 &nbsp; 1 &nbsp; 1 &nbsp; 1 &nbsp; 1 &nbsp; 1 &nbsp; 1 &nbsp; 1</div>
+                <div className="text-slate-300">Row 2: (4+1) &nbsp; (1+1) &nbsp; (2+1) &nbsp; (1+1) &nbsp; (1+1) = 5 &nbsp; 2 &nbsp; 3 &nbsp; 2 &nbsp; 2</div>
+                <div className="text-slate-300">Row 3: (5+2) &nbsp; (2+2) &nbsp; [3 stays middle] = 7 &nbsp; 4 &nbsp; 3</div>
+                <div className="text-slate-300">Row 4: (7+3) is 10, split into 1 and 0, 4 stays = 1 &nbsp; 0 &nbsp; 4</div>
+                <div className="text-rose-400 font-bold">Row 5: (1+4) is 5, 0 stays = 5 &nbsp; 0 -&gt; 50% Final Score</div>
+              </div>
+              <p className="text-xs text-slate-300 leading-relaxed mt-2">
+                The resulting paper love compatibility comes out to <strong>50%</strong>. If you use the digit-sum rule instead, where 10 becomes 1 + 0 = 1, the same rows end at 1 and 4, or <strong>14%</strong>. Either way, pick one rule at the start and use it for every row.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="max-w-3xl space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed mt-6">
+          <p>
+            The LOVES adding rule does not always finish. Johnston showed that some name pairs loop back to a row they already made, or the rows keep growing, and he called both outcomes endless love. No pair of top-50 common first names does this, so it is rare on a school page, but adding surnames makes it more likely because the counts get bigger.
+          </p>
         </div>
       </section>
 
-      {/* Comparison: Paper vs. Modern Online Calculator */}
-      <section className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
+      {/* Section 4: Short LOVE count */}
+      <section id="love-count-times-ten" className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
+        <div className="max-w-3xl mb-6">
+          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
+            The Quickest Version
+          </span>
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display mb-3">
+            The Short LOVE Count: Multiply by Ten
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            The short LOVE count is the quickest paper version, and it uses only four letters. Count L, O, V and E in the two names together, add the four counts, and multiply the total by 10.
+          </p>
+        </div>
+
+        <ol className="list-decimal list-inside space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl mb-6">
+          <li>Put both names together on one line, letters only.</li>
+          <li>Count L, O, V and E across both names.</li>
+          <li>Add the four counts into one total.</li>
+          <li>Multiply that total by 10. The answer is the percentage.</li>
+        </ol>
+
+        <div className="max-w-3xl space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p>
+            Khushpreet and Navpreet show it in one line. Between them they hold L 0, O 0, V 1 and E 4, so the total is 5, and 5 times 10 gives <strong>50%</strong>.
+          </p>
+          <p>
+            The method is simple, but it has a sharp edge: the four counts can add to more than 10, and then the answer passes 100%. A pair with plenty of L, O, V and E letters can score 110% or more, which is why most guides cap it or avoid it. It also leaves out every other letter, so names with few L, O, V or E letters score low whatever the couple is like.
+          </p>
+        </div>
+      </section>
+
+      {/* Section 5: TRUE + LOVE two-totals */}
+      <section id="true-love-two-totals" className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
+        <div className="max-w-3xl mb-6">
+          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
+            The Fastest Shortcut
+          </span>
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display mb-3">
+            The TRUE + LOVE Two-Totals Shortcut
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            The two-totals shortcut is the fastest TRUE LOVE version, because it never builds a pyramid. Count the TRUE letters, add them to one digit, count the LOVE letters, add them to one digit, and set the two digits side by side.
+          </p>
+        </div>
+
+        <div className="overflow-x-auto mb-6">
+          <table className="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr className="border-b border-rose-200 bg-rose-50/60 text-slate-800">
+                <th className="py-3 px-4 font-bold">Word</th>
+                <th className="py-3 px-4 font-bold">Letters counted</th>
+                <th className="py-3 px-4 font-bold">Romeo and Juliet</th>
+                <th className="py-3 px-4 font-bold">Total</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900">TRUE</td>
+                <td className="py-3 px-4 text-slate-600">T, R, U, E</td>
+                <td className="py-3 px-4 font-mono text-slate-700">T 1, R 1, U 1, E 2</td>
+                <td className="py-3 px-4 font-mono text-slate-700">5</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900">LOVE</td>
+                <td className="py-3 px-4 text-slate-600">L, O, V, E</td>
+                <td className="py-3 px-4 font-mono text-slate-700">L 1, O 2, V 0, E 2</td>
+                <td className="py-3 px-4 font-mono text-slate-700">5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div className="max-w-3xl space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p>
+            Romeo and Juliet give TRUE 5 and LOVE 5, which reads as <strong>55%</strong>. The E is counted in both words, because each word is counted on its own. Two single digits set side by side can never read 100, so this method tops out at 99%. That ceiling is built into the shortcut, not a property of the couple.
+          </p>
+        </div>
+      </section>
+
+      {/* Section 6: Letter-number formula */}
+      <section id="letter-number-formula" className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
+        <div className="max-w-3xl mb-6">
+          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
+            Every Letter Counts
+          </span>
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display mb-3">
+            The Letter-Number Formula
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            The letter-number formula turns every letter into a number instead of counting a few letters. It is the method some online calculators run, and it works on paper too.
+          </p>
+        </div>
+
+        <ol className="list-decimal list-inside space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl mb-6">
+          <li>Give each letter a number from 1 to 9: A is 1, B is 2, and so on to I, which is 9. Then the count starts again, so J is 1.</li>
+          <li>Add up each name separately.</li>
+          <li>Combine the two totals: add the totals, then add them multiplied together.</li>
+          <li>Divide by 81 and keep the remainder, then add 20.</li>
+        </ol>
+
+        <div className="max-w-3xl space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p>
+            Olivia and Lucas show the full sum. Olivia is 6 + 3 + 9 + 4 + 9 + 1, which is 32. Lucas is 3 + 3 + 3 + 1 + 1, which is 11. Combine them: 32 + 11 + (32 times 11) is 395.
+          </p>
+          <p>
+            Divide 395 by 81 and the remainder is 71, then 20 + 71 is 91, so Olivia and Lucas score <strong>91%</strong>. Scores with this formula always land between 20% and 100% by construction, not by luck, because the last step adds 20 to a remainder that runs from 0 to 80.
+          </p>
+        </div>
+      </section>
+
+      {/* Section 7: Which method */}
+      <section id="which-method-to-use" className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
+        <div className="max-w-3xl mb-6">
+          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
+            Side by Side
+          </span>
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display mb-3">
+            Which Paper Method Should You Use?
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Every guide that explains how to calculate love percentage on paper picks one of these methods, so check which one yours uses before you compare scores. The table below sets them side by side.
+          </p>
+        </div>
+
+        <div className="overflow-x-auto mb-6">
+          <table className="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr className="border-b border-rose-200 bg-rose-50/60 text-slate-800">
+                <th className="py-3 px-4 font-bold">Method</th>
+                <th className="py-3 px-4 font-bold">What you count</th>
+                <th className="py-3 px-4 font-bold">How you add</th>
+                <th className="py-3 px-4 font-bold">What you get</th>
+                <th className="py-3 px-4 font-bold">Highest score</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900">TRUE LOVE</td>
+                <td className="py-3 px-4 text-slate-600">T, R, U, E, L, O, V, E in both names</td>
+                <td className="py-3 px-4 text-slate-600">Neighbours, keep last digit</td>
+                <td className="py-3 px-4 text-slate-600">Percentage</td>
+                <td className="py-3 px-4 font-mono text-slate-700">99</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900">LOVES, five letters</td>
+                <td className="py-3 px-4 text-slate-600">L, O, V, E, S in both names</td>
+                <td className="py-3 px-4 text-slate-600">Neighbours, keep last digit</td>
+                <td className="py-3 px-4 text-slate-600">Percentage</td>
+                <td className="py-3 px-4 font-mono text-slate-700">99</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900">LOVES, outer fold</td>
+                <td className="py-3 px-4 text-slate-600">Every unique letter in &quot;name LOVES name&quot;</td>
+                <td className="py-3 px-4 text-slate-600">First-plus-last, split 10 or more</td>
+                <td className="py-3 px-4 text-slate-600">Percentage</td>
+                <td className="py-3 px-4 font-mono text-slate-700">100</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900">LOVE times ten</td>
+                <td className="py-3 px-4 text-slate-600">L, O, V, E in both names</td>
+                <td className="py-3 px-4 text-slate-600">Add four counts, multiply by 10</td>
+                <td className="py-3 px-4 text-slate-600">Percentage</td>
+                <td className="py-3 px-4 font-mono text-slate-700">Over 100</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900">TRUE + LOVE totals</td>
+                <td className="py-3 px-4 text-slate-600">TRUE total, then LOVE total</td>
+                <td className="py-3 px-4 text-slate-600">Add each word to one digit</td>
+                <td className="py-3 px-4 text-slate-600">Percentage</td>
+                <td className="py-3 px-4 font-mono text-slate-700">99</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900">Letter-number</td>
+                <td className="py-3 px-4 text-slate-600">Every letter as a number from 1 to 9</td>
+                <td className="py-3 px-4 text-slate-600">Sum, combine, divide by 81, add 20</td>
+                <td className="py-3 px-4 text-slate-600">Percentage</td>
+                <td className="py-3 px-4 font-mono text-slate-700">100</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-medium text-slate-900">FLAMES</td>
+                <td className="py-3 px-4 text-slate-600">Letters left after crossing out shared ones</td>
+                <td className="py-3 px-4 text-slate-600">Count round the word FLAMES</td>
+                <td className="py-3 px-4 text-slate-600">A word</td>
+                <td className="py-3 px-4 font-mono text-slate-700">No number</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div className="max-w-3xl space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p>
+            If you want the one most guides mean, use TRUE LOVE with neighbouring adds. It always finishes, it needs no choices about how to handle a sum of 10 or more, and it matches the version this site&apos;s FLAMES page runs. If you want the classic school game, use the five-letter LOVES count.
+          </p>
+          <p>
+            If you want a word instead of a number, play FLAMES. The same two names can score 34% or 70% depending on the method, so the method, not the couple, decides the number.
+          </p>
+        </div>
+      </section>
+
+      {/* Section 8: Why scores differ */}
+      <section id="why-scores-differ" className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
+        <div className="max-w-3xl mb-6">
+          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
+            Same Names, Different Numbers
+          </span>
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display mb-3">
+            Why the Same Names Get Different Scores
+          </h2>
+        </div>
+
+        <div className="max-w-3xl space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p>
+            Three choices change the number, and they are all made before the first row is written. The first is the method: TRUE LOVE, LOVES, the short LOVE count and the letter-number formula all count different letters, so they start from different rows. The second is the adding rule: neighbours or outer fold, keep the last digit or split a two-digit sum, and each choice sends the pyramid down a different path. The third is the counting choice: whether the word LOVES itself is counted, and whether you use first names, full names or nicknames.
+          </p>
+          <p>
+            Ayesha and Bilal show how far apart the answers can sit. The five-letter LOVES count gives them <strong>34%</strong>, while the letter-number formula gives them <strong>70%</strong>. Neither number is wrong, because each follows its own rule from the same two names.
+          </p>
+          <p>
+            A nickname or a surname changes the letters, so it changes the score, and the same person can score differently under different spellings. That is why two friends can both explain how to calculate love percentage on paper and still get different numbers for the same couple.
+          </p>
+        </div>
+      </section>
+
+      {/* Section 9: Can it be 100% */}
+      <section id="can-it-be-100" className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
+        <div className="max-w-3xl mb-6">
+          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
+            The Ceiling
+          </span>
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display mb-3">
+            Can Love Percentage on Paper Be 100%?
+          </h2>
+        </div>
+
+        <div className="max-w-3xl space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p>
+            Whether you can reach 100% when you work out how to calculate love percentage on paper depends on the method, not on the couple. The TRUE LOVE adjacent method tops out at 99, because the last two digits can never read 100. The two-totals shortcut has the same ceiling for the same reason: two single digits set side by side top out at 99. The five-letter LOVES count also tops out at 99 when you keep only the last digit of each sum.
+          </p>
+          <p>
+            The outer-fold split rule can reach exactly 100%. It happens when a row reads 1, 0, 0, because the outer fold turns that into 100. Lena and Alessandro reach it that way.
+          </p>
+          <p>
+            The letter-number formula can also reach 100%, because its last step adds 20 to a remainder that can run to 80. The short LOVE count can pass 100% altogether when the four letter counts add to more than 10. A 100% on paper is a property of the arithmetic, not a verdict on two people. That is why any guide that shows how to calculate love percentage on paper should name its method before it promises a score.
+          </p>
+        </div>
+      </section>
+
+      {/* Section 10: Endless love */}
+      <section id="endless-love" className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
+        <div className="max-w-3xl mb-6">
+          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
+            When the Rows Loop
+          </span>
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display mb-3">
+            When the Numbers Never Settle: Endless Love
+          </h2>
+        </div>
+
+        <div className="max-w-3xl space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p>
+            The LOVES adding rule does not always finish. Iain G. Johnston, a biologist at the University of Birmingham, proved it in a 2016 paper called &quot;Endless love: On the termination of a playground number game&quot; (arXiv:1602.03556, published in Recreational Mathematics Magazine). He showed the game can fail in two ways: a row comes back that you already wrote, so the adding loops forever, or the rows keep getting longer instead of shorter.
+          </p>
+          <p>
+            Oliver and Lovell show the loop. Between them they hold L 4, O 2, V 2, E 2 and S 0, so the first row reads <span className="font-mono">4 2 2 2 0</span>. The rows then run <span className="font-mono">6 4 4 2</span>, <span className="font-mono">1 0 8 6</span>, <span className="font-mono">1 8 1 4</span>, <span className="font-mono">9 9 5</span>, and back to <span className="font-mono">1 8 1 4</span>.
+          </p>
+          <p>
+            The game never reaches two digits. Johnston called both outcomes endless love.
+          </p>
+          <p>
+            No pair of top-50 common first names does this, so it is rare on a school page. Adding surnames makes it more likely, because the counts get bigger: Johnston names Reese Witherspoon and Calvin Harris as a pair that does not settle. Names with no LOVES letters score lowest, and names with intermediate counts often do best: Connor and Evie average the highest scores when played against other UK top names. If your rows loop, switch to the TRUE LOVE adjacent rule, which always finishes because every row is one digit shorter than the last.
+          </p>
+          <p>
+            Anyone learning how to calculate love percentage on paper with the LOVES rule should know about the loop before they start.
+          </p>
+        </div>
+      </section>
+
+      {/* Section 11: Friendship */}
+      <section id="find-friendship-percentage-on-paper" className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
+        <div className="max-w-3xl mb-6">
+          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
+            For Friends Too
+          </span>
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display mb-3">
+            How to Find Friendship Percentage on Paper
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            The same counting finds friendship percentage on paper. Write two friends&apos; names instead of a couple&apos;s, run the same TRUE LOVE rows, and read the result as friendship rather than romance. The method does not know the relationship, so the same rows mean whatever the two names mean to each other.
+          </p>
+        </div>
+
+        <div className="overflow-x-auto mb-6">
+          <table className="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr className="border-b border-rose-200 bg-rose-50/60 text-slate-800">
+                <th className="py-3 px-4 font-bold">Percentage</th>
+                <th className="py-3 px-4 font-bold">What it means for friends</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              <tr>
+                <td className="py-3 px-4 font-mono text-slate-700">90 to 99</td>
+                <td className="py-3 px-4 text-slate-600">Best friends forever</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-mono text-slate-700">75 to 89</td>
+                <td className="py-3 px-4 text-slate-600">Super close</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-mono text-slate-700">60 to 74</td>
+                <td className="py-3 px-4 text-slate-600">Good friends</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-mono text-slate-700">45 to 59</td>
+                <td className="py-3 px-4 text-slate-600">A friendship that is growing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div className="max-w-3xl space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+          <p>
+            It also works as a name compatibility game on paper: two names go in, the adding rows do the work, and the final two digits are read as how well the names fit together. A true love compatibility test on paper is the same game with a different label, and the friendship calculator on this site runs the same idea for friends. If the score comes out low, try full names instead of nicknames: a surname adds letters to count, and a longer row gives the adding more room to climb.
+          </p>
+        </div>
+
+        <figure className="overflow-hidden rounded-2xl border border-rose-100">
+          <img
+            src={lovePercentageTrueLoveGames}
+            alt="Notebook page covered in hand-drawn hearts with the title True Love Games on Paper and TRUE LOVE written large in the middle"
+            loading="lazy"
+            width={1200}
+            height={1500}
+            className="w-full h-auto"
+          />
+          <figcaption className="px-4 py-2.5 text-[11px] text-slate-500 bg-rose-50/50 leading-relaxed">
+            The TRUE LOVE grid is only one of the paper games, and the same counting turns into friendship, compatibility and FLAMES games.
+          </figcaption>
+        </figure>
+      </section>
+
+      {/* Section 12: FLAMES on paper */}
+      <section id="flames-on-paper" className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
+        <div className="max-w-3xl mb-6">
+          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
+            A Word, Not a Number
+          </span>
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display mb-3">
+            FLAMES on Paper: A Word, Not a Number
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            FLAMES is the other paper game every school notebook knows, and it gives a word instead of a number. This is how to do flames on paper: cross out the letters two names share, count what is left, and strike letters from the word FLAMES until one remains.
+          </p>
+        </div>
+
+        <ol className="list-decimal list-inside space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl mb-6">
+          <li>Write both names, letters only.</li>
+          <li>Cross out the letters the two names share, one for one. If a letter appears twice in one name and once in the other, cross out only one pair.</li>
+          <li>Count the letters that are left.</li>
+          <li>Write F L A M E S and count that number round the word, crossing out the letter you land on.</li>
+          <li>Start the next count from the letter after the one you crossed out, and repeat until one letter remains.</li>
+          <li>Read the last letter: F is Friends, L is Lovers, A is Affection, M is Marriage, E is Enemies, and S is Siblings.</li>
+        </ol>
+
+        <div className="max-w-3xl space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p>
+            Rahul and Priya share R and A, so crossing those out leaves 6 letters. Counting 6 removes S, then F, then A, then L, then E, and the last letter is M, so the result is <strong>Marriage</strong>. The same count of 6 gives Marriage for Rahul and Shefali and for Rohan and Lenna alike, because the game reads only the count, not the names.
+          </p>
+          <p>
+            FLAMES is related to the Josephus problem, a counting-out game in which players are removed in a circle until one remains. The{' '}
+            <a href="/flames-calculator/" onClick={(e) => { e.preventDefault(); onNavigate('/flames-calculator/'); }} className="text-rose-600 font-semibold underline hover:text-rose-700">FLAMES calculator</a>{' '}
+            runs the same crossing-out online, and it is also a name compatibility test on paper for anyone who wants a word rather than a percentage.
+          </p>
+        </div>
+      </section>
+
+      {/* Section 13: Paper vs online */}
+      <section id="paper-vs-online" className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
         <div className="max-w-3xl mb-6">
           <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
             Side-by-Side Comparison
           </span>
           <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display mb-3">
-            Paper Love Calculation vs. Online Love Calculator
+            Paper vs Online Love Calculator
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Understanding the difference helps you enjoy paper calculations for nostalgic fun while relying on digital algorithms for richer relationship insights.
+            Both versions answer the same question, how to calculate love percentage on paper, but they use different formulas to get there. The table below sets the paper method against the online version. This comparison puts the paper love meter against its online competitors on the same two names.
           </p>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto mb-6">
           <table className="w-full text-xs text-left border-collapse">
             <thead>
               <tr className="border-b border-rose-200 bg-rose-50/60 text-slate-800">
                 <th className="py-3 px-4 font-bold">Feature</th>
-                <th className="py-3 px-4 font-bold">Notebook Paper Method</th>
-                <th className="py-3 px-4 font-bold">CalculateLove Online Engine</th>
+                <th className="py-3 px-4 font-bold">Notebook paper method</th>
+                <th className="py-3 px-4 font-bold">Online love calculator</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               <tr>
-                <td className="py-3 px-4 font-medium text-slate-900">Calculation Speed</td>
-                <td className="py-3 px-4 text-slate-600">3-5 minutes with pen &amp; paper</td>
-                <td className="py-3 px-4 text-emerald-600 font-semibold">Instant (less than 1 second)</td>
+                <td className="py-3 px-4 font-medium text-slate-900">Speed</td>
+                <td className="py-3 px-4 text-slate-600">3 to 5 minutes by hand</td>
+                <td className="py-3 px-4 text-slate-600">Instant</td>
               </tr>
               <tr>
-                <td className="py-3 px-4 font-medium text-slate-900">Algorithm Type</td>
-                <td className="py-3 px-4 text-slate-600">Manual digit summation</td>
-                <td className="py-3 px-4 text-slate-600">Deterministic phonetic harmonics + vowel vibration</td>
+                <td className="py-3 px-4 font-medium text-slate-900">What it counts</td>
+                <td className="py-3 px-4 text-slate-600">Letters in two names</td>
+                <td className="py-3 px-4 text-slate-600">Letters, and more besides</td>
               </tr>
               <tr>
-                <td className="py-3 px-4 font-medium text-slate-900">Dimensional Breakdown</td>
-                <td className="py-3 px-4 text-slate-600">Only single overall percentage</td>
-                <td className="py-3 px-4 text-emerald-600 font-semibold">4 Pillars: Communication, Emotional Safety, Chemistry, Longevity</td>
+                <td className="py-3 px-4 font-medium text-slate-900">Shows its working</td>
+                <td className="py-3 px-4 text-slate-600">Every row on the page</td>
+                <td className="py-3 px-4 text-slate-600">Only if the tool prints it</td>
               </tr>
               <tr>
-                <td className="py-3 px-4 font-medium text-slate-900">Age &amp; Couple Dynamics</td>
-                <td className="py-3 px-4 text-slate-600">Not supported</td>
-                <td className="py-3 px-4 text-emerald-600 font-semibold">Customizable couple vibes &amp; age alignment</td>
+                <td className="py-3 px-4 font-medium text-slate-900">Needs</td>
+                <td className="py-3 px-4 text-slate-600">A pen and a sheet of paper</td>
+                <td className="py-3 px-4 text-slate-600">A phone or a browser</td>
               </tr>
               <tr>
-                <td className="py-3 px-4 font-medium text-slate-900">Shareable Love Card</td>
-                <td className="py-3 px-4 text-slate-600">Handwritten notebook page</td>
-                <td className="py-3 px-4 text-emerald-600 font-semibold">High-res downloadable 1080×1350 certificate for WhatsApp Status</td>
+                <td className="py-3 px-4 font-medium text-slate-900">Share</td>
+                <td className="py-3 px-4 text-slate-600">A handwritten page</td>
+                <td className="py-3 px-4 text-slate-600">A card or a link</td>
               </tr>
               <tr>
                 <td className="py-3 px-4 font-medium text-slate-900">Privacy</td>
-                <td className="py-3 px-4 text-slate-600">Notebook can be seen by others</td>
-                <td className="py-3 px-4 text-emerald-600 font-semibold">100% private, executed locally in browser</td>
+                <td className="py-3 px-4 text-slate-600">Anyone can see the notebook</td>
+                <td className="py-3 px-4 text-slate-600">Runs in your browser</td>
               </tr>
             </tbody>
           </table>
         </div>
+
+        <div className="max-w-3xl space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p>
+            The love calculator paper version travels where the online one cannot: into classrooms, onto trains, and onto any scrap of paper with a pen nearby. The{' '}
+            <a href="/love-calculator/" onClick={(e) => { e.preventDefault(); onNavigate('/love-calculator/'); }} className="text-rose-600 font-semibold underline hover:text-rose-700">love calculator</a>{' '}
+            on this site runs the same two names through its own formula in under a second, and it adds a phonetic reading and a downloadable certificate that paper cannot give. A love tester on paper gives the same answer every time, and so does the online version, because both run a fixed rule on the same letters.
+          </p>
+        </div>
       </section>
 
-      {/* Internal Linking & Next Steps */}
-      <section className="bg-rose-50/50 rounded-3xl border border-rose-200/80 p-6 sm:p-8 mb-12">
-        <h2 className="text-lg sm:text-xl font-bold text-slate-900 font-display mb-3">
-          Explore Other Popular Love &amp; Compatibility Tests
-        </h2>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-          CalculateLove offers specialized compatibility calculators designed for every stage of your relationship journey:
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <a
-            href="/love-calculator/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/love-calculator/');
-            }}
-            className="p-4 rounded-2xl bg-white border border-rose-200 text-left hover:border-rose-300 transition-colors shadow-2xs group"
-          >
-            <span className="text-xs font-bold text-rose-600 group-hover:text-rose-700 block mb-1">
-              Love Calculator by Name →
-            </span>
-            <p className="text-[11px] text-slate-500 leading-relaxed">
-              Test true love percentage between two names with 4-pillar dimensional insights.
-            </p>
-          </a>
-
-          <a
-            href="/flames-calculator/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/flames-calculator/');
-            }}
-            className="p-4 rounded-2xl bg-white border border-rose-200 text-left hover:border-rose-300 transition-colors shadow-2xs group"
-          >
-            <span className="text-xs font-bold text-rose-600 group-hover:text-rose-700 block mb-1">
-              FLAMES Game Calculator →
-            </span>
-            <p className="text-[11px] text-slate-500 leading-relaxed">
-              The classic school game that determines Friends, Lovers, Affection, Marriage, Enemies, or Siblings.
-            </p>
-          </a>
-
-          <a
-            href="/love-calculator-by-date-of-birth/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/love-calculator-by-date-of-birth/');
-            }}
-            className="p-4 rounded-2xl bg-white border border-rose-200 text-left hover:border-rose-300 transition-colors shadow-2xs group"
-          >
-            <span className="text-xs font-bold text-rose-600 group-hover:text-rose-700 block mb-1">
-              DOB Compatibility Test →
-            </span>
-            <p className="text-[11px] text-slate-500 leading-relaxed">
-              Calculate Life Path number harmony (1-9) using both partners&apos; dates of birth.
-            </p>
-          </a>
+      {/* Section 14: Is it accurate */}
+      <section id="is-it-accurate" className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
+        <div className="max-w-3xl mb-6">
+          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
+            The Honest Answer
+          </span>
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display mb-3">
+            Is Love Percentage on Paper Accurate?
+          </h2>
         </div>
+
+        <div className="max-w-3xl space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p>
+            No. A love percentage on paper is a game based on spelling, and the number comes from letters, not from feelings. No count of L, O, V, E or S can know how two people get on, how they argue, or whether they want the same things. The score is repeatable, which is a different claim from being true: the same two names give the same number every time, because the rule never changes.
+          </p>
+          <p>
+            Research on matching says the same thing in a stronger form. A 2012 review led by Eli Finkel, published in Psychological Science in the Public Interest, found no published peer-reviewed evidence that any matching algorithm could predict how well two specific people would get along once they actually met. A 2017 study in Psychological Science by Samantha Joel, Paul Eastwick and Finkel ran machine learning on speed-dating data, using more than a hundred traits collected before people met.
+          </p>
+          <p>
+            The models could predict how much a given person tended to like others, but they could not predict the unique spark between one specific pair. A 2020 study in PNAS by Joel and a large group of collaborators pooled 43 datasets covering more than 11,000 couples, and found that variables describing the relationship itself, such as how appreciated someone felt and how committed they perceived their partner to be, predicted outcomes better than either partner&apos;s individual traits.
+          </p>
+          <p>
+            That is why the paper game is best used as a conversation starter. It gives two people a number to laugh about and a question to answer, and the conversation that follows is worth more than the score. Psychologist Robert Sternberg&apos;s triangular theory names three components of love as intimacy, passion and commitment, and researcher John Gottman&apos;s work points to how couples handle conflict and repair after it. None of those live in a name, which is why a low score on paper says nothing about a real relationship.
+          </p>
+          <p>
+            The best use of how to calculate love percentage on paper is to start that conversation, not to end it.
+          </p>
+        </div>
+      </section>
+
+      {/* Section 15: Common mistakes */}
+      <section id="common-mistakes" className="bg-white rounded-3xl border border-rose-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
+        <div className="max-w-3xl mb-6">
+          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
+            Check Your Work
+          </span>
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display mb-3">
+            Common Mistakes That Change Your Score
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Most mistakes in how to calculate love percentage on paper come from the counting, not the adding. Check your counts before you blame the rows.
+          </p>
+        </div>
+
+        <ul className="list-disc list-inside space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
+          <li>Counting the word LOVES itself. Some guides count L, O, V, E and S in the two names only, and others count them in &quot;name LOVES name&quot; too. The two give different scores, so pick one and say which.</li>
+          <li>Mixing adding rules mid-game. Neighbours in one row and outer fold in the next will not match anyone else&apos;s pyramid.</li>
+          <li>Using a nickname for one pair and full names for another. Different letters give different scores, so agree on one format first.</li>
+          <li>Missing a double letter. Emma has two E&apos;s and two L&apos;s, and each one counts.</li>
+          <li>Dropping the leading zero. A final row of 0 and 5 reads as 5%, not 50%.</li>
+          <li>Counting E twice in TRUE LOVE. Count E once, then write the same total in both E positions.</li>
+          <li>Forgetting that name order matters in the outer-fold method. Sort the names first, or the same pair can score differently depending on which name you write first.</li>
+          <li>Skipping the check. Run the same pair a second time and compare the rows: if a count differs somewhere, one of the tallies was wrong.</li>
+        </ul>
       </section>
 
       {/* Editorial Articles */}
@@ -533,7 +970,13 @@ export const LovePercentageOnPaperPage: React.FC<Props> = ({ onNavigate }) => {
       />
 
       {/* FAQ Section */}
-      <FAQSection faqs={faqs} />
+      <div id="frequently-asked-questions">
+        <FAQSection faqs={faqs} />
+      </div>
+
+      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-center max-w-3xl mx-auto mt-10">
+        Now you know how to calculate love percentage on paper, so pick one method, use it the same way every time, and treat the number as a game. The rows are the fun part: they show every step, they can be checked by anyone watching, and they turn two names into a number you can argue about. Love percentage by names on paper is a parlour game, not a verdict, and it is at its best when the score starts a conversation instead of ending one.
+      </p>
     </div>
   );
 };
