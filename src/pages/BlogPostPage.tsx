@@ -35,13 +35,33 @@ const BLOG_IMAGES: Record<string, BlogImage> = {
   'life-path-numbers-circle.webp': { src: lifePathNumbersImage, width: 800, height: 1600, figureClass: 'mx-auto w-full max-w-[300px] my-8' },
 };
 
-// Render **bold** markers in blog copy as real bold text. The old posts were
-// written with markdown-style markers but the renderer never parsed them,
-// so they showed as literal asterisks. Unmatched ** is left as-is.
-const renderInline = (text: string) =>
-  text.split(/(\*\*[^*]+\*\*)/g).map((part, i) => {
+// Render **bold** markers in blog copy as real bold text, and [text](/path/)
+// internal links as real links. The old posts were written with markdown-style
+// markers but the renderer never parsed them, so they showed as literal
+// asterisks. Unmatched ** is left as-is. Only the [text](/internal-path/)
+// form is linked; anything else (including image lines, which never reach
+// this function) is left untouched.
+const renderInline = (text: string, onNavigate: (path: string) => void) =>
+  text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(\/[^)\s]+\))/g).map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return <strong key={i}>{part.slice(2, -2)}</strong>;
+    }
+    const linkMatch = part.match(/^\[([^\]]+)\]\((\/[^)\s]+)\)$/);
+    if (linkMatch) {
+      const href = linkMatch[2];
+      return (
+        <a
+          key={i}
+          href={href}
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate(href);
+          }}
+          className="text-rose-600 hover:text-rose-700 font-semibold underline decoration-rose-300 underline-offset-2"
+        >
+          {linkMatch[1]}
+        </a>
+      );
     }
     return part;
   });
@@ -194,27 +214,27 @@ export const BlogPostPage: React.FC<Props> = ({ slug, onNavigate }) => {
                 key={idx}
                 className="text-lg font-bold text-slate-900 font-display pt-4 pb-1"
               >
-                {renderInline(paragraph.replace('### ', ''))}
+                {renderInline(paragraph.replace('### ', ''), onNavigate)}
               </h3>
             );
           }
           if (paragraph.startsWith('- ')) {
             return (
               <li key={idx} className="ml-5 list-disc text-slate-700">
-                {renderInline(paragraph.replace('- ', ''))}
+                {renderInline(paragraph.replace('- ', ''), onNavigate)}
               </li>
             );
           }
           if (/^\d+\.\s/.test(paragraph)) {
             return (
               <p key={idx} className="font-medium text-slate-800">
-                {renderInline(paragraph)}
+                {renderInline(paragraph, onNavigate)}
               </p>
             );
           }
           return (
             <p key={idx} className="leading-relaxed">
-              {renderInline(paragraph)}
+              {renderInline(paragraph, onNavigate)}
             </p>
           );
         })}
