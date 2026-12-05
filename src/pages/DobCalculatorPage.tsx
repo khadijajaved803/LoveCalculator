@@ -23,9 +23,7 @@ import {
   Moon,
   Sun,
   BookOpen,
-  CheckCircle2,
   Layers,
-  Award,
 } from 'lucide-react';
 import dobImage from '../assets/images/birth_chart_calendar_1792219741407.webp';
 import ageGapCalendarsImage from '../assets/images/love-calculator-by-date-of-birth-age-gap-calendars.webp';
@@ -70,8 +68,27 @@ export const DobCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
     setError('');
   };
 
+  const ageDifference = (from: string, to: string): { years: number; months: number; days: number } => {
+    const a = new Date(from);
+    const b = new Date(to);
+    const [start, end] = a <= b ? [a, b] : [b, a];
+    let years = end.getFullYear() - start.getFullYear();
+    let months = end.getMonth() - start.getMonth();
+    let days = end.getDate() - start.getDate();
+    if (days < 0) {
+      months -= 1;
+      days += new Date(end.getFullYear(), end.getMonth(), 0).getDate();
+    }
+    if (months < 0) {
+      years -= 1;
+      months += 12;
+    }
+    return { years, months, days };
+  };
+
   const getDobCardOptions = () => {
     if (!result) throw new Error('No result');
+    const gap = ageDifference(dob1, dob2);
     return {
       type: 'dob' as const,
       names: { person1: name1, person2: name2 },
@@ -79,7 +96,7 @@ export const DobCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
       tagline: result.hinglishTagline,
       suggestion: result.hinglishSuggestion,
       tip: result.hinglishTip,
-      details: `Life Path ${result.lp1} & Life Path ${result.lp2} · ${result.harmonyStatus}`,
+      details: `Life Path ${result.lp1} & Life Path ${result.lp2} · ${result.harmonyStatus} · Age gap ${gap.years}y ${gap.months}m ${gap.days}d`,
     };
   };
 
@@ -177,39 +194,64 @@ export const DobCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
 
   const faqs = [
     {
-      question: 'How is a Life Path Number calculated from a Date of Birth?',
+      question: 'Can I use a love calculator by date of birth?',
       answer:
-        'A Life Path number is derived by summing all digits of the birth day, month, and year, and reducing them recursively until a single digit from 1 to 9 is obtained.',
+        'Yes. The date alone is enough for a Life Path score, a Sun sign and a birth number. You do not need a birth time, a birth place or a name. The name is only a label on the result. If you want a fuller reading, add the birth time and place for a birth chart, or use kundali matching for the traditional Indian check.',
     },
     {
-      question: 'Which Life Path numbers are considered natural partners?',
+      question: 'What is a 100 love calculator?',
       answer:
-        'Numbers belonging to the same Pythagorean Triad often experience immediate harmony. For example, the 3-6-9 triad thrives on warmth, creativity, and family, while the 2-4-8 triad excels in security and practical foundations.',
+        'A 100 love calculator is a tool that claims to return scores up to 100%. This tool is not one: its score runs from 72% to 98% by design, because it starts at 84 for a harmonious pair or 72 for any other pair and adds at most 14. A tool that returns 100% is claiming certainty from two birth dates, and no date-of-birth calculation can be certain.',
     },
     {
-      question: 'Can a love calculator by name and date of birth indicate soulmate compatibility?',
+      question: 'Is love meter marriage compatibility real?',
       answer:
-        'Date of birth and Life Path calculations evaluate energetic pacing, emotional temperaments, and long-term values. When combined with phonetic name resonance, it gives couples a deep, meaningful look into their potential as soulmates.',
+        'A love meter cannot prove a marriage will work. It can show whether two Life Path numbers are harmonious and whether the age difference is large, and kundali matching can show whether the Moon signs agree. But a marriage is decided by how two people talk, argue, forgive and share money, and none of that is in a birth date. Use the meter as a first look, not as a decision.',
     },
     {
-      question: 'Can two people with incompatible Life Path numbers have a great relationship?',
+      question: 'Can I share the result on WhatsApp?',
       answer:
-        'Absolutely! Numerology highlights contrasting energetic styles. Contrasting numbers frequently balance each other beautifully through complementary strengths and intentional empathy.',
+        'Yes. The result page has a share button, and the score, the two Life Path numbers and the age difference are shown on one screen, so a screenshot works as well. Sharing the result is free, and the people you share it with do not need to enter their own dates to see it.',
     },
     {
-      question: 'What are Master Numbers in relationship numerology?',
+      question: 'How do I calculate my astrology compatibility?',
       answer:
-        'The numbers 11, 22, and 33 are considered Master Numbers. When present in a birth chart, they reflect heightened intuition, deep emotional sensitivity, and visionary life missions, requiring partners who offer patient emotional grounding.',
+        'Start with the two Sun signs from the table above, then add the Moon signs if you know the birth times. The Sun sign shows how two people present themselves, and the Moon sign shows how they feel at home. For a fuller check, use a birth chart calculator, which needs the date, time and place of both people.',
     },
     {
-      question: 'Is date of birth matching more accurate than name matching?',
+      question: 'What is a good compatibility score?',
       answer:
-        'While name matching reveals phonetic attraction, cultural familiarity, and spoken chemistry, date of birth calculations reflect deeper psychological temperaments and core personality traits that remain consistent over a lifetime.',
+        'On this tool, 90% or above is a strong result. The pair is harmonious and the date variation is high. From 84% to 89% is good. From 72% to 83% the numbers are not directly harmonious, so read the two Life Path meanings to see where the friction is. The score never goes below 72%, so even the lowest result here is a passing score.',
     },
     {
-      question: 'Does birth time matter for this Life Path calculation?',
+      question: 'Is this compatibility test free?',
       answer:
-        'No. Pythagorean numerology relies strictly on the solar calendar date (day, month, and year). Exact birth times are only required for advanced Vedic astrology (Kundli) Lagna and Moon Nakshatra charts.',
+        'Yes. The calculator is free to use, with no sign-up and no payment. You can run it as many times as you like, for as many pairs as you like, and sharing the result is free too.',
+    },
+    {
+      question: 'Will compatibility ensure a successful relationship?',
+      answer:
+        'No. Compatibility shows whether two numbers or two signs get on, but a relationship is built on how two people talk, argue, forgive and support each other. The 2020 Joel, Eastwick and Finkel study found that algorithms could barely predict the unique chemistry between two particular people. Treat a good score as a good start, not a guarantee.',
+    },
+    {
+      question: 'Does compatibility matter more than love?',
+      answer:
+        'No. Compatibility is about how easily two people fit together, and love is about how much they want to. A couple with a low score can last if they talk honestly and work at it, and a couple with a high score can fail if they stop listening. The score measures the fit, not the feeling.',
+    },
+    {
+      question: 'Should I make relationship decisions based only on a compatibility test?',
+      answer:
+        'No. A compatibility test is a first look, not a decision. If the score is low, talk to your partner about the friction it names before you decide anything. If the score is high, enjoy it, but do not skip the conversations that actually build a relationship. The test reads numbers; you have to read the person.',
+    },
+    {
+      question: 'How do I find my soulmate by date of birth?',
+      answer:
+        'A date of birth cannot find a soulmate, because a soulmate is a person you meet, not a number you calculate. What a date-of-birth calculator can do is show whether two people you already know have harmonious Life Path numbers. If you want to check a person you have met, enter both birth dates and read the two Life Path meanings together.',
+    },
+    {
+      question: 'Is love meter true?',
+      answer:
+        'A love meter is true in the sense that it follows its own method every time: the same two birth dates always give the same score. It is not true in the sense of a fact, because no birth date can prove how two people will get on. Read it as a numerology reading, not as a prediction.',
     },
   ];
 
@@ -218,7 +260,7 @@ export const DobCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
     '@type': 'WebApplication',
     'name': 'Date of Birth Love Calculator & Life Path Compatibility Test',
     'url': 'https://calculatelove.online/love-calculator-by-date-of-birth/',
-    'description': 'Free birth date compatibility calculator and numerology Life Path matching engine.',
+    'description': 'Love calculator by date of birth: Life Path numbers, a score and the age gap from two dates. Free and online.',
     'applicationCategory': 'EntertainmentApplication',
     'operatingSystem': 'All',
   };
@@ -226,8 +268,8 @@ export const DobCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
       <SEOHead
-        title="Love Calculator by Date of Birth | Life Path Match"
-        description="Calculate love compatibility by date of birth, Life Path match (1-9) and the age difference between two birthdays. Free, private, in your browser."
+        title="Love Calculator by Date of Birth: Free and Real Astrology Online"
+        description="Love calculator by date of birth: Life Path numbers, a score and the age gap from two dates. Free and online."
         canonicalPath="/love-calculator-by-date-of-birth/"
         schemaJson={schemaJson}
       />
@@ -250,7 +292,7 @@ export const DobCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
           Love Calculator by Date of Birth
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed text-balance">
-          Explore love compatibility by date of birth, Life Path number harmony, and soulmate alignment with personalized relationship predictions.
+          A love calculator by date of birth turns two birth dates into a compatibility score. You enter two names and two birth dates, and the tool reads the digits of the dates to find a Life Path number for each person, then compares the two numbers and shows the age difference between them. It is a numerology reading, not a science test, and it is free to use.
         </p>
       </div>
 
@@ -546,13 +588,23 @@ export const DobCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
                   </div>
                 </div>
 
+                <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-slate-600 space-y-2">
+                  <div className="flex items-center gap-1.5 font-bold text-slate-900">
+                    <Calendar className="w-3.5 h-3.5 text-rose-500" />
+                    <span>Age Difference Between the Two Birth Dates</span>
+                  </div>
+                  <p className="text-[11px] leading-relaxed">
+                    {name1} and {name2} are {ageDifference(dob1, dob2).years} years, {ageDifference(dob1, dob2).months} months and {ageDifference(dob1, dob2).days} days apart. The age gap is shown here, but it does not change the score: the score comes only from the two Life Path numbers and the small date variation.
+                  </p>
+                </div>
+
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-2">
                   <div className="flex items-center gap-1.5 font-bold text-slate-900">
                     <ShieldCheck className="w-3.5 h-3.5 text-rose-500" />
                     <span>Pythagorean Reduction Principles</span>
                   </div>
                   <p className="text-[11px] leading-relaxed">
-                    Every date of birth resolves to a single root number representing natural life rhythm, temperamental priorities, and personal vibration.
+                    Every date of birth reduces to a single root number from 1 to 9. Master numbers 11, 22 and 33 are reduced further to 2, 4 and 6, so the final Life Path is always 1 to 9. The score never goes below 72% and never reaches 99% or 100%.
                   </p>
                 </div>
               </div>
@@ -561,269 +613,754 @@ export const DobCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
         )}
       </div>
 
+      {/* Quick answer: below the calculator so the tool sits above the fold */}
+      <blockquote className="mb-12 rounded-r-2xl border-l-4 border-rose-500 bg-rose-50/70 px-5 py-4 text-left">
+        <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+          Use the{' '}
+          <a href="#how-the-love-calculator-by-date-of-birth-works" className="text-rose-600 hover:underline font-semibold">
+            free love calculator by date of birth
+          </a>{' '}
+          above: type two names and two birth dates, and you get a score from 72% to 98%, two Life Path numbers, and the age difference in years, months and days.
+        </p>
+      </blockquote>
+
       {/* Unique In-Depth Editorial Showcase & Guide Section */}
       <div className="mt-12 space-y-12">
-        {/* Featured Editorial Banner with Generated Image */}
-        <div className="rounded-3xl overflow-hidden border border-indigo-200 bg-slate-900 text-white shadow-lg relative">
-          <div className="grid grid-cols-1 md:grid-cols-2 items-center">
-            <div className="p-8 sm:p-10 space-y-4">
-              <span className="text-xs uppercase tracking-widest text-indigo-300 font-semibold flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5 text-indigo-300" />
-                <span>Cosmic Solar Pacing & Pythagorean Geometry</span>
-              </span>
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold font-display leading-tight text-white">
-                Life Path Compatibility: The Soul Rhythm of Your Birth Date
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                While names represent outward social presentation, your date of birth is an immutable cosmic imprint. In classical Pythagorean numerology, the day you entered the world reveals your innate behavioral tendencies, emotional requirements, and instinctual reaction under pressure.
-              </p>
-              <div className="pt-2 flex flex-wrap gap-2 text-xs">
-                <span className="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
-                  ✓ Day + Month + Year Synthesis
-                </span>
-                <span className="px-3 py-1 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/30">
-                  ✓ Harmonic Triads (3-6-9)
-                </span>
-                <span className="px-3 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30">
-                  ✓ Master Numbers (11 & 22)
-                </span>
-              </div>
-            </div>
-            <div className="h-64 md:h-full aspect-4/3 overflow-hidden bg-slate-950 flex items-center justify-center">
-              <img
-                src={dobImage}
-                alt="Mystical celestial calendar wheel with astrological constellations and sacred geometry charts"
-                className="w-full h-full object-cover opacity-90 transition-transform duration-500 hover:scale-105"
-                loading="lazy"
-                referrerPolicy="no-referrer"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Section 1: The 1 to 9 Life Path Compatibility Matrix */}
-        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
-              <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
-              <span>Life Path Archetypes (1 to 9)</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
-              Life Path Numbers in Love: How Your Birth Date Shapes Relationship Harmony
-            </h2>
-            <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-              Every single-digit Life Path number (1 through 9) embodies distinct romantic inclinations, communication needs, and ideal partners:
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-            {[
-              {
-                num: 1,
-                title: 'The Pioneering Leader',
-                trait: 'Bold, autonomous, goal-oriented',
-                matches: 'Best with 3, 5, 7',
-                desc: 'Values personal freedom and hates being micromanaged. Thrives with a confident partner who pursues their own ambitions with equal passion.',
-              },
-              {
-                num: 2,
-                title: 'The Empathetic Diplomat',
-                trait: 'Gentle, intuitive, peacekeeper',
-                matches: 'Best with 2, 4, 6, 8',
-                desc: 'Craves emotional security and deep one-on-one devotion. Radiates kindness and seeks a steady, protective, and affectionate companion.',
-              },
-              {
-                num: 3,
-                title: 'The Expressive Romantic',
-                trait: 'Charismatic, playful, artistic',
-                matches: 'Best with 1, 3, 6, 9',
-                desc: 'Brings laughter, spontaneous road trips, and social sparkle to relationships. Needs verbal appreciation and lively banter every single day.',
-              },
-              {
-                num: 4,
-                title: 'The Structured Anchor',
-                trait: 'Loyal, grounded, dependable',
-                matches: 'Best with 2, 4, 7, 8',
-                desc: 'The bedrock of lasting marriage. Highly practical, values financial stability, and shows affection through steadfast acts of service.',
-              },
-              {
-                num: 5,
-                title: 'The Free-Spirited Explorer',
-                trait: 'Curious, versatile, adventurous',
-                matches: 'Best with 1, 3, 5, 7',
-                desc: 'Despises monotony and predictable routines. Loves traveling, learning new skills, and requires an open-minded, adaptable partner.',
-              },
-              {
-                num: 6,
-                title: 'The Loving Caregiver',
-                trait: 'Nurturing, protective, harmonious',
-                matches: 'Best with 2, 3, 6, 9',
-                desc: 'The domestic heart of relationships. Dedicated to family well-being, creating a warm hospitable home, and providing steady emotional solace.',
-              },
-              {
-                num: 7,
-                title: 'The Spiritual Thinker',
-                trait: 'Analytical, introspective, perceptive',
-                matches: 'Best with 1, 4, 5, 7',
-                desc: 'Needs intellectual depth and comfortable quiet solitude. Connects through profound philosophical debates, books, and shared values.',
-              },
-              {
-                num: 8,
-                title: 'The Visionary Manifestor',
-                trait: 'Ambitious, resilient, strategic',
-                matches: 'Best with 2, 4, 6, 8',
-                desc: 'Driven by legacy and material accomplishments. Highly generous and protective, seeking an equally capable, encouraging partner.',
-              },
-              {
-                num: 9,
-                title: 'The Universal Humanitarian',
-                trait: 'Compassionate, idealistic, wise',
-                matches: 'Best with 3, 6, 9',
-                desc: 'Deeply empathetic with a global perspective. Believes in unconditional love, artistic beauty, and mutual self-transcendence.',
-              },
-            ].map((lp) => (
-              <div key={lp.num} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-2 hover:border-indigo-300 transition-colors">
-                <div className="flex items-center justify-between">
-                  <span className="w-7 h-7 rounded-full bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center">
-                    {lp.num}
-                  </span>
-                  <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200">
-                    {lp.matches}
-                  </span>
-                </div>
-                <h4 className="font-bold text-sm text-slate-900">{lp.title}</h4>
-                <p className="text-[11px] text-indigo-900/80 font-medium">{lp.trait}</p>
-                <p className="text-xs text-slate-600 leading-relaxed">{lp.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Section 2: The 3 Harmonic Triads */}
-        <section className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-lg space-y-6">
-          <div className="max-w-3xl">
-            <span className="text-xs uppercase tracking-widest text-indigo-300 font-semibold block mb-2">
-              Pythagorean Triads
-            </span>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold font-display">
-              The 3 Cosmic Triads of Relationship Harmony
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
-              In numerological philosophy, numbers that share the same triad possess natural vibrational resonance, reducing misunderstandings:
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
-            <div className="p-5 rounded-2xl bg-white/10 border border-white/10 backdrop-blur-sm space-y-2">
-              <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider block">Triad 1 (1 - 5 - 7)</span>
-              <h3 className="font-bold text-base text-white">The Intellectual & Freedom Triad</h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                United by visionary thinking, mental curiosity, and personal independence. Partners in this triad give each other breathing room and connect deeply through ideas.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white/10 border border-white/10 backdrop-blur-sm space-y-2">
-              <span className="text-xs font-bold text-emerald-300 uppercase tracking-wider block">Triad 2 (2 - 4 - 8)</span>
-              <h3 className="font-bold text-base text-white">The Grounded Manifestation Triad</h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                The pillars of real-world stability. They excel in building financial security, managing long-term household responsibilities, and creating dependable routines.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white/10 border border-white/10 backdrop-blur-sm space-y-2">
-              <span className="text-xs font-bold text-rose-300 uppercase tracking-wider block">Triad 3 (3 - 6 - 9)</span>
-              <h3 className="font-bold text-base text-white">The Creative & Heart Triad</h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                The emotional heart center. Connected through warm empathy, artistic pursuits, hospitality, caring for children and elders, and celebrating every small joy in life.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Section 3: Master Numbers 11 & 22 */}
-        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-4">
-          <div className="flex items-center gap-2 text-xs font-bold text-purple-800 uppercase tracking-wider">
-            <Award className="w-4 h-4 text-purple-600" />
-            <span>Advanced Numerology</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 font-display">
-            Master Numbers 11 & 22 in Romantic Relationships
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            When birth dates reduce to 11 or 22 before single-digit reduction, they carry heightened spiritual and energetic potential. Master Number 11 individuals possess profound intuitive empathy, often sensing their partner&apos;s moods before a single word is spoken. Master Number 22 individuals are master architects of long-term security, turning visionary marital dreams into practical realities. Both numbers require partners who provide grounded emotional calm and unconditional loyalty.
-          </p>
-        </section>
-
-        {/* Section 4: The Age Gap Between Two Birth Dates */}
+        {/* Section 1: What is a love calculator by date of birth */}
         <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
               <Calendar className="w-3.5 h-3.5 text-rose-600" />
-              <span>Age Gap & Birth Dates</span>
+              <span>The Basics</span>
             </div>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
-              Age Difference Calculator: What the Gap Between Two Birth Dates Adds to a Match
+            <h2 id="what-is-a-love-calculator-by-date-of-birth" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              What is a love calculator by date of birth
             </h2>
           </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              This tool reads two birth dates and returns a compatibility score. It does not read names, faces or messages. It reads only the digits of the two dates, and from those digits it works out a Life Path number for each person. The two numbers are then compared, and the tool shows a score, the two Life Path numbers, and the age difference between the two birth dates.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A birth date holds only three things a calculator can read. The first is the two Life Path numbers, one from each date. The second is the two birth-day numbers, which come from the day of the month alone.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The third is the gap between the dates, which is the age difference. Nothing else is in a date, and no honest calculator claims to read anything else from it.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              That makes it different from a name calculator, which reads letters, and from a birth-chart tool, which needs a time and a place. A date-of-birth calculator sits between them: it needs more than a name, but less than a full chart. It is also different from kundali matching, which reads the Moon and the planets from the birth details and scores the pair out of 36 gunas.
+            </p>
+          </div>
+        </section>
 
+        {/* Section 2: How the love calculator by date of birth works */}
+        <section className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-lg space-y-6">
+          <div className="max-w-3xl">
+            <span className="text-xs uppercase tracking-widest text-indigo-300 font-semibold block mb-2">
+              Step by Step
+            </span>
+            <h2 id="how-the-love-calculator-by-date-of-birth-works" className="text-xl sm:text-2xl md:text-3xl font-extrabold font-display">
+              How the love calculator by date of birth works
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+              Love calculator by date of birth tools work in three steps. First, each birth date is reduced to a Life Path number from 1 to 9. Second, the two Life Path numbers are compared against a harmony list. Third, a small variation is added from the two dates themselves, so two pairs with the same Life Path numbers can still get different scores.
+            </p>
+          </div>
+
+          <ol className="max-w-3xl list-decimal space-y-3 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <li>Enter two names and two birth dates. The names are labels only; the score comes from the dates.</li>
+            <li>The tool adds up all the digits of each birth date and reduces the total to a single number from 1 to 9. That is the Life Path number.</li>
+            <li>The two Life Path numbers are compared. If they are directly harmonious, the score starts at 84. If not, it starts at 72.</li>
+            <li>A small number from 0 to 14 is added, worked out from the two dates together. The score is capped at 98, so it never goes above 98 and never below 72.</li>
+          </ol>
+
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-white/20 rounded-2xl overflow-hidden">
+              <caption className="sr-only">The four steps of the date-of-birth calculation and what each one produces</caption>
+              <thead>
+                <tr className="bg-white/10 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Step</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">What happens</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-white/10">
+                  <td className="px-4 py-2 font-mono text-slate-300">1</td>
+                  <td className="px-4 py-2 text-slate-300">Add the digits of each birth date</td>
+                  <td className="px-4 py-2 text-slate-300">Two Life Path numbers, 1 to 9</td>
+                </tr>
+                <tr className="border-t border-white/10">
+                  <td className="px-4 py-2 font-mono text-slate-300">2</td>
+                  <td className="px-4 py-2 text-slate-300">Compare the two Life Path numbers</td>
+                  <td className="px-4 py-2 text-slate-300">84 if harmonious, 72 if not</td>
+                </tr>
+                <tr className="border-t border-white/10">
+                  <td className="px-4 py-2 font-mono text-slate-300">3</td>
+                  <td className="px-4 py-2 text-slate-300">Add the small variation from the two dates</td>
+                  <td className="px-4 py-2 text-slate-300">0 to 14 extra points</td>
+                </tr>
+                <tr className="border-t border-white/10">
+                  <td className="px-4 py-2 font-mono text-slate-300">4</td>
+                  <td className="px-4 py-2 text-slate-300">Cap the total</td>
+                  <td className="px-4 py-2 text-slate-300">Final score from 72% to 98%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="max-w-3xl space-y-4">
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Take Rahul, born 14 August 1995, and Priya, born 22 March 1997. Add the digits of Rahul&apos;s date: 1 + 4 + 0 + 8 + 1 + 9 + 9 + 5 = 37, then 3 + 7 = 10, then 1 + 0 = 1. Rahul is Life Path 1. Priya&apos;s digits total 33, which this tool reduces to 6.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Life Path 1 is harmonious with 1, 5, 7 and 3, but not with 6, so the pair starts at 72 and the small date variation adds 11. Rahul and Priya score 83%. The age difference between them is 1 year, 7 months and 8 days.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Aarav, born 10 May 1998, and Diya, born 2 November 2000, are both Life Path 6. Aarav&apos;s digits total 33, which reduces to 6, and Diya&apos;s total 6. The same number on both sides is directly harmonious, so the pair starts at 84 and the date variation adds 9.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Aarav and Diya score 93%. Their age difference is 2 years, 5 months and 23 days.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Three things about this tool are worth knowing before you use it. First, the score never goes below 72% and never reaches 99% or 100%, because the method starts at 84 or 72 and adds at most 14. Second, the names you type do not change the score at all; they are labels on the result.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Third, the age difference is shown on the result, but it does not change the score either. The score comes only from the two Life Path numbers and the small date variation.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 3: What your score means */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
+              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+              <span>Reading the Result</span>
+            </div>
+            <h2 id="what-your-score-means" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              What your score means
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A love calculator by date of birth score is always between 72% and 98%, so the bands are closer together than on calculators that run from 0% to 100%. A score in the 90s means the two Life Path numbers are directly harmonious and the date variation is high. A score in the 80s usually means a harmonious pair with a smaller variation, or a non-harmonious pair with a large one. A score in the 70s means the two numbers are not directly harmonious and the variation is small.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">Score bands and what each one usually means</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Score</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">What it usually means</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">90% to 98%</td>
+                  <td className="px-4 py-2 text-slate-700">The two Life Path numbers are directly harmonious and the date variation is high</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">84% to 89%</td>
+                  <td className="px-4 py-2 text-slate-700">The two Life Path numbers are directly harmonious (scores of 84% to 86% can also come from a non-harmonious pair with a large variation)</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">72% to 83%</td>
+                  <td className="px-4 py-2 text-slate-700">The two Life Path numbers are not directly harmonious</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The overlap matters. A score of 85% can come from a harmonious pair with a variation of 1, or from a non-harmonious pair with a variation of 13. So the number alone does not tell you which it is.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Read the two Life Path numbers on the result to see whether the pair is harmonious or not, and read the meanings in the next section to see where the two numbers agree and where they rub. Two people with the same Life Path number always sit in the harmonious band, because every number lists itself as harmonious.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 4: Life Path numbers and compatibility */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+              <Layers className="w-3.5 h-3.5 text-indigo-600" />
+              <span>Life Path Archetypes (1 to 9)</span>
+            </div>
+            <h2 id="life-path-numbers-and-compatibility" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Life Path numbers and compatibility
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Each Life Path number has a character of its own. The 1 is the leader, direct and independent. The 2 is the partner, patient and careful. The 3 is the talker, bright and expressive.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The 4 is the builder, steady and practical. The 5 is the wanderer, restless and curious. The 6 is the carer, warm and responsible. The 7 is the thinker, quiet and deep.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The 8 is the achiever, driven and organised. The 9 is the giver, kind and idealistic. No number is better than another; each one wants different things from a relationship.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">Each Life Path number, its character, and the numbers it is directly harmonious with</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Life Path</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Character</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Directly harmonious with</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">1</td>
+                  <td className="px-4 py-2 text-slate-700">Leader, direct, independent</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">1, 3, 5, 7</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">2</td>
+                  <td className="px-4 py-2 text-slate-700">Partner, patient, careful</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">2, 4, 6, 8</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">3</td>
+                  <td className="px-4 py-2 text-slate-700">Talker, bright, expressive</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">1, 3, 5, 6, 9</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">4</td>
+                  <td className="px-4 py-2 text-slate-700">Builder, steady, practical</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">2, 4, 7, 8</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">5</td>
+                  <td className="px-4 py-2 text-slate-700">Wanderer, restless, curious</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">1, 3, 5, 7</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">6</td>
+                  <td className="px-4 py-2 text-slate-700">Carer, warm, responsible</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">2, 3, 6, 8, 9</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">7</td>
+                  <td className="px-4 py-2 text-slate-700">Thinker, quiet, deep</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">1, 4, 5, 7</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">8</td>
+                  <td className="px-4 py-2 text-slate-700">Achiever, driven, organised</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">2, 4, 6, 8</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">9</td>
+                  <td className="px-4 py-2 text-slate-700">Giver, kind, idealistic</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">3, 6, 9</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Numerologists group these nine numbers into three families that understand each other naturally. The 1, 5 and 7 are the free spirits: independent, curious and hungry for change. The 2, 4 and 8 are the builders: steady, practical and focused on results.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The 3, 6 and 9 are the creatives: warm, expressive and driven by feeling. A pair from the same family usually finds the other easy to read, while a pair from different families has to learn the other&apos;s language.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The most compatible pairings, ranked by agreement among three published guides, are 1 and 5, 2 and 8, 3 and 5, 5 and 7, and 6 and 9. Two people with the same Life Path number are called a mirror pairing: their strengths double, and so do their blind spots, because neither partner has the outside view that would catch the shared pattern. About 9.86% of random pairs share a Life Path number. A love calculator by date of birth uses these harmony lists to set the starting score, and the lists are symmetric: if 8 lists 6, 6 lists 8, so the score never depends on which person is entered first.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 5: Birth number vs Life Path number */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 text-purple-800 text-xs font-bold mb-3 border border-purple-200">
+              <BookOpen className="w-3.5 h-3.5 text-purple-600" />
+              <span>Two Numbers, One Date</span>
+            </div>
+            <h2 id="birth-number-vs-life-path-number" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Birth number vs Life Path number
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The birth number and the Life Path number both come from your birth date, but they are not the same number. The birth number comes only from the day of the month you were born. In Indian numerology it is called the Mulank.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The Life Path number comes from the whole date: the day, the month and the year. In Indian numerology it is called the Bhagyank, or destiny number.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">Birth number compared with Life Path number</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Number</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">From</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Indian name</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">What it shows</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Birth number</td>
+                  <td className="px-4 py-2 text-slate-700">Day of the month only</td>
+                  <td className="px-4 py-2 text-slate-700">Mulank</td>
+                  <td className="px-4 py-2 text-slate-700">Your day-to-day style</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Life Path number</td>
+                  <td className="px-4 py-2 text-slate-700">Full date (day, month, year)</td>
+                  <td className="px-4 py-2 text-slate-700">Bhagyank</td>
+                  <td className="px-4 py-2 text-slate-700">Your longer life direction</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Someone born on 23 July 1994 has birth number 5, from 2 + 3, and Life Path 8, from 2 + 3 + 7 + 1 + 9 + 9 + 4 = 35, then 3 + 5 = 8. The two numbers can point in different directions: a birth number of 5 wants freedom and change, while a Life Path of 8 wants results and control. The day-of-birth number as a separate influence was set out by Dr. Juno Jordan in The Romance of Numbers (1952), and the Life Path traces back to Pythagoras of Samos, who lived around 570 to 495 BCE.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              This tool uses the Life Path number, not the birth number, because the Life Path comes from the whole date and is the number most compatibility guides compare. The birth number is still worth knowing: it is said to show more strongly in the early years of life, while the Life Path takes over with age. If your birth number and your Life Path number disagree, read both meanings and see which one feels closer to how you act.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 6: Zodiac signs by birth date */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
+              <Sun className="w-3.5 h-3.5 text-amber-600" />
+              <span>Sun Signs</span>
+            </div>
+            <h2 id="zodiac-signs-by-birth-date" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Zodiac signs by birth date
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A birth date also gives a Sun sign, and many people check zodiac compatibility before they check numbers. The Sun sign comes from the day and month alone: the year does not matter, because the Sun returns to the same place in the sky at the same time each year. A love calculator by date of birth astrology reading uses the Sun sign as a second layer, after the Life Path number.
+            </p>
+          </div>
+          <div className="rounded-2xl overflow-hidden border border-slate-200">
+            <img
+              src={dobImage}
+              alt="Mystical celestial calendar wheel with astrological constellations and sacred geometry charts"
+              className="w-full h-auto"
+              loading="lazy"
+              referrerPolicy="no-referrer"
+            />
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">Sun signs and their dates</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Sun sign</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Dates</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Aries</td>
+                  <td className="px-4 py-2 text-slate-700">March 21 to April 19</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Taurus</td>
+                  <td className="px-4 py-2 text-slate-700">April 20 to May 20</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Gemini</td>
+                  <td className="px-4 py-2 text-slate-700">May 21 to June 20</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Cancer</td>
+                  <td className="px-4 py-2 text-slate-700">June 21 to July 22</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Leo</td>
+                  <td className="px-4 py-2 text-slate-700">July 23 to August 22</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Virgo</td>
+                  <td className="px-4 py-2 text-slate-700">August 23 to September 22</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Libra</td>
+                  <td className="px-4 py-2 text-slate-700">September 23 to October 22</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Scorpio</td>
+                  <td className="px-4 py-2 text-slate-700">October 23 to November 21</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Sagittarius</td>
+                  <td className="px-4 py-2 text-slate-700">November 22 to December 21</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Capricorn</td>
+                  <td className="px-4 py-2 text-slate-700">December 22 to January 19</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Aquarius</td>
+                  <td className="px-4 py-2 text-slate-700">January 20 to February 18</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Pisces</td>
+                  <td className="px-4 py-2 text-slate-700">February 19 to March 20</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The dates above are the standard tropical dates, and they are the ones most calculators use. Two things are worth knowing. First, the boundary days shift by about a day from year to year: in 2026 the Sun entered Aries on March 20, not March 21, so a birthday on a boundary day can belong to either side depending on the year.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Second, the Sun sign is only one layer. The Moon changes sign about every two and a half days, and the rising sign changes about every two hours, so a full picture needs the birth time and place as well. For the full picture, read our guide to{' '}
+              <a
+                href="/blog/love-compatibility-by-date-of-birth/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/blog/love-compatibility-by-date-of-birth/');
+                }}
+                className="text-rose-600 hover:underline font-semibold"
+              >
+                compatibility by birth date
+              </a>
+              .
+            </p>
+          </div>
+        </section>
+
+        {/* Section 7: Kundali matching by date of birth */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+              <Moon className="w-3.5 h-3.5 text-rose-600" />
+              <span>The Traditional Check</span>
+            </div>
+            <h2 id="kundali-matching-by-date-of-birth" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Kundali matching by date of birth
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              In India, many families check kundali matching before a marriage, and the date of birth is the starting point. Kundali matching, also called Guna Milan or Ashtakoot, compares the birth charts of two people and scores the pair out of 36 gunas. It uses the exact date, time and place of birth to place the Moon and the planets. Matching by name alone is used only when the birth details are not available.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">The eight kootas of Guna Milan, their points, and what each one checks</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Koota</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Points</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">What it checks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Varna</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">1</td>
+                  <td className="px-4 py-2 text-slate-700">Social and spiritual level</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Vashya</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">2</td>
+                  <td className="px-4 py-2 text-slate-700">Mutual attraction and control</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Tara</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">3</td>
+                  <td className="px-4 py-2 text-slate-700">Health and well-being of the pair</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Yoni</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">4</td>
+                  <td className="px-4 py-2 text-slate-700">Physical and sexual compatibility</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Graha Maitri</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">5</td>
+                  <td className="px-4 py-2 text-slate-700">Friendship between the Moon signs</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Gana</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">6</td>
+                  <td className="px-4 py-2 text-slate-700">Temperament and behaviour</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Bhakoot</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">7</td>
+                  <td className="px-4 py-2 text-slate-700">Prosperity and family life</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Nadi</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">8</td>
+                  <td className="px-4 py-2 text-slate-700">Health of children and the family line</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Eighteen is the traditional minimum score: 18 to 24 is read as average, 25 to 32 as good, and 33 to 36 as excellent. Gana, Bhakoot and Nadi alone hold 21 of the 36 points, so a couple can score well on the first five kootas and still fall under 18 if Bhakoot and Nadi both come out at zero. That is why a kundali match can look strong on the surface and still be called a poor match.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Kundali matching is the marriage check, while this tool is the quick check. A date-of-birth calculator gives a Life Path score in seconds and needs only two dates. A kundali match needs the full birth details and is read by an astrologer.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              If the two disagree, that does not mean one is wrong: they are measuring different things, one from numbers and one from the planets. Use the quick score for fun and for a first look, and use kundali matching when the family wants the traditional reading.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 8: Age difference */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+              <Calendar className="w-3.5 h-3.5 text-rose-600" />
+              <span>Age Gap &amp; Birth Dates</span>
+            </div>
+            <h2 id="age-difference" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Age difference
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A love calculator by date of birth also shows the age difference between the two birth dates, in years, months and days. That number answers a different question from the score: not how well two numbers get on, but how far apart in life the two people are. People who search for whats the age difference between two birthdays usually want that number, and this tool gives it on the same result as the score.
+            </p>
+          </div>
           <div className="rounded-2xl overflow-hidden border border-slate-200">
             <img
               src={ageGapCalendarsImage}
-              alt="Two wall calendars with birthdays circled in rose and indigo, showing the age gap between two birth dates — Two Birthdays, One Gap"
+              alt="Two wall calendars with birthdays circled in rose and indigo, showing the age gap between two birth dates"
               className="w-full h-auto"
               loading="lazy"
               width={1200}
               height={675}
             />
           </div>
-          <p className="text-xs text-slate-500 leading-relaxed">
-            Two birthdays, years apart — the gap between them is part of what the reading weighs.
-          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">Age gap and divorce likelihood compared with same-age couples, from the Emory 2014 study</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Age gap</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Divorce likelihood vs same-age couples (Emory, 2014)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">1 year</td>
+                  <td className="px-4 py-2 text-slate-700">About 3% higher</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">5 years</td>
+                  <td className="px-4 py-2 text-slate-700">About 18% higher</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">10 years</td>
+                  <td className="px-4 py-2 text-slate-700">About 39% higher</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">20 years</td>
+                  <td className="px-4 py-2 text-slate-700">About 95% higher</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The average spousal age gap in India is about 4.1 years, from electoral-roll data on nearly 70 million couples, with a median of 3 years and the husband older nearly 90% of the time. National Family Health Survey data put the average at 4.5 to 4.6 years, down from 5.2 years for marriages in 2001-05 and 7 years for marriages in 1956-60. The United States average is 2.3 years. So an age gap of 4 years is ordinary in India and large in the United States, and the same number means something different in each place.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The half-your-age-plus-seven rule is the saying people quote when they want a quick answer. Take your age, divide it by two, and add seven: that is the youngest partner the rule allows. Double your age minus seven, and that is the oldest.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The rule first appeared in print in Frederick Locker-Lampson&apos;s Patchwork (1879) and Max O&apos;Rell&apos;s Her Royal Highness Woman (1901). It is a social saying, not a law, and a 2001 study found its minimum roughly matched men&apos;s stated youngest-partner preferences but did not describe women&apos;s answers well. Indian law sets minimum marriage ages of 21 for men and 18 for women, and sets no maximum age gap.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              An age difference calculator online does the same subtraction this tool does, and an age difference calculator by birthday works the same way: it subtracts one birth date from the other. An age difference calculator for dating adds the half-plus-seven rule on top. The number is simple to get. What is hard is deciding how much it matters, and that is a question no calculator can answer for you.
+            </p>
+          </div>
+          <div className="rounded-2xl overflow-hidden border border-slate-200 max-w-md">
+            <img
+              src={ageGapTimelineImage}
+              alt="A paper timeline ribbon with two gold stars marking two birthdays, with candles and a small cake"
+              className="w-full h-auto"
+              loading="lazy"
+              width={1200}
+              height={1800}
+            />
+          </div>
+        </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-6 items-start">
-            <div className="md:col-span-3 space-y-4">
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                When you run a love calculator by date of birth, you hand it two dates, and the gap between those dates is part of the reading from the start. A love calculator by name and date of birth reads both birthdays together, so it sees two people at different points in their lives — one may be settling into a career while the other is still studying — and the Life Path numbers it returns already reflect that difference in pacing.
-              </p>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                If you are wondering what&apos;s the age difference between two people, take the later birthday&apos;s year and subtract the earlier one, then step back a year if the later birthday has not happened yet this year. That is the whole calculation — you don&apos;t need a separate age difference calculator online for it, since the two dates you already entered above are enough, and it runs in your browser like the rest of this check.
-              </p>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                A gap of one or two years usually means two people dating are moving through the same life stage together, while a gap of ten years or more often means different priorities — one may be thinking about settling down while the other is still building a career. The number of years matters less than whether the two Life Path numbers move at a similar pace, which is what the triads above describe. And because the reading starts from birth dates, the same two dates also feed the Vedic side of the site — the{' '}
-                <a
-                  href="/birth-chart-calculator/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/birth-chart-calculator/');
-                  }}
-                  className="text-rose-600 hover:underline font-semibold"
-                >
-                  Birth Chart Calculator
-                </a>{' '}
-                reads the planetary positions for those dates — and the{' '}
-                <a
-                  href="/blog/love-compatibility-by-date-of-birth/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/blog/love-compatibility-by-date-of-birth/');
-                  }}
-                  className="text-rose-600 hover:underline font-semibold"
-                >
-                  love compatibility by date of birth
-                </a>{' '}
-                guide explains how birthdays shape a match in more detail.
-              </p>
+        {/* Section 9: Love calculator by name and date of birth */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+              <Heart className="w-3.5 h-3.5 text-indigo-600" />
+              <span>Two Tools, Two Methods</span>
             </div>
-            <div className="md:col-span-2 rounded-2xl overflow-hidden border border-slate-200">
-              <img
-                src={ageGapTimelineImage}
-                alt="A paper timeline ribbon with two gold stars marking two birthdays, with candles and a small cake — What the Gap Means"
-                className="w-full h-auto"
-                loading="lazy"
-                width={1200}
-                height={1800}
-              />
+            <h2 id="love-calculator-by-name-and-date-of-birth" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Love calculator by name and date of birth
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Some people want a love calculator by name and date of birth, with both the names and the dates in the same tool. This site has both tools, and they work differently. The date-of-birth tool reads the digits of the two birth dates and returns a Life Path score.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The name tool reads the letters of the two names. A love calculator name and birthday search can mean either one, so it helps to know which tool you are using.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The two tools can give the same couple very different scores, and that is not a mistake. The name tool reads letters, so it changes when a nickname or a spelling changes. A love calculator by date of birth reads digits, so it never changes: the same two birth dates always give the same score.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              If you want a result that stays put, use the date tool. If you want a result that plays with names, use the name tool. Neither one is more true than the other; they are two different games with the same question.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              An online love calculator by date of birth and name combines the two: it asks for the names and the dates, and it reads both. On this site, the names are labels on the date-of-birth result, so adding a name does not change the score. If a tool claims to read both the letters and the digits, ask how much each one counts, because a tool that hides its method is harder to trust than one that shows it.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A love calculator and a compatibility test are not quite the same thing. A love calculator gives a single score, usually a percentage. A compatibility test checks the parts: how you talk, how you argue, how you spend money, how you show love. This site has other tools as well, including a{' '}
+              <a
+                href="/love-calculator/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/love-calculator/');
+                }}
+                className="text-rose-600 hover:underline font-semibold"
+              >
+                love calculator
+              </a>
+              , a FLAMES calculator and a kundali matching tool, for people who want a second opinion from a different method.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 10: Is a love calculator by date of birth accurate? */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold mb-3 border border-emerald-200">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              <span>The Honest Answer</span>
             </div>
+            <h2 id="is-a-love-calculator-by-date-of-birth-accurate" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Is a love calculator by date of birth accurate?
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The honest answer is no, not in the way a weather forecast is accurate. There is no scientific evidence that astrology or numerology predicts how well two people will get on. A 2020 study by psychologists Samantha Joel, Paul Eastwick and Eli Finkel, across 43 datasets and more than 11,000 couples, found that models could predict a person&apos;s general tendency to like anyone fairly well, but could barely predict the unique chemistry between two particular people. That is the gap no calculator can close.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">Pros and cons of a love calculator by date of birth</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Pros</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Cons</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Free and instant; needs only two birth dates</td>
+                  <td className="px-4 py-2 text-slate-700">No scientific evidence behind the score</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">The same dates always give the same score</td>
+                  <td className="px-4 py-2 text-slate-700">The score never goes below 72% or above 98%</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Shows the age difference and the two Life Path numbers</td>
+                  <td className="px-4 py-2 text-slate-700">Names do not change the score, even though the form asks for them</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">A fun first look at a couple</td>
+                  <td className="px-4 py-2 text-slate-700">Cannot measure real chemistry, communication or trust</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              So why do the results feel right? Part of it is the Barnum effect: the tendency to find personal meaning in statements that are general enough to fit almost anyone. A reading that says &apos;you value freedom but want commitment&apos; feels personal, and it would fit most people.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Part of it is that the Life Path meanings are broad enough to be true of many people. A real love calculator by date of birth does not exist in the scientific sense, and any tool that claims otherwise is selling certainty it does not have.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The verdict is simple. Use this tool as a first look and a bit of fun, not as a decision. If the score is high, enjoy it.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              If it is low, read the two Life Path meanings and see whether the friction it names is real. Then talk to your partner, because no number can do that part for you.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 11: Love calculator by date of birth in Hindi and Tamil */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
+              <BookOpen className="w-3.5 h-3.5 text-amber-600" />
+              <span>In Other Languages</span>
+            </div>
+            <h2 id="love-calculator-by-date-of-birth-in-hindi-and-tamil" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Love calculator by date of birth in Hindi and Tamil
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Love calculators by date of birth are published in Hindi and Tamil as well as English, and the arithmetic is the same in every language. The calculation uses only the digits of the two birth dates, never the language of the names, so a Hindi or Tamil version gives the same score for the same two dates. What changes is the wording: the Life Path meanings and the score bands are translated, and Indian versions often add kundali matching as a second check.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              This site&apos;s tool works with any names and any dates, in any script. Type the names in English, Hindi or Tamil, and the result is the same, because the names are labels and the score comes from the dates. The same tool works in tamil, in Hindi and in English, with the same digits and the same score.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              If you are looking for a Hindi or Tamil version, this tool gives the same reading, and the kundali matching section above is the traditional Indian check to pair with it.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 12: Does birth time matter? */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+              <Compass className="w-3.5 h-3.5 text-indigo-600" />
+              <span>Time vs Date</span>
+            </div>
+            <h2 id="does-birth-time-matter" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Does birth time matter?
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              For a love calculator by date of birth and time, the answer is no: numerology reads the date alone, so the hour and minute change nothing in this tool. The Life Path number comes from the digits of the full date, and the time is not part of the sum. That is why the form asks for two birth dates and not two birth times.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A full birth chart is different. The rising sign changes about every two hours, so a{' '}
+              <a
+                href="/birth-chart-calculator/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/birth-chart-calculator/');
+                }}
+                className="text-rose-600 hover:underline font-semibold"
+              >
+                birth chart calculator
+              </a>{' '}
+              needs the exact birth time and place, and the Moon moves about 13 degrees a day, so the time matters for a precise Moon sign. For nakshatra and Moon-sign matching, the date alone is usually enough, while the ascendant needs the exact birth time and place. So the time matters for a chart, but not for a date-of-birth calculator.
+            </p>
           </div>
         </section>
       </div>
