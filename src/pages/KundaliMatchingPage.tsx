@@ -14,15 +14,15 @@ import {
 import {
   Sparkles,
   Calendar,
-  Clock,
-  MapPin,
-  CheckCircle2,
-  HelpCircle,
-  Award,
-  ChevronDown,
-  Layers,
-  Star,
   Users,
+  Layers,
+  Award,
+  ShieldCheck,
+  Star,
+  MapPin,
+  Heart,
+  HelpCircle,
+  BookOpen,
 } from 'lucide-react';
 import kundaliMatchingGunaMilanImage from '../assets/images/kundali-matching-guna-milan-chart.webp';
 import kundaliMatchingTwoChartsImage from '../assets/images/kundali-matching-two-birth-charts.webp';
@@ -115,52 +115,37 @@ export const KundaliMatchingPage: React.FC<Props> = ({ onNavigate }) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // FAQ list matching page copy
+  // FAQ list matching the new article
   const faqs = [
     {
-      question: 'How many gunas should match for a successful marriage?',
+      question: 'How many gunas should match for marriage?',
       answer:
-        'At least 18 out of 36 gunas should match. 18–23 is acceptable, 24–31 is very good, and 32–36 is excellent. Always read the score together with the dosha check — a clean 20-point match can be better than a high score with a Nadi dosha.',
+        'Traditionally, 18 or more out of 36 is considered acceptable, 25 to 32 good, and 33 or more excellent. Astrologers also look at which kootas score low, especially Nadi and Bhakoot, rather than the total alone.',
     },
     {
-      question: 'How to check compatibility for marriage?',
+      question: 'Is 18 gunas a good match?',
       answer:
-        'Compare the two kundalis: match the 36 gunas (gun milan), then check for Manglik dosha and Nadi dosha. Enter both partners\' names and dates of birth in the tool above and you get the guna score, the koota table and the dosha flags in one report. A marriage calculator by date of birth and a marriage calculator by name both score the same two charts — they just start from different inputs. You can read our detailed guide on love compatibility by date of birth to understand how birth numbers and cosmic alignments interact.',
+        '18 is the traditional minimum, not a strong endorsement, and it counts as an average, acceptable match. A low score is a reason for a fuller chart study, not a verdict, so read the eight koota scores before deciding.',
     },
     {
-      question: 'How to check horoscope for marriage?',
+      question: 'Can Nadi dosha be cancelled?',
       answer:
-        'Make both horoscopes from the date of birth (and birth time, if known), then match them guna by guna. If you do not have the birth time, match by date of birth only — the tool supports that mode. A marriage horoscope by date of birth free is the same report without paying for it.',
+        'Yes, many traditions list cancellations, for example when both have the same Moon sign but different nakshatras, or the same nakshatra but different Moon signs. The exact rules vary between texts and astrologers.',
     },
     {
-      question: 'How to match horoscopes for marriage?',
+      question: 'Is online horoscope matching accurate?',
       answer:
-        'Match the moon signs and Nakshatras first (that gives the guna score), then check the doshas. The four steps are on this page under "Horoscope Matching for Marriage": make both kundalis, match the gunas, check the doshas, read the verdict together. If you want to know how to check horoscope match for marriage or how to check match for marriage, that four-step process is the answer.',
+        'Online matching is as accurate as the birth details entered. The maths is fixed, so the result depends on the date, time and place being right. A small error in the birth time can shift the Lagna, though the 36-point score itself needs only the Moon sign and the birth star.',
     },
     {
-      question: 'Can I do kundali matching by name only?',
+      question: 'Does kundali matching really work?',
       answer:
-        'Yes. Kundali milan by name uses the moon sign from the first letter of each name, so it needs nothing but the two names. It is a good quick check; confirm it with the full matching by name and date of birth when you can.',
+        'It works as a traditional guide, not as a prediction. It compares the Moon positions of two people and reports a score, and families have used it for generations as a starting point. It does not decide a marriage, and it cannot measure love, character or communication.',
     },
     {
-      question: 'Can I do kundali matching without birth time?',
+      question: 'Is kundali matching necessary for marriage?',
       answer:
-        'Yes. Choose the "by date of birth only" mode. Birth time improves the chart, but the guna matching itself is calculated from the date of birth (Nakshatra), so the match still works without it.',
-    },
-    {
-      question: 'What is gun milan?',
-      answer:
-        'Gun milan is the 36-point compatibility score in kundali matching. The two charts are compared on 8 kootas — Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot and Nadi — worth 1 to 8 points each, 36 in total. 18 or more is the accepted minimum for marriage.',
-    },
-    {
-      question: 'What is kundali milan?',
-      answer:
-        'Kundali milan is kundali matching — "milan" means matching. Janam kundli milan is the milan of two janam kundalis (birth charts) for marriage.',
-    },
-    {
-      question: 'How to calculate marriage date?',
-      answer:
-        'The marriage date is calculated from the birth chart\'s 7th house and Dasha periods — that is a prediction, not a matching score. See the "When Will My Marriage Happen?" section above and our When Will I Get Married page. A marriage calculator in this group means the matching calculator above; the date calculation belongs to the prediction page.',
+        'It is a tradition, not a rule, and many families marry without it. It is most useful when both families value it, because then the score gives them a shared basis for discussion. If either side does not value it, the score adds little.',
     },
   ];
 
@@ -184,8 +169,8 @@ export const KundaliMatchingPage: React.FC<Props> = ({ onNavigate }) => {
   return (
     <>
       <SEOHead
-        title="Kundali Matching | Free Kundali Milan for Marriage"
-        description="Free kundali matching online — check kundli milan, gun milan (36 gunas) and horoscope matching for marriage by name and date of birth."
+        title="Kundali Matching by Name: Free Online Gun Milan for Marriage"
+        description="Kundali matching: the 36-point gun milan, 8 kootas, doshas, and matching by name and date of birth."
         canonicalPath="/kundali-matching/"
         schemaJson={schemaJson}
       />
@@ -209,7 +194,7 @@ export const KundaliMatchingPage: React.FC<Props> = ({ onNavigate }) => {
             Kundali Matching
           </h1>
           <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Check kundali matching free online. Compare two kundalis for marriage and get your gun milan score out of 36 — by name and date of birth, by name only, or by date of birth only.
+            Kundali matching compares two birth charts before marriage and gives a score out of 36. You enter the birth details of both people, and the tool reads the Moon sign and the birth star of each person, then counts how many of the 36 gunas match. It is free, it runs online, and it needs no sign-up.
           </p>
         </div>
 
@@ -231,7 +216,7 @@ export const KundaliMatchingPage: React.FC<Props> = ({ onNavigate }) => {
               >
                 kundali
               </a>{' '}
-              matching online — no app needed, no sign-up.
+              matching online, no app needed, no sign-up.
             </p>
           </div>
 
@@ -471,294 +456,110 @@ export const KundaliMatchingPage: React.FC<Props> = ({ onNavigate }) => {
           )}
         </div>
 
-        {/* Guide Content Below Tool (Word-for-word copy from kundali-matching.md with only the allowed Link Now internal links) */}
-        <article className="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-8">
-          <section>
-            <p className="text-base sm:text-lg leading-relaxed">
-              Before a marriage is fixed, most Indian families want one thing first: a clear answer on whether the two people will get along. For generations that answer has come from kundali matching — laying the two birth charts side by side and scoring how they fit. This page does the whole comparison in seconds. Enter two names and two dates of birth in the tool above and you get a score out of 36, a breakdown of where the match is strong, and a flag for anything that needs a closer look — no app, no sign-up, nothing to pay. The tool runs the horoscope matching for you: two charts in, one score out. Most people write it kundli matching, with an i instead of an a, and the spelling changes nothing about the method. Done online, the comparison takes seconds: online kundali matching runs the traditional scoring in your browser instead of by hand. That is what kundali matching for marriage is for: a clear answer before the date is fixed. It is{' '}
-              <a
-                href="/astrology/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/astrology/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                astrology
-              </a>{' '}
-              applied to the one question that matters most before a wedding: will these two live well together?
-            </p>
-          </section>
+        {/* Quick answer: below the calculator so the tool sits above the fold */}
+        <blockquote className="mb-12 rounded-r-2xl border-l-4 border-rose-500 bg-rose-50/70 px-5 py-4 text-left">
+          <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+            Use the{' '}
+            <a href="#how-kundali-matching-works" className="text-rose-600 hover:underline font-semibold">
+              free kundali matching tool
+            </a>{' '}
+            above: enter two names and two birth dates, and you get a gun milan score out of 36 with the 8-koota breakdown.
+          </p>
+        </blockquote>
 
-          <figure className="my-8">
-            <img
-              src={kundaliMatchingGunaMilanImage}
-              alt="A traditional Vedic kundali chart with planet symbols, drawn on aged paper with marigold flowers"
-              width="1200"
-              height="800"
-              loading="lazy"
-              className="w-full rounded-2xl object-cover"
-            />
-            <figcaption className="mt-2 text-center text-xs text-slate-500">
-              A Vedic kundali chart — the twelve houses of the birth chart that kundali matching compares.
-            </figcaption>
-          </figure>
-
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              What Is Kundali Matching?
-            </h2>
-            <p>
-              Two birth charts go in, and a score comes out — that is the whole idea. For each partner the chart is drawn from the date, time and place of birth, and the scoring follows vedic kundali matching: the moon&apos;s position at birth — the Janma Rashi, or moon sign, and the Nakshatra, or birth star — is what the comparison turns on. The tool scores the two charts against each other on 36 gunas and hands you the total, the koota-by-koota breakdown and any dosha flags, so you can see where the match is strong and where it needs attention.
-            </p>
-            <p className="mt-3">
-              In Hindi the comparison is usually called kundali milan — milan is the word for matching — and you will see it spelled kundli milan just as often. What you get at the end is a marriage kundali matching report: the score out of 36, the koota table, and any dosha flags, all in one place. The{' '}
-              <a
-                href="/kundali/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/kundali/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                kundali
-              </a>{' '}
-              itself is the birth chart, so the report is only as good as the birth details behind it — add the birth time when you know it, and the chart gets sharper.
-            </p>
-            <p className="mt-3">
-              Families have run kundli matching for marriage before fixing a date for generations, and today most people start with the online version. It does not decide the marriage for you — it is a traditional guide, and the final decision is always yours. What it gives you is structure: a number, the reasons behind it, and the weak spots named plainly, so the conversation that follows is about real things instead of a vague feeling. The best kundli matching is the full one — name plus date of birth plus birth time — because the complete charts give the most detailed report, and that is the default mode of the tool above.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Kundali Matching by Name
-            </h2>
-            <p>
-              When you only have two names, the name-only mode is the way in. Each name&apos;s first letter fixes a moon sign — the Rashi — and the tool compares those two signs on the 36-point scale. That is how kundali milan by name works: no birth dates, no birth times, just the names. It takes seconds, which is why people reach for it first, before they have the full birth details to hand.
-            </p>
-            <p className="mt-3">
-              Use it as marriage matching by name when the birth details are not known yet, or when you want a quick first read before the full check. The score it produces is a gun milan by name — the 36-point scoring, run from moon signs alone. That also sets its limit: with names alone the tool can compare moon signs, not the full planetary positions, so treat the result as a first impression rather than a final word. If the name match looks good, confirm it with the full mode — name plus date of birth — and if you know even the date of birth, add it, because the Nakshatra it fixes makes the result noticeably more precise.
-            </p>
-            <p className="mt-3">
-              Names in Hindi work the same way, typed in English letters: the first letter still fixes the Rashi, so kundali matching by name covers Hindi names without any extra step. The mechanism has a Hindi shorthand of its own — rashi ke naam se gun milan, the gun milan from the name&apos;s rashi — and it works the same way whatever language the names come from.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Kundali Matching by Date of Birth
-            </h2>
-            <p>
-              The date of birth is what makes the check precise, so kundali matching by date of birth is the standard mode on this page — and the default of the tool above. A date fixes the moon&apos;s Nakshatra, and the Nakshatra is what the gun milan by date of birth is calculated from, so two dates are enough to run the full 36-point comparison. That is also why marriage matching by date of birth is more accurate than matching by name alone: the Nakshatras decide most of the guna points, and a name can only fix the moon sign.
-            </p>
-            <p className="mt-3">
-              Birth time is optional. Kundali matching by date of birth only works because the gunas are calculated from the Nakshatra, and the date alone fixes the Nakshatra — so kundali matching without birth time still gives the full guna score. When you do have the birth time, add it: kundali matching by date of birth and time reads the ascendant as well, and the ascendant, called the Lagna, sharpens the report. The fullest version combines both inputs — kundali matching by name and date of birth, names for the moon sign and dates for the Nakshatra, with the birth time on top when you know it. You will also see the date-only mode shortened to kundali matching by dob — dob is short for date of birth.
-            </p>
-            <p className="mt-3">
-              The tool above works as a marriage compatibility calculator by date of birth — enter the two dates and it returns the score, the koota table and the dosha flags in one report. Also compare your bond on our{' '}
-              <a
-                href="/love-calculator-by-date-of-birth/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/love-calculator-by-date-of-birth/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                love calculator by date of birth
-              </a>
-              .
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Gun Milan: The 36 Gunas Explained
-            </h2>
-            <p>
-              Every point in the score comes from gun milan — eight kootas, each worth a fixed number of points. Guna means quality, and the eight kootas are eight qualities of a marriage, scored one by one. They are read from the partners&apos;{' '}
-              <a
-                href="/zodiac-signs/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/zodiac-signs/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                zodiac signs
-              </a>{' '}
-              — the moon sign and the birth star decide most of the points — and the tool above shows your points for each koota, so you can see exactly where the match is strong and where it is weak, instead of getting a single unexplained number. Add the eight together and you have the guna milan score out of 36.
-            </p>
-
-            <div className="my-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-              <table className="w-full text-xs sm:text-sm text-left">
-                <thead className="bg-slate-50 text-slate-800 font-bold border-b border-slate-200">
-                  <tr>
-                    <th className="py-3 px-4">Koota</th>
-                    <th className="py-3 px-4">What it checks</th>
-                    <th className="py-3 px-4 text-center">Points</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-slate-700">
-                  <tr>
-                    <td className="py-2.5 px-4 font-semibold">Varna</td>
-                    <td className="py-2.5 px-4">Nature and temperament</td>
-                    <td className="py-2.5 px-4 text-center font-bold">1</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 px-4 font-semibold">Vashya</td>
-                    <td className="py-2.5 px-4">Mutual attraction and influence</td>
-                    <td className="py-2.5 px-4 text-center font-bold">2</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 px-4 font-semibold">Tara</td>
-                    <td className="py-2.5 px-4">Health and well-being of both partners</td>
-                    <td className="py-2.5 px-4 text-center font-bold">3</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 px-4 font-semibold">Yoni</td>
-                    <td className="py-2.5 px-4">Physical compatibility</td>
-                    <td className="py-2.5 px-4 text-center font-bold">4</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 px-4 font-semibold">Graha Maitri</td>
-                    <td className="py-2.5 px-4">Mental compatibility and friendship</td>
-                    <td className="py-2.5 px-4 text-center font-bold">5</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 px-4 font-semibold">Gana</td>
-                    <td className="py-2.5 px-4">Temperament and behaviour</td>
-                    <td className="py-2.5 px-4 text-center font-bold">6</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 px-4 font-semibold">Bhakoot</td>
-                    <td className="py-2.5 px-4">Family happiness and prosperity</td>
-                    <td className="py-2.5 px-4 text-center font-bold">7</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 px-4 font-semibold">Nadi</td>
-                    <td className="py-2.5 px-4">Health of children and the family line</td>
-                    <td className="py-2.5 px-4 text-center font-bold">8</td>
-                  </tr>
-                  <tr className="bg-rose-50/60 font-bold text-slate-900">
-                    <td className="py-3 px-4">Total</td>
-                    <td className="py-3 px-4">Complete Vedic Matrix</td>
-                    <td className="py-3 px-4 text-center text-rose-700 font-extrabold text-base">36</td>
-                  </tr>
-                </tbody>
-              </table>
+        {/* Article Sections */}
+        <div className="mt-12 space-y-12">
+          {/* Section 1 */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <Calendar className="w-3.5 h-3.5 text-rose-600" />
+                <span>The Basics</span>
+              </div>
+              <h2 id="what-is-kundali-matching" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                What is kundali matching
+              </h2>
             </div>
-
-            <p>
-              The full 36 gun milan table is what the tool shows you after the calculation, koota by koota, and in Hindi the same table is often called shadi ke gun milan, the gun milan for a wedding. Run from names alone, the eight kootas still apply — a guna milan by name, with the moon signs deciding the points, so the score is rougher than the full check. Done on this page, the table is calculated in seconds — online gun milan, scored on the same eight kootas an astrologer would use by hand. All eight are scored for one purpose — a gun milan for marriage, read before the date is fixed.
-            </p>
-
-            <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
-              How many gunas should match for a successful marriage?
-            </h3>
-            <p>
-              Eighteen out of 36 is the commonly accepted minimum for marriage. The usual reading is: 32–36 is an excellent match, 24–31 is very good, 18–23 is acceptable, and below 18 is not recommended. Think of the total as points for marriage: a score above 18 with no serious dosha is traditionally considered workable, and a higher score means an easier, more harmonious match. The number alone is not the whole story — a 20-point match with clean Nadi and Bhakoot can be better than a 28-point match with a Nadi dosha, which is why the tool shows the koota breakdown and the dosha flags together.
-            </p>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Kundali matching is the Vedic method of comparing two janam kundalis, the birth charts of the bride and groom, before a marriage is fixed. A kundali is a map of the sky at the exact moment and place of a birth, and the match reads the Moon&apos;s position in each chart: the Janma Rashi, or Moon sign, and the Nakshatra, or birth star. The two charts are compared point by point, and the result is a score out of 36 gunas.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The practice goes by several names, and they all describe the same check. Kundli matching is the same method spelled with an i, kundali milan and kundli milan are the Hindi names for it, gun milan names the scoring, horoscope matching is the English name, and patrika matching is the name used most in North India. Milan means matching, and patrika is the birth chart itself, so patrika matching is matching the two patrikas.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The matching of birth stars is an old practice in India, and families have used it for generations before fixing a marriage. The tidy 36-point scoresheet, though, is traced to the muhurta tradition, the branch of astrology that picks auspicious times, and the best-dated text there is the Muhurta Chintamani, written at Benares in 1601. Many websites say the 36-point system comes from the Brihat Parashara Hora Shastra, but careful readers have checked that text and found no chapter on koota matching in it. The practice is old; the scoresheet is younger than the claim.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                What the match actually measures is narrow, and that is worth knowing before you read the score. Guna milan uses only the Moon&apos;s position, the Moon sign and the birth star of each person. It does not look at the full birth chart, the 7th house, the dasha periods, or the two people themselves. That is why experienced astrologers treat it as a first screen, not a final answer.
+              </p>
+              <figure>
+                <img
+                  src={kundaliMatchingTwoChartsImage}
+                  alt="Two circular Vedic birth charts side by side, joined by a golden thread, with marigold flowers and a brass lamp"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  className="w-full rounded-2xl object-cover"
+                />
+                <figcaption className="mt-2 text-center text-xs text-slate-500">
+                  Two birth charts, compared side by side, the heart of kundali matching.
+                </figcaption>
+              </figure>
+            </div>
           </section>
 
-          <figure className="my-8">
-            <img
-              src={kundaliMatchingTwoChartsImage}
-              alt="Two circular Vedic birth charts side by side, joined by a golden thread, with marigold flowers and a brass lamp"
-              width="1200"
-              height="800"
-              loading="lazy"
-              className="w-full rounded-2xl object-cover"
-            />
-            <figcaption className="mt-2 text-center text-xs text-slate-500">
-              Two birth charts, compared side by side — the heart of kundali matching.
-            </figcaption>
-          </figure>
-
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Marriage Compatibility: What the Score Means
-            </h2>
-            <p>
-              The score is really a measure of marriage compatibility — how two people will live together day to day, not just how they look on paper. The tool above does the work of a marriage compatibility calculator: enter the two charts and it returns the score, the koota table and the verdict together. What comes back is a scorecard — the marriage compatibility chart, with each koota&apos;s points laid out and the total at the bottom. Run from names alone, the same scorecard reads marriage compatibility by name, moon signs only, so rougher than the full check. Try also our{' '}
-              <a
-                href="/love-or-arranged-marriage-calculator/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/love-or-arranged-marriage-calculator/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                love or arranged marriage calculator
-              </a>{' '}
-              to explore romantic versus traditional marriage dynamics.
-            </p>
-
-            <ul className="list-disc pl-5 space-y-2 mt-3">
-              <li>
-                <strong>Mental match (Graha Maitri, Gana):</strong> do you think alike, and do you get along as friends — not just as partners?
-              </li>
-              <li>
-                <strong>Emotional and physical match (Yoni, Vashya, Tara):</strong> attraction, closeness, and how well you look after each other.
-              </li>
-              <li>
-                <strong>Family match (Bhakoot, Nadi):</strong> how the marriage sits with the wider family, and what it means for future children.
-              </li>
-            </ul>
-
-            <p className="mt-3">
-              Most of the points come from the Nakshatras. The two birth stars decide the bulk of the guna score, which is why matching by date of birth — which fixes the Nakshatra — is more accurate than matching by name alone, and why the comparison is often done star by star: star matching for marriage, with the two birth stars compared koota by koota. Because the birth stars decide most of the points, the score is at heart a marriage compatibility by nakshatra — read the birth stars and you have read most of the match. If your Nakshatras match well, most of the score follows, and that is why nakshatra matching for marriage is the part families look at first. You can also test your daily romantic vibe with our{' '}
-              <a
-                href="/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                love calculator
-              </a>{' '}
-              on the homepage.
-            </p>
-
-            <p className="mt-3">
-              Numerology reads the question in numbers instead. A numerology marriage compatibility check looks at the partners&apos; numbers instead of their charts — 4 and 8 marriage compatibility and 4 and 9 marriage compatibility are two of the most checked number pairs. Zodiac marriage compatibility reads it from the sun signs instead. All three are real ways people check a match; this page uses the Vedic chart method, and our{' '}
-              <a
-                href="/numerology-calculator/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/numerology-calculator/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                numerology calculator
-              </a>{' '}
-              and{' '}
-              <a
-                href="/love-compatibility-by-zodiac-sign/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/love-compatibility-by-zodiac-sign/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                Love Compatibility by Zodiac Sign
-              </a>
-              {' '}pages cover the other two.
-            </p>
+          {/* Section 2 */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <Users className="w-3.5 h-3.5 text-rose-600" />
+                <span>Why It Matters</span>
+              </div>
+              <h2 id="why-kundali-matching-matters" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Why families check kundali matching before marriage
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Families check the match for four reasons, and each one maps to a part of the score. Emotional compatibility is read from Gana and Graha Maitri, the kootas that show whether the two temperaments and minds get along. Financial stability is read from Bhakoot and Graha Maitri, which show whether the couple is likely to pull in the same direction with money. Health and longevity are read from Nadi and Tara, and progeny and family growth are read from Nadi and the 5th house, with Jupiter&apos;s placement.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The match also gives families a shared language for a hard decision. A number out of 36 is easy to pass on, and it lets both sides talk about the same thing instead of arguing from feeling alone. That is the real use of the score: it starts a conversation, and the conversation, not the number, is what decides a marriage.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Still, the score says nothing about the things that decide most marriages. Guna Milan uses only the Moon, so it says nothing about the full charts, and no koota measures values, character or communication. Two people can score 30 and still fail at listening to each other, and two people can score 19 and build a steady life together. Use the score as one input among many, and weigh what it cannot see as heavily as what it can.
+              </p>
+            </div>
           </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Horoscope Matching for Marriage
-            </h2>
-            <p>
-              Four steps make up horoscope matching for marriage, and the tool above runs them in order. Marriage matching starts with the charts and ends with a verdict — and each step answers a different question.
-            </p>
-
-            <ol className="list-decimal pl-5 space-y-2 mt-3">
-              <li>
-                <strong>Make both kundalis</strong> — from the date, time and place of birth (or from the name, if the birth details are not known). A{' '}
+          {/* Section 3 */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <Layers className="w-3.5 h-3.5 text-rose-600" />
+                <span>Step by Step</span>
+              </div>
+              <h2 id="how-kundali-matching-works" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                How kundali matching works
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The match runs in five steps, and the tool on this page does all of them in seconds. You enter the birth details of both people, the tool works out the Moon sign and the birth star for each, it scores the eight kootas, it checks the doshas, and it shows the total with a plain reading. The steps below are what happens behind the result.
+              </p>
+              <ol className="list-decimal space-y-3 pl-5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <li>Enter both birth details: name, date of birth, birth time and birth place for each person. The birth time refines the Moon's nakshatra, so enter it exactly when you know it.</li>
+                <li>The tool finds the Moon sign and the birth star for each person from the birth details. These two are the only inputs the 36-point score uses.</li>
+                <li>Each of the eight kootas is scored from the two Moon signs and birth stars, and the points are added to a total out of 36.</li>
+                <li>The tool checks the doshas: Mangal dosha from Mars, Nadi dosha from the nadis, and Bhakoot dosha from the Moon signs.</li>
+                <li>You get the total, the eight koota scores, the dosha flags and a plain verdict. Save or print the report to discuss it with family or an astrologer.</li>
+              </ol>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                You need the date of birth for both people to get the full reading. The birth star and the Moon sign are worked out from the date, and then each koota is scored. The 36-point score itself needs only the Moon sign and the birth star. If you know the birth time, add it: it refines the Moon's nakshatra. If you do not know the birth time, the tool still gives the full guna score from the date alone, and you can add the time later.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                A{' '}
                 <a
                   href="/birth-chart-calculator/"
                   onClick={(e) => {
@@ -769,163 +570,432 @@ export const KundaliMatchingPage: React.FC<Props> = ({ onNavigate }) => {
                 >
                   birth chart calculator
                 </a>{' '}
-                makes the chart; this matching tool then compares the two.
-              </li>
-              <li>
-                <strong>Match the gunas</strong> — the 36-point gun milan above. This is the main score, and it carries most of the verdict&apos;s weight.
-              </li>
-              <li>
-                <strong>Check the doshas</strong> — Manglik dosha and Nadi dosha especially (see below). A dosha does not automatically cancel a match, but it must be checked.
-              </li>
-              <li>
-                <strong>Read the verdict together</strong> — score plus doshas, not score alone.
-              </li>
-            </ol>
-
-            <p className="mt-3">
-              In North India the birth chart is called a patrika, so the four-step process is usually called patrika matching there. Jataka is another word for the birth chart, and jataka matching for marriage follows the same four steps. What comes out at the end is the couple&apos;s marriage horoscope: the two charts, the score and the verdict, written out. Done online, the four steps take seconds — online horoscope matching, with the same four steps an astrologer would follow by hand.
-            </p>
+                shows the full chart behind the score, with the planets, the houses and the ascendant, so you can see what the 36 points leave out.
+              </p>
+            </div>
           </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Dosha Checks in Kundali Matching
-            </h2>
-            <p>
-              A good report checks for doshas as well as gunas — combinations in the charts that need attention. The tool above flags them automatically next to your guna score, so you see them beside the number instead of discovering them later. In traditional{' '}
-              <a
-                href="/astrology/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/astrology/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                astrology
-              </a>
-              , a dosha is read as something to look at closely, not as a verdict on its own:
-            </p>
-
-            <ul className="list-disc pl-5 space-y-2 mt-3">
-              <li>
-                <strong>Manglik dosha (Mangal dosha):</strong> Mars placed in certain houses in one partner&apos;s chart. If one partner is Manglik and the other is not, traditional astrology recommends checking this carefully before marriage.
-              </li>
-              <li>
-                <strong>Nadi dosha:</strong> both partners have the same Nadi (0 out of 8 points in the Nadi koota). It is the most heavily weighted single koota, so the tool flags it clearly.
-              </li>
-              <li>
-                <strong>Bhakoot dosha:</strong> the moon signs fall in a 6–8, 5–9 or 2–12 pattern. It affects family happiness and is shown in the Bhakoot row of your scorecard.
-              </li>
-            </ul>
-
-            <p className="mt-3">
-              A dosha is a flag to look closer, not a final &ldquo;no&rdquo; — many matches with a dosha are still considered workable with the traditional remedies, and that is a decision for the couple and their families. The marriage line on the palm is a different check altogether (palmistry), not kundali matching — this page covers the chart-based match.
-            </p>
+          {/* Section 4 */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <Award className="w-3.5 h-3.5 text-rose-600" />
+                <span>The 36 Points</span>
+              </div>
+              <h2 id="gun-milan-36-points" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Gun milan: the 8 kootas and 36 points
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Gun milan is the scoring heart of the match. Guna means quality, and the match is scored on 36 gunas, grouped into 8 kootas. Each koota is worth a fixed number of points, and the weights rise from 1 to 8, so the last two kootas carry far more weight than the first ones. Bhakoot and Nadi together carry 15 of the 36 points, while the first three kootas together carry only 6.
+              </p>
+              <div className="overflow-x-auto">
+                <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                  <thead>
+                    <tr className="bg-slate-50 text-slate-800">
+                      <th scope="col" className="px-4 py-2.5 text-left font-bold">Koota</th>
+                      <th scope="col" className="px-4 py-2.5 text-left font-bold">Points</th>
+                      <th scope="col" className="px-4 py-2.5 text-left font-bold">What it checks</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-t border-slate-200">
+                      <td className="px-4 py-2 font-semibold text-slate-900">Varna</td>
+                      <td className="px-4 py-2 font-bold text-slate-900 text-center">1</td>
+                      <td className="px-4 py-2 text-slate-600">Temperament and outlook, from the Moon sign&apos;s element</td>
+                    </tr>
+                    <tr className="border-t border-slate-200">
+                      <td className="px-4 py-2 font-semibold text-slate-900">Vashya</td>
+                      <td className="px-4 py-2 font-bold text-slate-900 text-center">2</td>
+                      <td className="px-4 py-2 text-slate-600">Mutual attraction and influence</td>
+                    </tr>
+                    <tr className="border-t border-slate-200">
+                      <td className="px-4 py-2 font-semibold text-slate-900">Tara</td>
+                      <td className="px-4 py-2 font-bold text-slate-900 text-center">3</td>
+                      <td className="px-4 py-2 text-slate-600">Harmony of the birth stars, counted from one star to the other</td>
+                    </tr>
+                    <tr className="border-t border-slate-200">
+                      <td className="px-4 py-2 font-semibold text-slate-900">Yoni</td>
+                      <td className="px-4 py-2 font-bold text-slate-900 text-center">4</td>
+                      <td className="px-4 py-2 text-slate-600">Physical and instinctive compatibility, from 14 animal yonis</td>
+                    </tr>
+                    <tr className="border-t border-slate-200">
+                      <td className="px-4 py-2 font-semibold text-slate-900">Graha Maitri</td>
+                      <td className="px-4 py-2 font-bold text-slate-900 text-center">5</td>
+                      <td className="px-4 py-2 text-slate-600">Friendship between the lords of the two Moon signs</td>
+                    </tr>
+                    <tr className="border-t border-slate-200">
+                      <td className="px-4 py-2 font-semibold text-slate-900">Gana</td>
+                      <td className="px-4 py-2 font-bold text-slate-900 text-center">6</td>
+                      <td className="px-4 py-2 text-slate-600">Temperament: Deva, Manushya or Rakshasa</td>
+                    </tr>
+                    <tr className="border-t border-slate-200">
+                      <td className="px-4 py-2 font-semibold text-slate-900">Bhakoot</td>
+                      <td className="px-4 py-2 font-bold text-slate-900 text-center">7</td>
+                      <td className="px-4 py-2 text-slate-600">Relative position of the two Moon signs</td>
+                    </tr>
+                    <tr className="border-t border-slate-200">
+                      <td className="px-4 py-2 font-semibold text-slate-900">Nadi</td>
+                      <td className="px-4 py-2 font-bold text-slate-900 text-center">8</td>
+                      <td className="px-4 py-2 text-slate-600">Health and family, from the three nadis</td>
+                    </tr>
+                    <tr className="border-t border-slate-200 bg-rose-50/60">
+                      <td className="px-4 py-2 font-bold text-slate-900">Total</td>
+                      <td className="px-4 py-2 font-extrabold text-rose-700 text-center">36</td>
+                      <td className="px-4 py-2 text-slate-600"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Varna, Vashya and Tara are the three lightest kootas, worth 1, 2 and 3 points. Varna groups the 12 rashis into four varnas by element, water, fire, earth and air, and reads temperament from that; here the word is a label for temperament, not anything about caste or family. Vashya groups the signs by type, human, quadruped, water-dwelling, wild and insect, and asks whether one sign is naturally drawn to the other. Tara counts from the bride&apos;s nakshatra to the groom&apos;s and back again, divides each count by 9, and treats remainders of 3, 5 and 7 as unfavourable, the Vipat, Pratyak and Naidhana taras.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Yoni and Graha Maitri are the middle kootas, worth 4 and 5 points. Each of the 27 nakshatras is linked to an animal, such as horse, elephant, serpent or cat, and there are 14 animal yonis in all. The same yoni gets 4 points, friendly yonis get 2 or 3, and natural enemies such as cat and rat get 0. Graha Maitri checks whether the planets that rule the two Moon signs are friends, neutral or enemies, and it is often read as how easily the two think alike.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Gana is worth 6 points and reads temperament from the birth star. Every nakshatra belongs to one of three ganas: Deva, gentle; Manushya, human and balanced; and Rakshasa, intense and independent. The same gana scores 6, and Deva with Rakshasa scores lowest. Rakshasa here is a temperament label, and it does not mean a person is bad.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Bhakoot and Nadi are the two heaviest kootas, worth 7 and 8 points. Bhakoot looks at how far apart the two Moon signs are: if the signs are 2nd and 12th, 5th and 9th, or 6th and 8th from each other, the score is 0 and this is Bhakoot dosha, while any other combination gets the full 7. Nadi gives each nakshatra one of three nadis, Aadi, Madhya or Antya: different nadis get the full 8, and the same nadi gives 0, which is Nadi dosha. Nadi carries the most points, so it is the koota families worry about most.
+              </p>
+              <figure>
+                <img
+                  src={kundaliMatchingGunaMilanImage}
+                  alt="A traditional Vedic kundali chart with planet symbols, drawn on aged paper with marigold flowers"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  className="w-full rounded-2xl object-cover"
+                />
+                <figcaption className="mt-2 text-center text-xs text-slate-500">
+                  A Vedic kundali chart, the twelve houses of the birth chart that kundali matching compares.
+                </figcaption>
+              </figure>
+            </div>
           </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Kundali Matching in Hindi, Telugu, Tamil, Marathi and Malayalam
-            </h2>
-            <p>
-              The check is the same in every Indian language — only the words change, because the matching rules do not change with language. One tool serves every language below.
-            </p>
+          {/* Section 5 */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
+                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                <span>Reading the Result</span>
+              </div>
+              <h2 id="kundali-matching-score" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                What your kundali matching score means
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Kundali matching scores run from 0 to 36, and tradition reads the total in four bands. The bands are a guide, not a verdict, and the breakdown matters more than the total. A 26 with Nadi dosha is discussed more carefully than a 20 with good Nadi, Bhakoot and Graha Maitri, because the dosha, not the total, is what an astrologer looks at first.
+              </p>
+              <div className="overflow-x-auto">
+                <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                  <thead>
+                    <tr className="bg-slate-50 text-slate-800">
+                      <th scope="col" className="px-4 py-2.5 text-left font-bold">Score out of 36</th>
+                      <th scope="col" className="px-4 py-2.5 text-left font-bold">Traditional reading</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-t border-slate-200">
+                      <td className="px-4 py-2 font-semibold text-slate-900">Below 18</td>
+                      <td className="px-4 py-2 text-slate-600">Not advised; a fuller chart study is usually suggested</td>
+                    </tr>
+                    <tr className="border-t border-slate-200">
+                      <td className="px-4 py-2 font-semibold text-slate-900">18 to 24</td>
+                      <td className="px-4 py-2 text-slate-600">Average, acceptable match</td>
+                    </tr>
+                    <tr className="border-t border-slate-200">
+                      <td className="px-4 py-2 font-semibold text-slate-900">25 to 32</td>
+                      <td className="px-4 py-2 text-slate-600">Good match</td>
+                    </tr>
+                    <tr className="border-t border-slate-200">
+                      <td className="px-4 py-2 font-semibold text-slate-900">33 to 36</td>
+                      <td className="px-4 py-2 text-slate-600">Excellent match</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                18 gunas is the conventional minimum for marriage, and it counts as an average, acceptable match, not a strong endorsement. Whether it works well depends more on the breakdown and the two full charts than on the number. Some sources group the bands a little differently, for example 24 to 31 as very good and 32 to 36 as excellent, so read the label on your own report rather than comparing numbers across sites.
+              </p>
+              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 font-display pt-2">
+                What a kundali matching report shows
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                A report shows the total out of 36, the score for each of the eight kootas, the dosha flags, and a plain verdict band. Read all eight lines, not just the summary, because the lines tell you where the match is strong and where it is weak. The report also notes the Moon signs and birth stars it was calculated from, so you can check that the birth details were entered right.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                A very high score is not a promise of a happy marriage, and a low score is not a prediction of an unhappy one. The score measures the Moon positions, and the Moon positions are only one part of two charts and two lives. Families who treat the number as a starting point, and then look at the charts and the couple, use it well.
+              </p>
+            </div>
+          </section>
 
-            <div className="space-y-3 mt-4 text-sm sm:text-base">
-              <p>
-                <strong>Hindi.</strong> Hindi is the language most families ask in. The tool takes names in English letters, so a Hindi name works exactly as an English one does — the first letter still fixes the Rashi. People usually ask for it as kundali matching hindi, or for the shorter kundli milan hindi, and both lead to the same tool above. Shadi is the Hindi word for wedding, and shadi matching is how many families phrase the request.
+          {/* Section 6 */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <ShieldCheck className="w-3.5 h-3.5 text-rose-600" />
+                <span>Doshas</span>
+              </div>
+              <h2 id="doshas-in-kundali-matching" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Doshas in kundali matching
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Doshas are planetary imbalances that astrologers check alongside the 36 points. Three of them sit inside the scoring, and three sit outside it. The ones inside the score remove points; the ones outside it are read from the full charts. Astrologers also read the yogas, the planetary combinations in each chart, alongside the doshas, because a strong yoga can balance a dosha.
               </p>
-              <p>
-                <strong>Telugu.</strong> In Andhra Pradesh and Telangana the check runs on the same Vedic rules, asked for in Telugu — telugu marriage matching is the usual phrase, and marriage compatibility telugu the other common one. The tool does not change with the language: the same two charts, the same 36 gunas.
+              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 font-display pt-2">
+                Mangal dosha
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Mangal dosha, also called Manglik dosha, Kuja dosha or Chevvai dosham, is read when Mars sits in the 1st, 4th, 7th, 8th or 12th house of the birth chart. Many South Indian astrologers also include the 2nd house. It is checked separately from the 36 points, so it does not change the guna total. The traditional reading links it with friction and delays in marriage, but the texts also list many cancellations, including the common rule that two Manglik partners balance each other.
               </p>
-              <p>
-                <strong>Tamil.</strong> Tamil families have their own version of the check — tamil horoscope matching, which scores ten poruthams instead of eight kootas. It is the same idea — two charts, scored for marriage — worked out in the Tamil way, and our{' '}
+              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 font-display pt-2">
+                Nadi dosha
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Nadi dosha forms when both partners share the same Nadi, Aadi, Madhya or Antya, and it removes all 8 Nadi points. It is the dosha families worry about most, because it carries the most points and is traditionally linked with health and family. It is also the dosha with the most widely cited cancellations: it is often considered cancelled when both have the same Moon sign but different nakshatras, or the same nakshatra but different Moon signs.
+              </p>
+              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 font-display pt-2">
+                Bhakoot dosha
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Bhakoot dosha forms when the two Moon signs are 2nd and 12th, 5th and 9th, or 6th and 8th from each other, and it removes all 7 Bhakoot points. It is traditionally linked with family harmony, prosperity and the emotional bond. Like Nadi dosha, it has cancellations: it is often considered cancelled when the two Moon signs are ruled by the same planet, for example Mesha and Vrischika, both ruled by Mars, or when the two lords are natural friends.
+              </p>
+              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 font-display pt-2">
+                Gana dosha
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Gana dosha is read from the Gana koota, which carries 6 points. It appears when the two ganas clash, most of all Deva with Rakshasa, and it is read as a difference in temperament and behaviour. It does not remove points beyond the Gana score itself, and it is weighed against the rest of the chart, especially Graha Maitri.
+              </p>
+              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 font-display pt-2">
+                Kaal Sarp dosha
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Kaal Sarp dosha forms when all seven planets sit between Rahu and Ketu, the two lunar nodes. It is not part of the Ashtakoota 36-point system, and astrologers examine it only as part of a broader birth chart reading. It does not appear in the foundational classical texts of Vedic astrology, and it is a post-medieval development, not an ancient dosha, though it is widely discussed today.
+              </p>
+              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 font-display pt-2">
+                Pitra dosha
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Pitra dosha is formed by certain planetary combinations and afflictions, often involving the Sun, the 9th house, Saturn or Rahu, and it is traditionally linked with ancestral concerns. Like Kaal Sarp dosha, it sits outside the 36-point Ashtakoota system, and it is read from the full charts rather than from the guna score.
+              </p>
+            </div>
+          </section>
+
+          {/* Section 7 */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <Star className="w-3.5 h-3.5 text-rose-600" />
+                <span>Three Ways to Match</span>
+              </div>
+              <h2 id="kundali-matching-by-date-of-birth-vs-by-name" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Kundali matching by date of birth vs by name
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                There are three ways to run the match: by name and date of birth, by date of birth only, or by name only. The full mode, by name and date of birth, is the most accurate, because it uses the complete charts. The date-only mode is the standard check, and the name-only mode is the quick first look. Which one you use depends on what birth details you have.
+              </p>
+              <div className="overflow-x-auto">
+                <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                  <thead>
+                    <tr className="bg-slate-50 text-slate-800">
+                      <th scope="col" className="px-4 py-2.5 text-left font-bold">Method</th>
+                      <th scope="col" className="px-4 py-2.5 text-left font-bold">What it needs</th>
+                      <th scope="col" className="px-4 py-2.5 text-left font-bold">What it checks</th>
+                      <th scope="col" className="px-4 py-2.5 text-left font-bold">Best for</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-t border-slate-200">
+                      <td className="px-4 py-2 font-semibold text-slate-900">By name and date of birth</td>
+                      <td className="px-4 py-2 text-slate-600">Names, dates, times, places</td>
+                      <td className="px-4 py-2 text-slate-600">Full charts, all 8 kootas, doshas, houses, dasha</td>
+                      <td className="px-4 py-2 text-slate-600">A serious marriage decision</td>
+                    </tr>
+                    <tr className="border-t border-slate-200">
+                      <td className="px-4 py-2 font-semibold text-slate-900">By date of birth only</td>
+                      <td className="px-4 py-2 text-slate-600">Dates, times, places</td>
+                      <td className="px-4 py-2 text-slate-600">Full charts and all 8 kootas, without names</td>
+                      <td className="px-4 py-2 text-slate-600">When you have the birth details</td>
+                    </tr>
+                    <tr className="border-t border-slate-200">
+                      <td className="px-4 py-2 font-semibold text-slate-900">By name only</td>
+                      <td className="px-4 py-2 text-slate-600">Two names</td>
+                      <td className="px-4 py-2 text-slate-600">Moon sign and birth star from the first syllable</td>
+                      <td className="px-4 py-2 text-slate-600">A quick first check, or when no birth details exist</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 font-display pt-2">
+                Matching by date of birth
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Matching by date of birth uses the exact birth details, date, time and place, to analyse the birth charts of both people. This method lets astrologers study the houses, the planetary positions, the dasha periods and the navamsa chart, and the deeper compatibility patterns behind the score. It is the method astrologers recommend for a serious marriage decision, and it is the default mode of the tool on this page.
+              </p>
+              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 font-display pt-2">
+                Matching by name
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Kundali milan by name is the simplest way to check a match, and you only need the two names. It reads the first syllable of each name as one of the 108 naming syllables, which gives that name&apos;s nakshatra and rashi, and it scores the same eight kootas out of 36 as a birth-chart match. Gun milan by name is the same check under another name, and kundli milan by name is the same method again. The catch is that a name&apos;s star is not the Moon&apos;s star at birth, so every koota, Nadi and Bhakoot included, is read from the names, and Mangal dosha, the Lagna and the dosha cancellations cannot be checked.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The classical rule puts the birth sign first. In marriage, the birth sign, the janma rashi, comes first, and the name sign is a fallback for when no birth detail exists. That is because the method assumes the name followed the birth nakshatra, and many names do not: family names, names after a grandparent, modern names and English names often break the link.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                If you know even the date of birth, use that too, because it makes the result more accurate. A{' '}
                 <a
-                  href="/porutham/"
+                  href="/love-calculator-by-date-of-birth/"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('/porutham/');
+                    onNavigate('/love-calculator-by-date-of-birth/');
                   }}
                   className="text-rose-600 hover:underline font-semibold"
                 >
-                  thirumana porutham
+                  date of birth calculator
                 </a>{' '}
-                page covers the ten poruthams in detail.
+                shows what a date alone can tell you about two people, and it is a useful cross-check before a full match.
               </p>
-              <p>
-                <strong>Marathi.</strong> In Maharashtra the check is usually asked for as kundali matching marathi, and the score itself is often called gun milan marathi — the Marathi name for the same 36-point table.
-              </p>
-              <p>
-                <strong>Malayalam.</strong> In Kerala families ask for horoscope matching malayalam, and the check runs on the same Vedic rules as everywhere else — the language changes, the scoring does not.
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Matching by date of birth only works from the date alone, and the tool still gives the full guna score, because the 36 points need only the Moon sign and the birth star. Adding the birth time improves the report, because it refines the Moon's nakshatra, but it is not needed for the score itself.
               </p>
             </div>
-
-            <p className="mt-4">
-              Gujarati and Bengali families use the same tool too. There is no separate page per language — one matching tool serves every language above, and the scoring stays the same throughout.
-            </p>
           </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Is Kundali Matching Free?
-            </h2>
-            <p>
-              Yes — free kundali matching, with nothing held back: the full 36-guna score, the koota table and the dosha flags. There is no paid version and no sign-up. Nothing here asks for payment. Open the page, enter the two names and dates of birth, and the score appears in seconds — kundali matching free, with the full report, not a sample. What you get is kundali milan for marriage — the full check, from the two charts to the verdict — and here it costs nothing.
-            </p>
-            <p className="mt-3">
-              You do not need an app — no kundali milan app, no download, no sign-up. The tool runs in your browser: open the page, enter the two names and dates of birth, and the guna score and the full koota table appear immediately. The online check gives you the same 36-guna score as a manual matching, in seconds, at no cost.
-            </p>
+          {/* Section 8 */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <MapPin className="w-3.5 h-3.5 text-rose-600" />
+                <span>Two Traditions</span>
+              </div>
+              <h2 id="north-indian-vs-south-indian" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                North Indian vs South Indian kundali matching
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                North India and South India match horoscopes in different ways, and the two systems are not the same score. North India uses the Ashtakoota Guna Milan system, the eight kootas out of 36 points that this guide explains. South India, especially Tamil Nadu and Kerala, uses the 10 Porutham system, also called Thirumana Porutham or Dashakoota, which is a different method with different rules. Both aim at the same thing, a stable marriage, but they count it differently.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The 10 Porutham system does not add points at all. Each porutham is marked as matching or not, and families look for a good number of matching poruthams, paying special attention to Rajju and Vedhai. The exact number considered enough varies from family to family and astrologer to astrologer.
+              </p>
+              <ol className="list-decimal space-y-3 pl-5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <li><strong>Dinam:</strong> harmony of the birth stars in daily life</li>
+                <li><strong>Ganam:</strong> temperament, Deva, Manushya or Rakshasa</li>
+                <li><strong>Mahendram:</strong> growth of family and children</li>
+                <li><strong>Stree Deergham:</strong> wellbeing and prosperity for the bride</li>
+                <li><strong>Yoni:</strong> physical compatibility</li>
+                <li><strong>Rasi:</strong> relationship between the two Moon signs</li>
+                <li><strong>Rasi Adhipathi:</strong> friendship of the Moon sign lords</li>
+                <li><strong>Vasya:</strong> mutual attraction</li>
+                <li><strong>Rajju:</strong> given great weight in the South; the same rajju is traditionally avoided</li>
+                <li><strong>Vedhai:</strong> certain star pairs that obstruct each other are avoided</li>
+              </ol>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Some families use both systems together, running the 36-point Guna Milan and the 10 Porutham side by side. That is a reasonable approach, because the two systems look at different things, and agreement between them is more reassuring than either one alone.
+              </p>
+            </div>
           </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              When Will My Marriage Happen?
-            </h2>
-            <p>
-              Kundali matching tells you whether a match is compatible, not when the marriage will happen. The marriage calculator above answers whether, not when. If you are asking when my marriage will happen, or when will be my marriage, that is a timing question, answered by marriage prediction from the birth chart — see our{' '}
-              <a
-                href="/when-will-i-get-married/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/when-will-i-get-married/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                When Will I Get Married
-              </a>
-              {' '}page for that check. A marriage date calculator, a marriage year calculator or a marriage time prediction is a timing tool — it belongs to the prediction page, not to matching. Already married? A wedding anniversary calculator counts the years since your wedding — a different tool from matching, for after the marriage has happened.
-            </p>
+          {/* Section 9 */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <Heart className="w-3.5 h-3.5 text-rose-600" />
+                <span>Love Marriages</span>
+              </div>
+              <h2 id="kundali-matching-love-marriages" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Does kundali matching work for love marriages
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Yes, it is used for love marriages just as much as for arranged ones. Many couples seek the match after becoming emotionally committed, and the reading is the same. It checks how the relationship will function in practice after marriage, not whether the two people love each other, because there is no reliable way to measure love. Sometimes a couple feels deeply invested before marriage, and an incompatible dasha, a Manglik imbalance or a conflicting temperament still creates problems after it, and the match helps spot those patterns early.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The match does not judge the love, and it does not bless or block a marriage on its own. It reads the charts and reports what it finds, and the couple decides what to do with it. An{' '}
+                <a
+                  href="/love-or-arranged-marriage-calculator/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/love-or-arranged-marriage-calculator/');
+                  }}
+                  className="text-rose-600 hover:underline font-semibold"
+                >
+                  arranged marriage calculator
+                </a>{' '}
+                compares love and arranged marriage on the same question from a different angle, and it is worth a look if the family is weighing both paths.
+              </p>
+            </div>
           </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              What Is the Perfect Age for Marriage?
-            </h2>
-            <p>
-              People ask which age is best for marriage, and the honest answer is that there is no single perfect age for marriage — it depends on the person. Traditionally, the right age is read from the chart: the timing of marriage comes from the 7th house and the Dasha periods. Personal readiness matters just as much — education, work and family. The best age for marriage is the one where the chart and the person agree, and the timing check on the prediction page reads the chart side of it. Matching tells you who matches; prediction tells you when.
-            </p>
+          {/* Section 10 */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <HelpCircle className="w-3.5 h-3.5 text-rose-600" />
+                <span>Low Scores</span>
+              </div>
+              <h2 id="low-kundali-matching-score" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                What to do if your kundali matching score is low
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                A low score does not mean a marriage will not work, and it is not a verdict. Expert astrologers read the full charts before giving a final conclusion, and in many cases a strong Navamsa and supportive dashas balance out a lower score. The first step is to read the breakdown, not the total, and to check whether any dosha is actually active.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Check cancellations before any remedy, because many doshas are already cancelled. Nadi dosha is often cancelled when both have the same Moon sign but different nakshatras, and Bhakoot dosha is often cancelled when the two Moon signs share a ruling planet. A dosha that is cancelled needs no remedy, and remedying a cancelled dosha is wasted effort.
+              </p>
+              <ul className="list-disc space-y-3 pl-5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <li>Nadi Dosha Nivaran Puja, a specific puja a priest performs before the marriage, often with Mahamrityunjaya mantra recitation.</li>
+                <li>Bhakoot Dosha remedies, including worship of the lords of both Moon signs and Graha Shanti.</li>
+                <li>Mangal Graha Shanti Puja, to pacify Mars, sometimes with Hanuman Chalisa recitation or fasting on Tuesdays.</li>
+                <li>Mantras and charity to strengthen benefic planets, such as donating grains, clothes or gold.</li>
+                <li>Uma-Maheshwar or Gauri-Shankar worship, to bless the union itself when the total is low but no single dosha stands out.</li>
+              </ul>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The classical remedies cost little or nothing. Mantra, prayer, charity, fasting and service are the core of the tradition, and nothing expensive is mandatory. Be wary of anyone who sells a costly ritual as the only fix for a low score. A good astrologer will also ask about the 7th house and its lord, Venus and Jupiter, the dasha periods, and the Navamsa chart, because those often matter more than the guna total.
+              </p>
+              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 font-display pt-2">
+                What else astrologers read: 7th house, dasha and Navamsa
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                After the 36 points, astrologers read the 7th house, which represents marriage and relationships, along with its ruling planet, Venus and Jupiter, to understand stability between spouses. They read the dasha periods, because even a good score can bring challenges if one partner enters a Saturn or Rahu Mahadasha. And they read the Navamsa chart, the D9 chart, which shows the deeper strengths and weaknesses of a relationship and the long-term stability that the main chart can hide.
+              </p>
+            </div>
           </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Questions to Ask Before Marriage
-            </h2>
-            <p>
-              Matching the charts is one half of the decision; the other half is talking. These are the questions to ask your significant other before marriage — the ones couples most often bring up before fixing a date:
-            </p>
-
-            <ul className="list-disc pl-5 space-y-2 mt-3">
-              <li>What do we each expect from married life — and from each other&apos;s families?</li>
-              <li>How will we handle money, work and living arrangements?</li>
-              <li>Do we want children, and when?</li>
-              <li>What does each of us need when we disagree?</li>
-            </ul>
-
-            <p className="mt-3">
-              A good guna score helps; honest answers to these questions help just as much. Some people also check a marriage fortune teller or a tarot cards prediction for marriage — those are different methods from Vedic kundali matching, and this page uses the chart method.
-            </p>
+          {/* Section 11 */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <BookOpen className="w-3.5 h-3.5 text-rose-600" />
+                <span>Languages</span>
+              </div>
+              <h2 id="kundali-matching-hindi" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Kundali matching in Hindi and other languages
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Matching is offered in Hindi and in other Indian languages, and the method is the same in each. In Hindi it is called kundali milan, and the same 36-point score is used. Tamil families often use the Porutham system alongside it, and Telugu families use the same Ashtakoota method with Telugu names for the kootas. The language changes the words, not the maths.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The name mode reads sounds, not script, so a name written in English letters is read the same way as the same name in Devanagari. That is why online kundli matching and online free kundli matching work the same in any language: the first syllable of the name points to a nakshatra pada, and the pada fixes the Moon sign, whatever script the name is written in.
+              </p>
+            </div>
           </section>
-        </article>
+        </div>
 
         {/* FAQs */}
         <div className="mt-16">

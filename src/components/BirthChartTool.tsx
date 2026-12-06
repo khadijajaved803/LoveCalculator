@@ -67,7 +67,7 @@ export const BirthChartTool: React.FC<Props> = ({ onNavigate }) => {
         {/* Copy on the tool card */}
         <div className="text-center mb-6">
           <p className="text-xs sm:text-sm font-semibold text-indigo-700 bg-indigo-50/80 inline-block px-4 py-1.5 rounded-full border border-indigo-100">
-            Free birth chart calculator — by date of birth and time. No sign-up.
+            Free birth chart calculator, by date of birth and time. No sign-up.
           </p>
         </div>
 

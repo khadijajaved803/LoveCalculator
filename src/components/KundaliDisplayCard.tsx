@@ -16,6 +16,7 @@ import {
   Briefcase,
   Heart,
   Eye,
+  Clock,
 } from 'lucide-react';
 import { KundaliReport } from '../lib/kundaliChartEngine';
 import { KundaliVedicDiagram } from './KundaliVedicDiagram';
@@ -343,6 +344,78 @@ export const KundaliDisplayCard: React.FC<KundaliDisplayCardProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Vimshottari Dasha Timeline */}
+        {report.dasha.length > 0 && (
+          <div className="mt-8 pt-6 border-t border-amber-100">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                <Clock className="w-4 h-4 text-amber-600" />
+                <span>Vimshottari Dasha Timeline</span>
+              </h3>
+              {(() => {
+                const today = new Date();
+                const current = report.dasha.find((p) => {
+                  const s = new Date(p.startDate + 'T00:00:00');
+                  const e = new Date(p.endDate + 'T00:00:00');
+                  return today >= s && today < e;
+                });
+                return current ? (
+                  <span className="text-[11px] font-semibold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
+                    Now running: {current.lord} Mahadasha
+                  </span>
+                ) : null;
+              })()}
+            </div>
+
+            <p className="text-[11px] text-slate-500 leading-relaxed mb-3">
+              Dasha dates start from your Moon&apos;s nakshatra ({report.moon.nakshatra}). You begin in the
+              period of that nakshatra&apos;s lord, with only the unexpired balance left, and the periods
+              then follow in order. The dates shift if the birth time is off, because the Moon&apos;s
+              nakshatra decides where the cycle starts.
+            </p>
+
+            <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+              <table className="w-full text-xs text-left">
+                <thead className="bg-slate-50 text-slate-700 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200">
+                  <tr>
+                    <th className="py-2.5 px-3">Mahadasha lord</th>
+                    <th className="py-2.5 px-3 text-center">Years</th>
+                    <th className="py-2.5 px-3">From</th>
+                    <th className="py-2.5 px-3">To</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-slate-700">
+                  {report.dasha.map((p) => {
+                    const today = new Date();
+                    const s = new Date(p.startDate + 'T00:00:00');
+                    const e = new Date(p.endDate + 'T00:00:00');
+                    const isCurrent = today >= s && today < e;
+                    const fmt = (iso: string) => {
+                      const [yy, mm, dd] = iso.split('-').map(Number);
+                      return new Date(yy, mm - 1, dd).toLocaleDateString('en-GB', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                      });
+                    };
+                    return (
+                      <tr key={`${p.lord}-${p.startDate}`} className={isCurrent ? 'bg-rose-50/70 font-semibold' : 'hover:bg-amber-50/40 transition-colors'}>
+                        <td className="py-2 px-3 font-bold text-slate-900 whitespace-nowrap">
+                          {p.lord}
+                          {isCurrent ? <span className="ml-2 text-[10px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">Current</span> : ''}
+                        </td>
+                        <td className="py-2 px-3 text-center font-mono text-slate-600">{p.years}</td>
+                        <td className="py-2 px-3 text-[11px] text-slate-600">{fmt(p.startDate)}</td>
+                        <td className="py-2 px-3 text-[11px] text-slate-600">{fmt(p.endDate)}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
 
         {/* Plain-Language Interpretations (Career, Marriage, General Future) */}
         <div className="mt-8 pt-6 border-t border-amber-100 space-y-4">

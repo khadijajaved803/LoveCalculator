@@ -11,12 +11,13 @@
  * 7. Personalized Career, Marriage, and Future predictions in plain language
  */
 
-import { getNakshatraFromName, getNakshatraFromDob, NAKSHATRAS } from './kundaliEngine';
+import { getNakshatraFromName, getNakshatraFromDob, getMoonNakshatraProgress, NAKSHATRAS } from './kundaliEngine';
 
 export type KundaliInputMode = 'full' | 'dob-only' | 'name-only';
 
 export interface KundaliUserInput {
   name: string;
+  gender?: string; // 'Female' | 'Male' | 'Prefer not to say' (label only, does not change the chart)
   dob?: string;       // YYYY-MM-DD
   birthTime?: string; // HH:mm
   birthPlace?: string; // City name
@@ -50,10 +51,18 @@ export interface YogaFound {
   effects: string;
 }
 
+export interface DashaPeriod {
+  lord: string;
+  years: number; // rounded to 1 decimal for display
+  startDate: string; // YYYY-MM-DD
+  endDate: string; // YYYY-MM-DD
+}
+
 export interface KundaliReport {
   mode: KundaliInputMode;
   user: {
     name: string;
+    gender?: string;
     dob?: string;
     birthTime?: string;
     birthPlace?: string;
@@ -76,6 +85,7 @@ export interface KundaliReport {
   navamsaHouses: KundaliHouse[];
   planets: PlanetPosition[];
   yogas: YogaFound[];
+  dasha: DashaPeriod[]; // Vimshottari Mahadasha timeline from birth (empty when no date of birth was given)
   doshas: {
     manglik: {
       hasDosha: boolean;
@@ -140,6 +150,77 @@ export const HOUSE_SIGNIFICANCE = [
   'Gains, Wishes, Friendships, Network (Labha Bhava)',
   'Foreign Lands, Spirituality, Solitude, Sleep (Vyaya Bhava)',
 ];
+
+/**
+ * Vimshottari dasha: 120-year cycle. The birth Mahadasha is the planet that
+ * rules the Moon's nakshatra, and only the unexpired balance of it is left
+ * at birth (the Moon's position inside the nakshatra decides the balance).
+ * Lords run in this fixed order; the cycle repeats after Mercury.
+ */
+export const VIMSHOTTARI_LORDS = ['Ketu', 'Venus', 'Sun', 'Moon', 'Mars', 'Rahu', 'Jupiter', 'Saturn', 'Mercury'];
+export const VIMSHOTTARI_YEARS: Record<string, number> = {
+  Ketu: 7,
+  Venus: 20,
+  Sun: 6,
+  Moon: 10,
+  Mars: 7,
+  Rahu: 18,
+  Jupiter: 16,
+  Saturn: 19,
+  Mercury: 17,
+};
+
+function toISODate(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function addYearsAsDays(d: Date, years: number): Date {
+  return new Date(d.getTime() + years * 365.25 * 24 * 60 * 60 * 1000);
+}
+
+/**
+ * Build the Vimshottari Mahadasha timeline from the date of birth.
+ * Dasha dates start from the Moon's nakshatra: the birth lord is the ruler
+ * of that nakshatra, and the remaining balance is the unexpired share of
+ * its years. Periods run until 120 years from birth (one full cycle).
+ */
+export function computeVimshottariDasha(dob: string, birthTime?: string): DashaPeriod[] {
+  const progress = getMoonNakshatraProgress(dob, birthTime);
+  const birthLordIdx = (progress.nakshatra.id - 1) % 9;
+  const birthLord = VIMSHOTTARI_LORDS[birthLordIdx];
+  const remainingYears = (1 - progress.fractionTraversed) * VIMSHOTTARI_YEARS[birthLord];
+
+  const periods: DashaPeriod[] = [];
+  let cursor = new Date(dob + 'T00:00:00');
+  if (isNaN(cursor.getTime())) return [];
+  let total = 0;
+  let idx = birthLordIdx;
+  let first = true;
+  while (total < 120 && periods.length < 12) {
+    const lord = VIMSHOTTARI_LORDS[idx % 9];
+    const years = first ? remainingYears : VIMSHOTTARI_YEARS[lord];
+    first = false;
+    if (years <= 0) {
+      idx += 1;
+      continue;
+    }
+    const start = new Date(cursor);
+    const end = addYearsAsDays(cursor, years);
+    periods.push({
+      lord,
+      years: Math.round(years * 10) / 10,
+      startDate: toISODate(start),
+      endDate: toISODate(end),
+    });
+    total += years;
+    cursor = end;
+    idx += 1;
+  }
+  return periods;
+}
 
 /**
  * Generate full Kundali report
@@ -473,10 +554,14 @@ export function generateKundali(
       ? 'Generated from Date of Birth. Moon Sign and Nakshatra are exact; Lagna and house cusps are approximate without birth time.'
       : 'Generated from Name only. Moon Sign is derived phonetically from your first letter (Janmakshar). For full planetary positions, use Date of Birth mode.';
 
+  // 9. Vimshottari dasha timeline (needs a date of birth; name-only mode has none)
+  const dasha = input.dob ? computeVimshottariDasha(input.dob, input.birthTime) : [];
+
   return {
     mode,
     user: {
       name,
+      gender: input.gender,
       dob: input.dob,
       birthTime: input.birthTime,
       birthPlace: input.birthPlace,
@@ -499,6 +584,7 @@ export function generateKundali(
     navamsaHouses,
     planets,
     yogas,
+    dasha,
     doshas,
     predictions,
     accuracyNote,

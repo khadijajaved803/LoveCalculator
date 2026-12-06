@@ -16,69 +16,72 @@ interface Props {
 export const LoveHoroscopePage: React.FC<Props> = ({ onNavigate }) => {
   const faqs = [
     {
-      question: 'What is my love horoscope for today?',
+      question: 'What is a love horoscope today?',
       answer:
-        'Pick your zodiac sign in the tool above — or enter your date of birth and let the tool find your sign — and it shows your love horoscope today, free. The reading refreshes every morning.',
+        'It is the romance section of the daily horoscope for one specific date, in this case Sunday, 6 December 2026. It reads the positions of the Moon, Venus and the other planets on that day and turns them into guidance for each of the 12 zodiac signs. It is free, it is dated, and it is written for your Sun sign, with a Vedic Moon sign version for readers who follow the Indian system.',
     },
     {
-      question: 'What is a daily love horoscope?',
+      question: 'Which sign should I read, my Sun sign or my Moon sign?',
       answer:
-        'A daily love horoscope is a short reading of your love life for one day, written for your zodiac sign. This page’s tool gives it for today, tomorrow, this week and this month.',
+        'Start with your Sun sign, because that is what a Western daily horoscope is written for. Your Moon sign is worth a second look if you know it, because it describes your emotional needs, while the Sun sign describes how you act. In Vedic astrology the daily reading is written for the Moon sign, your rashi, so Indian readers usually follow the rashi. If the two readings disagree, take the one that matches your day, and remember that both are guidance, not a verdict.',
     },
     {
-      question: 'What is tomorrow’s love horoscope?',
+      question: 'Can a love horoscope today predict a breakup or a marriage date?',
       answer:
-        'The same kind of reading, one day ahead. The tool above gives you tomorrow’s love horoscope for your sign, so you can plan what to say and when to say it.',
+        'No. A love horoscope describes themes and timing, such as whether the day favours an honest conversation or a quiet evening together. It cannot prove love, fidelity, reconciliation, a breakup, or a marriage date, and it cannot tell you what another person feels or will do. Any reading that claims to know those things is overclaiming, and you should judge a relationship by what the other person actually does.',
     },
     {
-      question: 'How do I check my love horoscope by date of birth?',
+      question: 'Is a love horoscope today free?',
       answer:
-        'Enter your date of birth in the tool above. It works out your zodiac sign and gives you the same daily love horoscope — a free love horoscope by date of birth, with no sign-up.',
+        'Yes. The readings on this page are free, with no sign-up and no payment, and they are updated daily. A weekly love horoscope covers Monday to Sunday, and a monthly one covers the whole month, but the daily reading is the one that changes with the Moon, which moves sign every two to three days.',
     },
     {
-      question: 'Is there a love horoscope in Hindi?',
+      question: 'What is the difference between a love horoscope and a birth chart?',
       answer:
-        'Yes — choose Hindi in the tool. A today love horoscope in hindi is the same daily reading, in Hindi, for every sign, and a weekly love horoscope in hindi is the week’s reading in Hindi.',
+        'A love horoscope is a Sun sign reading for one day, written for everyone born under that sign. A birth chart is personal: it is the sky at your exact birth moment, with your birth time and place, and it shows your Sun, Moon, rising sign and the planets in their houses. The daily horoscope is a weather report for your sign, while the birth chart is a map of you, and the two answer different questions.',
     },
     {
-      question: 'What is a Cancer love horoscope?',
+      question: 'How often is the love horoscope updated?',
       answer:
-        'The daily love reading for Cancer, the water sign ruled by the Moon. Cancer horoscope today love is the most-searched Cancer reading, and the tool above gives it free every morning. Cancer gets its own section on this page.',
-    },
-    {
-      question: 'Are love horoscopes accurate?',
-      answer:
-        'They are guides, not guarantees. A good love horoscope describes the day’s mood and helps you act better today; it does not promise an outcome. The best readings are specific, honest and refreshed daily.',
-    },
-    {
-      question: 'Do I need a love horoscope app?',
-      answer:
-        'No. The tool on this page runs free in your browser — no love horoscope app to install, no sign-up. Bookmark the page and check it each morning.',
+        'Each love horoscope today is written fresh for its date. The love horoscope is updated every day, because the Moon moves fast enough to change the reading daily. Venus changes sign about once a month, and the slower planets change far less often, so the daily change comes mostly from the Moon. Tomorrow, Monday 7 December, the Moon moves into Sagittarius, and the New Moon arrives on 9 December, so the readings for those days will read differently from today.',
     },
   ];
 
   const schemaJson = {
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebApplication',
-        'name': 'Love Horoscope',
-        'applicationCategory': 'LifestyleApplication',
-        'operatingSystem': 'Web browser',
-        'offers': {
-          '@type': 'Offer',
-          'price': '0',
-          'priceCurrency': 'USD',
-        },
-      },
-    ],
+    '@type': 'WebApplication',
+    'name': 'Love Horoscope',
+    'url': 'https://calculatelove.online/love-horoscope/',
+    'description': 'Love horoscope today: free daily readings for the 12 zodiac signs, with the Moon and Venus in Scorpio.',
+    'applicationCategory': 'LifestyleApplication',
+    'operatingSystem': 'Web browser',
+    'offers': {
+      '@type': 'Offer',
+      'price': '0',
+      'priceCurrency': 'USD',
+    },
   };
+
+  const signs = [
+    { id: 'aries', name: 'Aries' },
+    { id: 'taurus', name: 'Taurus' },
+    { id: 'gemini', name: 'Gemini' },
+    { id: 'cancer', name: 'Cancer' },
+    { id: 'leo', name: 'Leo' },
+    { id: 'virgo', name: 'Virgo' },
+    { id: 'libra', name: 'Libra' },
+    { id: 'scorpio', name: 'Scorpio' },
+    { id: 'sagittarius', name: 'Sagittarius' },
+    { id: 'capricorn', name: 'Capricorn' },
+    { id: 'aquarius', name: 'Aquarius' },
+    { id: 'pisces', name: 'Pisces' },
+  ];
 
   return (
     <>
       <SEOHead
-        title="Love Horoscope Today | Free Daily Love Horoscope"
-        description="Free love horoscope today — your daily love horoscope by zodiac sign or date of birth, with tomorrow, weekly and monthly readings for singles and couples."
+        title="Love Horoscope Today: Daily Free Tarot | Calculate Love"
+        description="Love horoscope today: free daily readings for the 12 zodiac signs, with the Moon and Venus in Scorpio."
         canonicalPath="/love-horoscope/"
         schemaJson={schemaJson}
       />
@@ -100,568 +103,1115 @@ export const LoveHoroscopePage: React.FC<Props> = ({ onNavigate }) => {
             <span>Daily Love Horoscope · Today, Tomorrow, Weekly &amp; Monthly</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 font-display tracking-tight leading-tight">
-            Love Horoscope
+            Love Horoscope Today: Daily Free Readings for All 12 Zodiac Signs
           </h1>
           <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Check your love horoscope today, free. Pick your zodiac sign — or enter your date of
-            birth and let the tool find it — and get your daily love horoscope: what love looks
-            like for you today, what to say, and what to hold back on. Your horoscope today love
-            reading refreshes every morning, so the love horoscope you see here is always
-            today&apos;s, never yesterday&apos;s horoscope.
+            A love horoscope today is the romance part of your daily horoscope, written for
+            Sunday, 6 December 2026. It reads the Moon, Venus and the other planets as they
+            stand right now, and it turns that sky into guidance for each of the 12 zodiac
+            signs. You do not need your birth time or your birth chart to use it, because your
+            Sun sign is enough, and the reading below gives guidance for every sign, from
+            Aries to Pisces, plus the sky it is built on. Everything here is free, and every
+            reading is dated, so you can see exactly which day it belongs to.
           </p>
         </div>
 
         {/* Tool Component at the Top */}
         <LoveHoroscopeTool onNavigate={onNavigate} />
 
-        {/* Guide Content Below Tool */}
-        <article className="prose prose-slate max-w-none bg-white p-6 sm:p-10 rounded-3xl shadow-xs border border-slate-100 text-slate-700 leading-relaxed space-y-8 mt-12">
-          <section>
-            <p className="text-base sm:text-lg leading-relaxed">
-              Pick your sign — or type in your date of birth and let the tool find it — and your
-              love horoscope today is ready in a moment: the mood between you and the person you
-              care about, one thing worth saying, and one thing better left unsaid. Your
-              horoscope today love reading refreshes every morning, so what you open is always
-              today&apos;s — never yesterday&apos;s. The reading is free, it needs no sign-up,
-              and it asks for nothing more than a sign or a date.
-            </p>
-            <p className="mt-3">
-              Use it the way most readers do: a quick check over morning tea, before you text
-              back, before you bring up something delicate. The daily love horoscope here is
-              short on purpose — one sign, one day, one piece of advice — and it stays practical:
-              what the day favours, what to avoid, and which signs it pairs well with today. And
-              once you know what the day favours, the{' '}
+        {/* Jump to your sign */}
+        <div className="mt-12 bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 font-display">
+            Jump to your sign
+          </h2>
+          <p className="text-sm text-slate-600 leading-relaxed mt-2">
+            Pick your Sun sign to read today&apos;s guidance for it, or read the sky first and
+            then your sign.
+          </p>
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-4">
+            {signs.map((sign) => (
               <a
-                href="/love-language-test/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/love-language-test/');
-                }}
-                className="text-indigo-600 hover:underline font-semibold"
+                key={sign.id}
+                href={`#${sign.id}`}
+                className="px-3 py-2.5 rounded-xl border border-indigo-100 bg-indigo-50/60 text-indigo-800 text-sm font-bold text-center hover:bg-indigo-100 transition-colors"
               >
-                Love Language Test
+                {sign.name}
               </a>
-              {' '}shows how you express love day to day — the horoscope says when, the love
-              languages say how. If you want a number with your reading, the{' '}
-              <a
-                href="/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/');
-                }}
-                className="text-indigo-600 hover:underline font-semibold"
-              >
-                love calculator
-              </a>
-              {' '}on the home page gives you a quick compatibility score from two names.
-            </p>
+            ))}
+          </div>
+        </div>
+
+        {/* Article Sections */}
+        <div className="mt-12 space-y-12">
+          {/* Section: Today's love horoscope by zodiac sign */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+                <Moon className="w-3.5 h-3.5 text-indigo-600" />
+                <span>Today&apos;s Readings · Sunday, 6 December 2026</span>
+              </div>
+              <h2 id="todays-love-horoscope-by-sign" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Today&apos;s love horoscope by zodiac sign
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The love horoscope today for each sign below comes from the same sky, and the
+                sky is the same for everyone. What changes is where that sky falls for your
+                sign. The Moon and Venus are both in Scorpio today, so they light up a
+                different part of life for each sign, and each reading below names that part.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Mercury changes sign today as well, moving into Sagittarius at 08:33 UTC, which
+                shifts the way each sign talks about love. Read your Sun sign first, then your
+                Moon sign if you know it, because the Moon sign often describes how you feel
+                more closely than the Sun sign does.
+              </p>
+            </div>
+
+            <div className="max-w-3xl space-y-8">
+              <div>
+                <h3 id="aries" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  Aries
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Aries runs from 21 March to 19 April. It is a fire sign, ruled by Mars, and
+                  it loves directly, fast and without games. Today the Moon and Venus sit in
+                  Scorpio, your 8th house of trust and intimacy, so the day asks for honesty
+                  about what you share with another person.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mt-3">
+                  Mercury moves into Sagittarius, your 9th house, which favours a straight
+                  conversation about where the relationship is going. If you are single, say
+                  what you want plainly instead of testing the other person. If you are
+                  coupled, a shared decision about money or a secret you have both kept is
+                  easier to settle today than it has been all week.
+                </p>
+              </div>
+
+              <div>
+                <h3 id="taurus" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  Taurus
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Taurus runs from 20 April to 20 May. It is an earth sign, ruled by Venus, and
+                  it loves slowly, through touch, loyalty and good food. Today the Moon and
+                  Venus sit in Scorpio, your 7th house of partnership, which puts your closest
+                  relationship in the centre of the day. Venus is your own ruler, so its move
+                  into Scorpio on 4 December has already been working on your love life for
+                  two days.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mt-3">
+                  Mercury moves into Sagittarius, your 8th house, which helps you talk about
+                  shared money and trust without turning it into a fight. If you are single,
+                  someone you already know may show a new side. If you are coupled, cook
+                  together or plan something small and concrete, because Taurus shows love
+                  through what it does, not what it says.
+                </p>
+              </div>
+
+              <div>
+                <h3 id="gemini" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  Gemini
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Gemini runs from 21 May to 20 June. It is an air sign, ruled by Mercury, and
+                  it falls for a mind first, then keeps love alive through conversation. Today
+                  the Moon and Venus sit in Scorpio, your 6th house of care and daily effort,
+                  so love shows up in the small things: a message answered, a chore done
+                  without being asked, a routine kept.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mt-3">
+                  Mercury, your ruler, moves into Sagittarius today, your 7th house of
+                  partnership, which makes this a good day to talk plainly with a partner about
+                  what you both want. If you are single, a conversation that starts about work
+                  or a shared interest can turn personal fast. If you are coupled, say the kind
+                  thing you have been thinking instead of assuming your partner already knows
+                  it.
+                </p>
+              </div>
+
+              <div>
+                <h3 id="cancer" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  Cancer
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Cancer runs from 21 June to 22 July. It is a water sign, ruled by the Moon,
+                  and it loves protectively, building a home around the people it cares for.
+                  Today the Moon, your ruler, sits in Scorpio, your 5th house of romance and
+                  pleasure, which is the most romantic placement of the day. Venus is there
+                  too, so a date, a creative plan or a simple evening together carries more
+                  warmth than usual.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mt-3">
+                  Mercury moves into Sagittarius, your 6th house, which asks you to keep the
+                  practical side of life in order so the romance has room to breathe. A Cancer
+                  weekly reading looks at the whole week rather than one day, and this week the
+                  Moon moves into Sagittarius on Monday, which shifts the focus from romance to
+                  work and routine. If you are single, go where people are doing something fun
+                  instead of waiting to be found. If you are coupled, protect one quiet evening
+                  together and treat it as the point of the day, not an afterthought.
+                </p>
+              </div>
+
+              <div>
+                <h3 id="leo" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  Leo
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Leo runs from 23 July to 22 August. It is a fire sign, ruled by the Sun, and
+                  it loves generously, loyally and a little theatrically. Today the Moon and
+                  Venus sit in Scorpio, your 4th house of home and emotional safety, so love
+                  turns inward, toward family, home and the people who make you feel safe.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mt-3">
+                  Mercury moves into Sagittarius, your 5th house of romance, which brings a
+                  lighter, more playful note to the day and favours a date or a bold
+                  invitation. If you are single, ask someone out directly instead of dropping
+                  hints and hoping they notice. If you are coupled, do something at home
+                  together that feels like a celebration, even a small one, because Leo needs
+                  to feel chosen out loud.
+                </p>
+              </div>
+
+              <div>
+                <h3 id="virgo" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  Virgo
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Virgo runs from 23 August to 22 September. It is an earth sign, ruled by
+                  Mercury, and it shows love through care, attention to detail and acts of
+                  service. Today the Moon and Venus sit in Scorpio, your 3rd house of
+                  conversation, so a message, a call or a short talk carries the love today.
+                  Mercury, your ruler, moves into Sagittarius, your 4th house of home, which
+                  helps you put words to what you need from the people you live with.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mt-3">
+                  If you are single, notice who listens carefully when you talk, because that
+                  is the person worth a second conversation. If you are coupled, fix one small
+                  thing your partner has mentioned twice, and do it without being asked. Virgo
+                  is noticed through effort, and today that effort lands.
+                </p>
+              </div>
+
+              <div>
+                <h3 id="libra" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  Libra
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Libra runs from 23 September to 22 October. It is an air sign, ruled by
+                  Venus, and it is the natural romantic of the zodiac, seeking harmony, beauty
+                  and a true partner. Today the Moon and Venus sit in Scorpio, your 2nd house
+                  of self-worth and security, so the day asks what you value in love and
+                  whether you are getting it. Venus is your ruler, and its move into Scorpio
+                  on 4 December has been asking you to want fewer things more deeply.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mt-3">
+                  Mercury moves into Sagittarius, your 3rd house, which makes it easier to say
+                  what you need without softening it into nothing. If you are single, decide
+                  what you actually want before you start looking, because Libra can drift
+                  into the nearest available option. If you are coupled, name one thing your
+                  partner does that makes you feel valued, and ask for more of it.
+                </p>
+              </div>
+
+              <div>
+                <h3 id="scorpio" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  Scorpio
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Scorpio runs from 23 October to 21 November. It is a water sign, ruled by
+                  Mars in the traditional scheme and Pluto in the modern one, and it loves
+                  intensely and all the way, or not at all. Today the Moon and Venus sit in
+                  your own sign, your 1st house of presence, which makes this your day in love
+                  more than anyone else&apos;s. Venus entered Scorpio on 4 December, and with
+                  the Moon joining it today, feelings you have kept private are close to the
+                  surface.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mt-3">
+                  Mercury moves into Sagittarius, your 2nd house, which helps you talk about
+                  what a relationship is worth to you in plain terms. If you are single, let
+                  someone see the real you instead of the guarded version. If you are coupled,
+                  tell your partner one thing you have not said yet, because today they can
+                  hear it.
+                </p>
+              </div>
+
+              <div>
+                <h3 id="sagittarius" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  Sagittarius
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Sagittarius runs from 22 November to 21 December. It is a fire sign, ruled
+                  by Jupiter, and it loves with optimism, wanting a partner for the adventure.
+                  Today the Moon and Venus sit in Scorpio, your 12th house of privacy and
+                  rest, so love works quietly today rather than out in the open. The Sun is in
+                  your sign, which keeps your energy high, but the Moon asks for a pause and a
+                  private conversation rather than a public gesture.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mt-3">
+                  Mercury moves into your own sign today at 08:33 UTC, your 1st house, which
+                  sharpens your words and makes it easier to say what you mean. If you are
+                  single, a quiet, honest talk beats a grand gesture today. If you are
+                  coupled, give each other space to rest and then use the evening for one real
+                  conversation.
+                </p>
+              </div>
+
+              <div>
+                <h3 id="capricorn" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  Capricorn
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Capricorn runs from 22 December to 19 January. It is an earth sign, ruled by
+                  Saturn, and it loves through commitment, patience and building something
+                  that lasts. Today the Moon and Venus sit in Scorpio, your 11th house of
+                  friendship and the future, so love grows through friends, shared plans and
+                  long-term hopes. A friend can introduce you to someone, or a shared goal
+                  can bring you and a partner closer.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mt-3">
+                  Mercury moves into Sagittarius, your 12th house, which asks you to rest and
+                  to let go of one worry you have been carrying about love. If you are single,
+                  say yes to a group plan instead of waiting for a perfect one-to-one moment.
+                  If you are coupled, talk about a plan for next year, because Capricorn shows
+                  love by building a future together.
+                </p>
+              </div>
+
+              <div>
+                <h3 id="aquarius" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  Aquarius
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Aquarius runs from 20 January to 18 February. It is an air sign, ruled by
+                  Saturn in the traditional scheme and Uranus in the modern one, and it loves
+                  through ideas, friendship and independence. Today the Moon and Venus sit in
+                  Scorpio, your 10th house of direction and visibility, so your love life is
+                  on show in a way it usually is not. What you do with a partner today gets
+                  noticed, for better or worse, so choose the visible gesture carefully.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mt-3">
+                  Mercury moves into Sagittarius, your 11th house of friends and groups, which
+                  favours meeting someone through friends or a shared interest. If you are
+                  single, go to the group event you were going to skip. If you are coupled, do
+                  one thing in public that shows you are proud of each other, because Aquarius
+                  often forgets that a visible sign of love matters to the other person.
+                </p>
+              </div>
+
+              <div>
+                <h3 id="pisces" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  Pisces
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Pisces runs from 19 February to 20 March. It is a water sign, ruled by
+                  Jupiter in the traditional scheme and Neptune in the modern one, and it loves
+                  with compassion, imagination and a willingness to give. Today the Moon and
+                  Venus sit in Scorpio, your 9th house of growth and perspective, so love asks
+                  you to look further than today. A conversation about beliefs, travel or a
+                  shared dream can bring you closer to someone than any date could.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mt-3">
+                  Mercury moves into Sagittarius, your 10th house, which brings a practical
+                  question into the picture: what does this relationship mean for the life you
+                  are building. If you are single, listen to your intuition about a person,
+                  but check it against what they actually do. If you are coupled, share a
+                  dream you have not spoken about, because Pisces connects through
+                  imagination, and today imagination is the bridge.
+                </p>
+              </div>
+            </div>
           </section>
 
-          <figure className="my-8">
-            <img
-              src={loveHoroscopeCoupleStarsImage}
-              alt="A love horoscope scene: a couple under a starry night sky with a crescent moon"
-              width="1200"
-              height="1800"
-              loading="lazy"
-              className="w-full rounded-2xl object-cover"
-            />
-            <figcaption className="mt-2 text-center text-xs text-slate-500">
-              The stars the reading is drawn from — the Moon sets the day&apos;s feeling, Venus
-              sets the timing.
-            </figcaption>
-          </figure>
+          {/* Section: The sky today (dark card) */}
+          <section className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-lg space-y-6">
+            <div className="max-w-3xl">
+              <span className="text-xs uppercase tracking-widest text-indigo-300 font-semibold block mb-2">
+                The Real Sky · 6 December 2026
+              </span>
+              <h2 id="the-sky-today" className="text-xl sm:text-2xl md:text-3xl font-extrabold font-display">
+                The sky today: what the planets are doing
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                Love horoscope today is shaped by the real sky, and the sky can be checked. The
+                table below gives the position of each planet on Sunday, 6 December 2026, in
+                the tropical zodiac that Western horoscopes use. The two positions that matter
+                most for love are the Moon and Venus, and both are in Scorpio today.
+              </p>
+              <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                The Moon is a waning crescent, about 6 percent lit, which means it is fading
+                toward the New Moon on 9 December. Venus entered Scorpio on 4 December, so love
+                has been running deep, private and intense for two days already.
+              </p>
+            </div>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              What Is a Love Horoscope?
-            </h2>
-            <p>
-              The reading sticks to one part of the day: love. Work, money and health belong to
-              the full daily horoscope; this one looks only at feelings, a partner, a crush, or
-              the chance of meeting someone new. Behind it sit the Moon and Venus — the Moon
-              shifts sign every two and a half days, so it sets the day&apos;s feeling, while
-              Venus sets the timing of what you say and when. The tool reads those two against
-              your sign and turns them into a short note with three parts: the mood, one thing
-              worth saying, and one thing to hold back. It runs free in your browser, with no
-              sign-up, and the note under every result says the same thing this page will keep
-              saying: tendencies, not guarantees.
-            </p>
-            <p className="mt-3">
-              The twelve{' '}
-              <a
-                href="/zodiac-signs/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/zodiac-signs/');
-                }}
-                className="text-indigo-600 hover:underline font-semibold"
-              >
-                zodiac signs
-              </a>
-              {' '}give the reading its shape — each sign brings its own theme to the day — and
-              the{' '}
-              <a
-                href="/astrology/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/astrology/');
-                }}
-                className="text-indigo-600 hover:underline font-semibold"
-              >
-                astrology
-              </a>
-              {' '}behind it is the same tradition the rest of the site uses, pointed at love
-              instead of work or money. Your{' '}
-              <a
-                href="/kundali/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/kundali/');
-                }}
-                className="text-indigo-600 hover:underline font-semibold"
-              >
-                kundali
-              </a>
-              {' '}is a different thing: your whole birth chart, fixed for life, while this
-              reading changes every morning because the Moon keeps moving. For the full chart,
-              the{' '}
-              <a
-                href="/birth-chart-calculator/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/birth-chart-calculator/');
-                }}
-                className="text-indigo-600 hover:underline font-semibold"
-              >
-                Birth Chart Calculator
-              </a>
-              {' '}draws it; for today, this page is the one to open. The rashifal is different
-              again — it covers the whole day, love included — while this page reads only the
-              love half. The{' '}
-              <a
-                href="/rashifal-today/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/rashifal-today/');
-                }}
-                className="text-indigo-600 hover:underline font-semibold"
-              >
-                Rashifal Today
-              </a>
-              {' '}page holds today&apos;s rashifal, love first; here you get the full love
-              reading by sign. The reading here follows the Western signs — the Vedic chart is
-              read on the Kundali page, and the two traditions don&apos;t mix on this tool.
-            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full max-w-2xl text-sm border border-white/20 rounded-2xl overflow-hidden">
+                <caption className="sr-only">Planet positions on 6 December 2026 and what each means for love</caption>
+                <thead>
+                  <tr className="bg-white/10 text-white">
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Planet</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Sign on 6 December 2026</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">What it means for love</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-white/10">
+                    <td className="px-4 py-2 font-mono text-slate-300">Sun</td>
+                    <td className="px-4 py-2 text-slate-300">Sagittarius</td>
+                    <td className="px-4 py-2 text-slate-300">The Sun is in Sagittarius until 21 December, so the season favours honesty, travel and big plans.</td>
+                  </tr>
+                  <tr className="border-t border-white/10">
+                    <td className="px-4 py-2 font-mono text-slate-300">Moon</td>
+                    <td className="px-4 py-2 text-slate-300">Scorpio, waning crescent, 6 percent lit</td>
+                    <td className="px-4 py-2 text-slate-300">The Moon rules feelings, and in Scorpio it asks for depth, privacy and trust.</td>
+                  </tr>
+                  <tr className="border-t border-white/10">
+                    <td className="px-4 py-2 font-mono text-slate-300">Mercury</td>
+                    <td className="px-4 py-2 text-slate-300">Scorpio until 08:33 UTC, then Sagittarius</td>
+                    <td className="px-4 py-2 text-slate-300">Mercury rules talk, and its move today makes conversations more direct and hopeful.</td>
+                  </tr>
+                  <tr className="border-t border-white/10">
+                    <td className="px-4 py-2 font-mono text-slate-300">Venus</td>
+                    <td className="px-4 py-2 text-slate-300">Scorpio</td>
+                    <td className="px-4 py-2 text-slate-300">Venus rules love, and in Scorpio it wants intensity, loyalty and all-or-nothing feeling.</td>
+                  </tr>
+                  <tr className="border-t border-white/10">
+                    <td className="px-4 py-2 font-mono text-slate-300">Mars</td>
+                    <td className="px-4 py-2 text-slate-300">Virgo</td>
+                    <td className="px-4 py-2 text-slate-300">Mars rules desire and drive, and in Virgo it shows love through practical help.</td>
+                  </tr>
+                  <tr className="border-t border-white/10">
+                    <td className="px-4 py-2 font-mono text-slate-300">Jupiter</td>
+                    <td className="px-4 py-2 text-slate-300">Leo</td>
+                    <td className="px-4 py-2 text-slate-300">Jupiter rules growth, and in Leo it favours generous gestures and pride in a partner.</td>
+                  </tr>
+                  <tr className="border-t border-white/10">
+                    <td className="px-4 py-2 font-mono text-slate-300">Saturn</td>
+                    <td className="px-4 py-2 text-slate-300">Aries, retrograde</td>
+                    <td className="px-4 py-2 text-slate-300">Saturn rules commitment, and while retrograde it asks you to recheck old promises.</td>
+                  </tr>
+                  <tr className="border-t border-white/10">
+                    <td className="px-4 py-2 font-mono text-slate-300">Uranus</td>
+                    <td className="px-4 py-2 text-slate-300">Gemini, retrograde</td>
+                    <td className="px-4 py-2 text-slate-300">Uranus rules surprise, and in Gemini it can bring an unexpected message.</td>
+                  </tr>
+                  <tr className="border-t border-white/10">
+                    <td className="px-4 py-2 font-mono text-slate-300">Neptune</td>
+                    <td className="px-4 py-2 text-slate-300">Aries, retrograde</td>
+                    <td className="px-4 py-2 text-slate-300">Neptune rules dreams, and while retrograde it asks you to separate fantasy from fact.</td>
+                  </tr>
+                  <tr className="border-t border-white/10">
+                    <td className="px-4 py-2 font-mono text-slate-300">Pluto</td>
+                    <td className="px-4 py-2 text-slate-300">Aquarius</td>
+                    <td className="px-4 py-2 text-slate-300">Pluto rules transformation, and in Aquarius it slowly changes how groups and friendships feed love.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="max-w-3xl space-y-4">
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                The Moon is the fastest moving body in the table, and it is the one that changes
+                a daily reading most. It moves through the whole zodiac in about 28 days,
+                spending roughly 2.5 days in each sign, so a love horoscope written for today
+                will read differently tomorrow. Venus is the planet of love itself, and it
+                stays in one sign for about a month, so its move into Scorpio on 4 December
+                sets the tone for love until 7 January 2027. Mercury changes sign today, which
+                is the sharpest change in the table, because it turns the way people talk about
+                love from probing and private to open and direct in a single morning.
+              </p>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Saturn turns direct on 10 December and Neptune follows on 12 December, both in
+                Aries, so the week ahead brings two slow planets back to forward motion.
+                Jupiter turns retrograde in Leo on 13 December, which asks for a slower look at
+                pride and generosity in love. The Full Moon falls on 24 December in Cancer,
+                the sign of home and belonging, which makes Christmas Eve a night for family
+                and for the people you call home. A love horoscope today stands or falls on the
+                sky behind it, and today&apos;s sky is unusually clear.
+              </p>
+            </div>
           </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Today&apos;s Love Horoscope by Zodiac Sign
-            </h2>
-            <p>
-              Every reading on this page is written for one sign, so the first step is always
-              the same: pick yours. The tool holds all twelve, and each sign&apos;s reading
-              leans on what that sign is known for — not as a verdict, but as the angle the
-              day&apos;s advice takes. Aries gets told to speak plainly; Pisces gets told to
-              trust what it feels. The list below is a flavour of each, not the reading itself —
-              for the full note, pick your sign above.
-            </p>
-            <ul className="list-disc pl-5 space-y-2 mt-3">
-              <li>
-                <strong>Aries:</strong> bold and direct — when the reading tells Aries to say
-                something, it usually means say it now, plainly, before the moment passes.
-              </li>
-              <li>
-                <strong>Taurus:</strong> slow and steady wins the day — comfort, good food,
-                showing up. The advice here is usually to prove love by being there, not by
-                saying more.
-              </li>
-              <li>
-                <strong>Gemini:</strong> talk first. For Gemini the way in is a good
-                conversation, and the reading often points at a message worth sending or a
-                question worth asking.
-              </li>
-              <li>
-                <strong>Cancer:</strong> the most-searched sign on this page — Cancer gets its
-                own section below, because more readers look for its reading than any other.
-              </li>
-              <li>
-                <strong>Leo:</strong> warm and proud. Leo&apos;s reading is usually about
-                generosity — a grand gesture, a compliment, making the other person feel
-                chosen.
-              </li>
-              <li>
-                <strong>Virgo:</strong> small acts, remembered details. Virgo&apos;s love
-                advice is practical — help without being asked, and notice what the other
-                person actually needs.
-              </li>
-              <li>
-                <strong>Libra:</strong> balance first. Libra&apos;s reading is the
-                peacemaker&apos;s note: smooth over the small friction before it grows, and
-                make the other person feel chosen.
-              </li>
-              <li>
-                <strong>Scorpio:</strong> deep and all-or-nothing. A Scorpio reading talks
-                about loyalty and trust, and it is honest about jealousy when it shows up.
-              </li>
-              <li>
-                <strong>Sagittarius:</strong> free and honest — Sagittarius wants a partner
-                who keeps up. The reading usually points at something new to try together
-                rather than a talk.
-              </li>
-              <li>
-                <strong>Capricorn:</strong> slow-burn love. Capricorn&apos;s advice is about
-                trust built over time, and the reading often says to let the other person
-                prove themselves.
-              </li>
-              <li>
-                <strong>Aquarius:</strong> friendship first. Aquarius falls for a mind before
-                a face, and the reading often starts with a conversation, not a gesture.
-              </li>
-              <li>
-                <strong>Pisces:</strong> dreamy and tender — Pisces feels what the other
-                person feels, and the reading usually says to trust that instinct, then check
-                it gently.
-              </li>
-            </ul>
-            <p className="mt-3">
-              Two signs read together are a different question, and the Love Match section below
-              takes it up. For now, one sign is enough: pick yours above and read what the day
-              holds for it.
-            </p>
+          {/* Section: What a love horoscope is and how it is made */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+                <Moon className="w-3.5 h-3.5 text-indigo-600" />
+                <span>The Method</span>
+              </div>
+              <h2 id="what-a-love-horoscope-is" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                What a love horoscope is and how it is made
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                A love horoscope today is built from the real sky, not from a fixed script. An
+                astrologer takes the positions of the Sun, the Moon, Mercury, Venus, Mars,
+                Jupiter and Saturn as they stand on the day, then reads those positions
+                against your sign. The reading is a Sun sign reading, which means everyone born
+                under the same sign gets the same sky on the same day.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                That is the honest limit of a daily horoscope: it describes the weather for
+                your sign, not the facts of your life. A full birth chart, which needs your
+                exact birth time and place, is a different thing, and you can work one out
+                with a{' '}
+                <a
+                  href="/birth-chart-calculator/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/birth-chart-calculator/');
+                  }}
+                  className="text-indigo-600 hover:underline font-semibold"
+                >
+                  birth chart calculator
+                </a>
+                {' '}.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Horoscopes are grouped by category, by life area and by time: love, career,
+                health and money, and by timeframe, daily, weekly, monthly and yearly. Love is
+                one category among several, and this page covers only love. The word horoscope
+                comes from the Greek horoskopos, the hour-marker, the part of the zodiac rising
+                in the east at the moment of birth.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Astrology itself began in Mesopotamia in the second millennium BCE, where
+                priests read the sky as omens for the king. The 12-sign zodiac was fixed
+                around 450 BCE, and the earliest known horoscopes date to 410 BCE. The
+                newspaper horoscope is much younger: R.H. Naylor wrote the first one for the
+                Sunday Express on 24 August 1930, a horoscope for the newborn Princess
+                Margaret, and his weekly column was called What the Stars Foretell.
+              </p>
+            </div>
+
+            <div className="max-w-3xl space-y-6">
+              <div>
+                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  Why read a daily love horoscope
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  The benefits of reading today&apos;s love horoscope are simple and practical.
+                  It gives you a theme for the day, so you know whether to push a conversation
+                  forward, hold back, or simply listen. It reminds you to pay attention to your
+                  relationship instead of running it on habit.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mt-3">
+                  And it gives singles a nudge to go out, message first, or say yes to an
+                  invitation they would otherwise skip. A daily love prediction helps most when
+                  you treat it as a prompt for attention rather than a verdict on your life. It
+                  cannot tell you what another person feels, what they will do, or whether a
+                  relationship will last, and any reading that claims to know those things is
+                  overclaiming.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  How your daily love prediction is prepared
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  A daily love prediction is prepared in five steps, and every step uses the
+                  real sky.
+                </p>
+                <ol className="list-decimal pl-5 space-y-2 mt-3 text-sm text-slate-600 leading-relaxed">
+                  <li>Checking the Moon&apos;s position, because the Moon moves fastest and sets the emotional tone of the day.</li>
+                  <li>Studying Venus for romance, because Venus rules attraction, affection and what you value in a partner.</li>
+                  <li>Understanding Mars for desire, because Mars rules pursuit, chemistry and the courage to make a move.</li>
+                  <li>Observing transits over your ascendant, because a planet crossing your rising sign changes how you come across.</li>
+                  <li>Combining these with your Moon sign, because the Moon sign describes how you feel, while the Sun sign describes how you act.</li>
+                </ol>
+              </div>
+
+              <div>
+                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  What you receive in your daily love horoscope
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  A daily love horoscope gives you five things, and they are the same five
+                  things every day.
+                </p>
+                <ul className="list-disc pl-5 space-y-2 mt-3 text-sm text-slate-600 leading-relaxed">
+                  <li>Mood and emotional flow, so you know whether the day favours openness or caution.</li>
+                  <li>Communication and connection, so you know what to say and when to say it.</li>
+                  <li>Romantic timing, so you know whether today is a day to ask, to wait, or to listen.</li>
+                  <li>Guidance for singles, so you know where to look and what to try.</li>
+                  <li>Guidance for couples, so you know what to build, what to fix, and what to enjoy together.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  Why the ascendant and Moon sign matter in love
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  The ascendant, also called the rising sign, is the sign that was rising in
+                  the east when you were born. It sets the houses of your chart, which is why
+                  astrologers read transits against it: a planet in your 7th house touches
+                  partnership, while the same planet in your 5th house touches romance. The Moon
+                  sign is the sign the Moon was in when you were born, and it describes your
+                  emotional needs, how you give comfort, and what makes you feel safe. In
+                  Western astrology the daily reading starts from the Sun sign, but the Moon
+                  sign often fits how you feel more closely, so read both and take the one that
+                  matches your day.
+                </p>
+              </div>
+            </div>
           </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Tomorrow&apos;s Love Horoscope — Today and Tomorrow
-            </h2>
-            <p>
-              Today&apos;s reading answers what to do now; the tomorrow love horoscope answers
-              what to plan. The tool keeps both beside each other — today and tomorrow tabs on
-              the same result — because the question most people ask after reading today is
-              &ldquo;what about tomorrow?&rdquo; A day that looks tense for a hard conversation
-              might look fine the morning after, and knowing that changes whether you speak
-              today or wait.
-            </p>
-            <p className="mt-3">
-              Yesterday is the one direction this page doesn&apos;t go. A reading for a day
-              already gone can&apos;t change what you do now, and a page that keeps old
-              readings is a page that has gone stale — so the tool looks forward only: today,
-              tomorrow, this week, this month. Check each morning and the reading is always
-              fresh.
-            </p>
+          {/* Section: Love horoscope by date of birth */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+                <Moon className="w-3.5 h-3.5 text-indigo-600" />
+                <span>Vedic · Moon Sign</span>
+              </div>
+              <h2 id="love-horoscope-by-date-of-birth" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Love horoscope by date of birth
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                A love horoscope today by date of birth works differently from a Sun sign
+                reading, because it starts from the day you were born and reads your Moon sign,
+                your rashi. In Vedic astrology, the daily reading is written for the Moon
+                sign, not the Sun sign, and that is the version most Indian readers grew up
+                with. Your rashi comes from the Moon&apos;s position on your birth date, and it
+                changes every two to three days, so two people born a week apart can have
+                different rashis even under the same Sun sign. If you know your birth date but
+                not your rashi, a{' '}
+                <a
+                  href="/love-calculator-by-date-of-birth/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/love-calculator-by-date-of-birth/');
+                  }}
+                  className="text-indigo-600 hover:underline font-semibold"
+                >
+                  date of birth calculator
+                </a>
+                {' '}can give you a love score from the two birth dates, and it shows the age
+                difference between them as well.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                On Sunday, 6 December 2026, the Vedic Moon is in Libra, called Tula, at
+                sunrise, in Swati nakshatra until 13:39, on Krishna Trayodashi tithi. That is
+                the sky a Vedic love horoscope is written from today, and it is different from
+                the Western sky, because the Vedic zodiac is sidereal, measured against the
+                fixed stars, while the Western zodiac is tropical, measured against the
+                seasons. The two systems are about 24 degrees apart, which is why the Western
+                Moon is in Scorpio today while the Vedic Moon is in Libra. Neither system is
+                wrong; they measure the sky from different starting points, and you should read
+                the one your family and your astrologer use.
+              </p>
+            </div>
           </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Love Horoscope by Date of Birth
-            </h2>
-            <p>
-              Don&apos;t know your sign? Type in your date of birth and the tool works it out,
-              then gives you the same daily reading — a free love horoscope by date of birth,
-              with no sign-up. The date is only the way in: it finds the sign, and the sign is
-              what the reading is written for. The tool asks for the date only, not the time —
-              there is no rising-sign step here — and if you want the full chart behind the
-              sign, the Birth Chart Calculator draws it.
-            </p>
-            <p className="mt-3">
-              The same date can be read more than one way. The{' '}
-              <a
-                href="/life-path-calculator/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/life-path-calculator/');
-                }}
-                className="text-indigo-600 hover:underline font-semibold"
-              >
-                Life Path Calculator
-              </a>
-              {' '}reads it as numbers, and the{' '}
-              <a
-                href="/numerology-calculator/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/numerology-calculator/');
-                }}
-                className="text-indigo-600 hover:underline font-semibold"
-              >
-                Numerology Calculator
-              </a>
-              {' '}reads it as a lucky number — this page reads it as a sign. Together they are
-              three readings from one date. Your birthday is the date the tool uses to find
-              your sign, so a birthday reading works the same way: enter the birthday, get the
-              sign, read the day. And if a name matters to you as well, the{' '}
-              <a
-                href="/name-compatibility/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/name-compatibility/');
-                }}
-                className="text-indigo-600 hover:underline font-semibold"
-              >
-                Name Compatibility
-              </a>
-              {' '}page reads two names together — the name adds a second angle to the same
-              date.
-            </p>
+          {/* Section: Tomorrow's love horoscope */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+                <Moon className="w-3.5 h-3.5 text-indigo-600" />
+                <span>Tomorrow · Monday, 7 December 2026</span>
+              </div>
+              <h2 id="tomorrows-love-horoscope" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Tomorrow&apos;s love horoscope
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The love horoscope today gives way to a different sky tomorrow, Monday,
+                7 December 2026. The Moon leaves Scorpio for Sagittarius during the day, which
+                moves the emotional tone from private and intense to open and restless. Venus
+                stays in Scorpio, so the deep, loyal part of love does not change, but the
+                Moon&apos;s move means feelings are easier to talk about and quicker to change.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Tomorrow is a closing day rather than a fresh start, because the New Moon does
+                not arrive until 9 December at 00:52 UTC, in Sagittarius. Until then the Moon
+                keeps fading, which makes tomorrow a good day to finish a conversation, clear
+                the air, or let go of a small grudge before the new cycle begins. If today
+                asked you to be honest in private, tomorrow asks you to say the same thing out
+                loud.
+              </p>
+            </div>
           </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Single Love Horoscope and Couples Love Horoscope
-            </h2>
-            <p>
-              The tool asks one question before it reads: single or couple. Pick
-              &ldquo;single&rdquo; and the reading is written for someone looking: a single
-              love horoscope today answers whether to message first, whether the person on your
-              mind is worth another chance, and whether to say yes to a date. Accurate love
-              horoscopes for singles stay practical: they say what to do today, not that a
-              stranger will appear at a fixed hour. That honesty is what makes a reading
-              useful — it tells you how to act, not what will happen to you.
-            </p>
-            <p className="mt-3">
-              Pick &ldquo;couple&rdquo; and the note changes: a couples love horoscope today
-              reads how the day runs between two people already together — when to raise
-              something hard, and when to leave it for a better day. It reads the mood between
-              two people, not the chances of meeting a third — quieter, and closer to home.
-              Readers also open the singles reading for a one sided love horoscope — not to
-              find out what the other person feels, because no daily reading can do that, but
-              to get an honest note on their own side: when to wait, and when to stop waiting.
-              The tool never asks your age or your label — a teenager gets the same daily
-              reading as anyone else, written plainly, and the reading is written for whoever
-              is in love.
-            </p>
+          {/* Section: Love horoscope for singles and couples */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+                <Moon className="w-3.5 h-3.5 text-indigo-600" />
+                <span>Singles &amp; Couples</span>
+              </div>
+              <h2 id="love-horoscope-for-singles-and-couples" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Love horoscope for singles and couples
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                A love horoscope today speaks differently to singles and to couples, because
+                the same sky touches different parts of life. A single reader needs to know
+                where to look and what to try, while a coupled reader needs to know what to
+                build, what to fix, and what to enjoy. The readings above give both, but this
+                section separates them so you can find your situation fast. Today&apos;s single
+                love horoscope is written for readers who are not in a relationship, and the
+                couples lines are written for readers who are.
+              </p>
+            </div>
+            <div className="max-w-3xl space-y-6">
+              <div>
+                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  Give your love life a chance
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Singles get the most from a love horoscope when they use it as a reason to
+                  act. Today the Moon and Venus are in Scorpio, which favours depth over small
+                  talk, so a real conversation beats a clever message. Go where people are
+                  doing something you enjoy, because shared activity gives you something honest
+                  to talk about.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mt-3">
+                  Say yes to one invitation you would normally skip, and message first instead
+                  of waiting to be messaged. If you meet someone, ask one real question instead
+                  of five safe ones, because Scorpio energy rewards the person who goes deeper
+                  first. And if nothing happens today, that is not a verdict on your love life;
+                  it is one day under one sky, and the Moon moves on tomorrow.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  Add spark to your marriage
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Married couples get the most from a love horoscope when they use it to notice
+                  each other again. Routine is the slow enemy of spark, and today the sky gives
+                  you a reason to break it. Do one thing differently: cook together, walk
+                  together, or put the phones away for one hour and talk about something other
+                  than chores and schedules.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mt-3">
+                  Venus in Scorpio asks for depth, so ask your partner one question you have
+                  not asked in a while, and listen to the full answer. A small, deliberate
+                  change beats a grand gesture, because it shows you are paying attention, and
+                  attention is what a long relationship runs on.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mt-2 mb-2">
+                  Avoid a fight with your loved ones
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  A love horoscope can also help you avoid a fight, and today that matters more
+                  than usual. The Moon in Scorpio makes feelings run deep and close to the
+                  surface, and Mercury changes sign this morning, which can make words come
+                  out blunter than intended. If a conversation starts to heat up, pause before
+                  you answer, and ask what your partner actually meant instead of reacting to
+                  the worst version of it.
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mt-3">
+                  Do not bring up three old grievances to win one argument, because that turns
+                  a small disagreement into a large one. And if you are the one who is upset,
+                  say so plainly and early, before the feeling hardens into silence.
+                </p>
+              </div>
+            </div>
           </section>
 
-          <figure className="my-8">
-            <img
-              src={loveHoroscopeHeartConstellationImage}
-              alt="A heart-shaped constellation glowing in a deep indigo sky"
-              width="1200"
-              height="1600"
-              loading="lazy"
-              className="w-full rounded-2xl object-cover"
-            />
-            <figcaption className="mt-2 text-center text-xs text-slate-500">
-              A heart among the stars: one sign, one day, one note.
-            </figcaption>
-          </figure>
-
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Weekly, Monthly and Yearly Love Horoscope
-            </h2>
-            <p>
-              Today is the shortest span the tool gives, not the only one. The weekly tab pulls
-              the week together — the best days for love, the days to keep things light — and
-              the monthly tab reads the month&apos;s theme: a slow month for new love, a good
-              month for sorting out a relationship, rather than day-by-day detail. There is no
-              yearly tab here; the longest span is the month, and a year is read one month at a
-              time. Read the month once, then come back each morning for the short readings —
-              the month sets the theme, the day sets the timing.
-            </p>
+          {/* Section: Love match */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+                <Moon className="w-3.5 h-3.5 text-indigo-600" />
+                <span>Compatibility</span>
+              </div>
+              <h2 id="love-match" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Love match: which signs go well together
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The love horoscope today points to the same rule that every compatibility guide
+                uses: signs of the same element get on most easily, because they want the same
+                things in roughly the same way. Fire signs, Aries, Leo and Sagittarius, match
+                fire and air. Earth signs, Taurus, Virgo and Capricorn, match earth and water.
+                Air signs, Gemini, Libra and Aquarius, match air and fire.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Water signs, Cancer, Scorpio and Pisces, match water and earth. The table below
+                gives the best match for each sign, and you can check any pair in detail with
+                our{' '}
+                <a
+                  href="/love-compatibility-by-zodiac-sign/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/love-compatibility-by-zodiac-sign/');
+                  }}
+                  className="text-indigo-600 hover:underline font-semibold"
+                >
+                  zodiac sign compatibility
+                </a>
+                {' '}guide. A Sun sign match is a starting point, not a verdict, because real
+                compatibility lives in the whole birth chart: the Moon, Venus, Mars, and the
+                angles between two people&apos;s placements. This is a full best-match table
+                for all 12 signs, and the element rule explains it: same-element pairs are read
+                as easiest because they want the same things.
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                <caption className="sr-only">Best matches for each zodiac sign and why they work</caption>
+                <thead>
+                  <tr className="bg-slate-900 text-white">
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Sign</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Best matches</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Why it works</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Aries</td>
+                    <td className="px-4 py-2 text-slate-700">Leo, Sagittarius</td>
+                    <td className="px-4 py-2 text-slate-700">Fire with fire: same pace, same passion, same honesty.</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Taurus</td>
+                    <td className="px-4 py-2 text-slate-700">Virgo, Capricorn</td>
+                    <td className="px-4 py-2 text-slate-700">Earth with earth: steady, loyal, building something real.</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Gemini</td>
+                    <td className="px-4 py-2 text-slate-700">Libra, Aquarius</td>
+                    <td className="px-4 py-2 text-slate-700">Air with air: talk, ideas and freedom to be curious.</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Cancer</td>
+                    <td className="px-4 py-2 text-slate-700">Scorpio, Pisces</td>
+                    <td className="px-4 py-2 text-slate-700">Water with water: deep feeling, loyalty and a safe home.</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Leo</td>
+                    <td className="px-4 py-2 text-slate-700">Aries, Sagittarius</td>
+                    <td className="px-4 py-2 text-slate-700">Fire with fire: warmth, generosity and pride in each other.</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Virgo</td>
+                    <td className="px-4 py-2 text-slate-700">Taurus, Capricorn</td>
+                    <td className="px-4 py-2 text-slate-700">Earth with earth: care, reliability and attention to detail.</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Libra</td>
+                    <td className="px-4 py-2 text-slate-700">Gemini, Aquarius</td>
+                    <td className="px-4 py-2 text-slate-700">Air with air: balance, beauty and a true partnership.</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Scorpio</td>
+                    <td className="px-4 py-2 text-slate-700">Cancer, Pisces</td>
+                    <td className="px-4 py-2 text-slate-700">Water with water: trust, depth and complete loyalty.</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Sagittarius</td>
+                    <td className="px-4 py-2 text-slate-700">Aries, Leo</td>
+                    <td className="px-4 py-2 text-slate-700">Fire with fire: adventure, optimism and room to grow.</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Capricorn</td>
+                    <td className="px-4 py-2 text-slate-700">Taurus, Virgo</td>
+                    <td className="px-4 py-2 text-slate-700">Earth with earth: patience, commitment and a shared future.</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Aquarius</td>
+                    <td className="px-4 py-2 text-slate-700">Gemini, Libra</td>
+                    <td className="px-4 py-2 text-slate-700">Air with air: ideas, friendship and independence.</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Pisces</td>
+                    <td className="px-4 py-2 text-slate-700">Cancer, Scorpio</td>
+                    <td className="px-4 py-2 text-slate-700">Water with water: compassion, imagination and gentle care.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Opposite signs can also attract, because they offer what the other lacks: Aries
+                and Libra balance drive with harmony, Taurus and Scorpio balance steadiness
+                with depth, Gemini and Sagittarius balance talk with meaning. These pairs take
+                more work, because the same difference that attracts can also irritate, but
+                they often last when both people respect the difference instead of trying to
+                remove it.
+              </p>
+            </div>
+            <figure className="my-8">
+              <img
+                src={loveHoroscopeCoupleStarsImage}
+                alt="A love horoscope scene: a couple under a starry night sky with a crescent moon"
+                width="1200"
+                height="1800"
+                loading="lazy"
+                className="w-full rounded-2xl object-cover"
+              />
+              <figcaption className="mt-2 text-center text-xs text-slate-500">
+                The stars the reading is drawn from. The Moon sets the day&apos;s feeling, and
+                Venus sets the timing.
+              </figcaption>
+            </figure>
           </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Love Horoscope in Hindi, Marathi, Urdu and Tamil
-            </h2>
-            <p>
-              Hindi is the one other language the tool actually speaks. Flip the toggle to
-              हिन्दी and the whole reading — mood, what to say, what to avoid, best matches —
-              comes back in Hindi, for every sign, for today, tomorrow, the week and the
-              month. That covers the way most Hindi readers ask for it: today love horoscope
-              in hindi, or the shorter today love horoscope hindi, both land on the same
-              toggle. The week&apos;s reading is there too — a weekly love horoscope in hindi
-              is the same weekly note, in Hindi.
-            </p>
-            <p className="mt-3">
-              Marathi, Urdu and Tamil are a different story: the tool reads in English and
-              Hindi only, so those versions aren&apos;t offered on this page. The signs, the
-              day and the advice don&apos;t change between languages — only the words do — and
-              for now the Hindi toggle is the one that changes them. If you read in Marathi,
-              Urdu or Tamil, the English reading on this page is the same daily note, and the
-              sign picker works the same in either language.
-            </p>
+          {/* Section: Tarot love horoscope */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+                <Moon className="w-3.5 h-3.5 text-indigo-600" />
+                <span>Tarot</span>
+              </div>
+              <h2 id="tarot-love-horoscope" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Tarot love horoscope
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                A love horoscope today can be read with tarot as well as with the planets, and
+                the two methods answer different questions. Astrology reads the sky on a given
+                day, while tarot reads the cards you draw for one specific question. A tarot
+                deck has 78 cards: 22 Major Arcana, which describe big life themes and turning
+                points, and 56 Minor Arcana in four suits, Wands, Cups, Swords and Pentacles,
+                which describe everyday situations. In love readings the Cups suit, the suit of
+                emotions, appears most often, but every suit has something to say about
+                romance.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The most popular love spread is three cards: past, present and future. The past
+                card shows what shaped the connection, the present card shows where it stands
+                now, and the future card shows where the current pattern leads if nobody
+                changes course. The future card is a direction, not a verdict, and a good
+                reader says so plainly.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Four cards carry the strongest love signal when they appear upright: The
+                Lovers, for a deep mutual connection and a choice of the heart; the Two of
+                Cups, for mutual attraction turning into a relationship; the Ten of Cups, for
+                family happiness and emotional fulfilment; and the Sun, for joy, openness and a
+                relationship that can be shown in public. Tarot cannot tell you what another
+                person feels or will do, and it cannot name a date or a person. It gives you a
+                structured way to look at your own feelings, patterns and choices, and that is
+                where its use lies.
+              </p>
+            </div>
+            <figure className="my-8">
+              <img
+                src={loveHoroscopeHeartConstellationImage}
+                alt="A heart-shaped constellation glowing in a deep indigo sky"
+                width="1200"
+                height="1600"
+                loading="lazy"
+                className="w-full rounded-2xl object-cover"
+              />
+              <figcaption className="mt-2 text-center text-xs text-slate-500">
+                A heart among the stars: one sign, one day, one note.
+              </figcaption>
+            </figure>
           </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Cancer Love Horoscope
-            </h2>
-            <p>
-              Cancer is the most-searched sign in this group by far, so it gets its own
-              section. Cancer readers open the cancer horoscope today love reading first — the
-              water sign ruled by the Moon, read love-first every morning. Cancer feels first
-              and thinks second, so the note usually turns on feelings: whether to say what
-              you feel, or to wait until you are sure. And the cancer love horoscope itself is
-              free in the tool, like every other sign&apos;s — no separate page, no separate
-              charge.
-            </p>
-            <ul className="list-disc pl-5 space-y-2 mt-3">
-              <li>
-                <strong>Cancer today:</strong> how Cancer&apos;s love life runs today, mood
-                first. The singles version reads the same day for Cancer readers who are
-                looking — and the tool&apos;s singles toggle covers it, today and tomorrow.
-              </li>
-              <li>
-                <strong>Cancer this week:</strong> the cancer weekly love horoscope is the
-                week&apos;s reading for Cancer, and the singles version of it when the week is
-                about meeting someone new. The weekly tab holds it; the month&apos;s theme
-                sits one tab over.
-              </li>
-              <li>
-                <strong>Cancer men and women:</strong> the tool doesn&apos;t split readings
-                by men and women — it splits them by single and couple, and the reading is the
-                same for any Cancer reader. What changes is the situation: Cancer men are
-                often read as showing love quietly, through care rather than words, and Cancer
-                women the same loyalty from the other side — the note is about how Cancer
-                loves, not who is reading it.
-              </li>
-              <li>
-                <strong>Cancer and other signs:</strong> two Cancers together, Cancer with
-                Sagittarius, Leo with Cancer — the sign-pair readings all live on the
-                compatibility page, because a match between two signs is a compatibility
-                question, not a daily one. The daily tool gives you one sign&apos;s reading;
-                the compatibility page gives you the pair.
-              </li>
-              <li>
-                <strong>Cancer by time:</strong> the day&apos;s reading covers the evening as
-                well — there is no separate tonight tab — and it looks forward only: tomorrow
-                and the day after sit on their own tabs, while yesterday&apos;s reading is
-                gone, because this page doesn&apos;t keep old readings. The Hindi toggle
-                covers Cancer too, so the same day&apos;s note reads in Hindi when you choose
-                it.
-              </li>
-              <li>
-                <strong>Cancer predictions:</strong> predictions are the forward-looking part
-                of the reading — what the next days favour for Cancer in love. They are
-                written as tendencies, not certainties: the note says what the day favours,
-                and your choices decide the rest.
-              </li>
-            </ul>
-            <p className="mt-3">
-              Cancer readers also look a day ahead for the singles readings — the singles
-              toggle and the tomorrow tab cover them together. One sign, one day, one note:
-              that is the whole of it.
-            </p>
+          {/* Section: Love horoscope in Hindi */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+                <Moon className="w-3.5 h-3.5 text-indigo-600" />
+                <span>Hindi · Prem Rashifal</span>
+              </div>
+              <h2 id="love-horoscope-in-hindi" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Love horoscope in Hindi
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                A love horoscope today in Hindi is called prem rashifal, and it is the
+                relationship section of the daily rashifal. In Hindi the twelve signs are
+                called rashis, and the table below gives each sign in English, in Sanskrit,
+                and in the common Hindi name, so you can find your sign in either language.
+                Vedic readings use the Moon sign, your rashi, which comes from the Moon&apos;s
+                position on your birth date, not the Sun sign used in Western horoscopes. If
+                your family follows the Vedic system, read the sign that matches your rashi,
+                and read the Vedic Moon position for the day, which today is Libra, Tula, at
+                sunrise.
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                <caption className="sr-only">The twelve zodiac signs in English, Sanskrit and Hindi</caption>
+                <thead>
+                  <tr className="bg-slate-900 text-white">
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">English sign</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Sanskrit name</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Common Hindi name</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Aries</td>
+                    <td className="px-4 py-2 text-slate-700">Mesha</td>
+                    <td className="px-4 py-2 text-slate-700">Mesh</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Taurus</td>
+                    <td className="px-4 py-2 text-slate-700">Vrishabha</td>
+                    <td className="px-4 py-2 text-slate-700">Vrishabh</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Gemini</td>
+                    <td className="px-4 py-2 text-slate-700">Mithuna</td>
+                    <td className="px-4 py-2 text-slate-700">Mithun</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Cancer</td>
+                    <td className="px-4 py-2 text-slate-700">Karka</td>
+                    <td className="px-4 py-2 text-slate-700">Kark</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Leo</td>
+                    <td className="px-4 py-2 text-slate-700">Simha</td>
+                    <td className="px-4 py-2 text-slate-700">Singh</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Virgo</td>
+                    <td className="px-4 py-2 text-slate-700">Kanya</td>
+                    <td className="px-4 py-2 text-slate-700">Kanya</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Libra</td>
+                    <td className="px-4 py-2 text-slate-700">Tula</td>
+                    <td className="px-4 py-2 text-slate-700">Tula</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Scorpio</td>
+                    <td className="px-4 py-2 text-slate-700">Vrishchika</td>
+                    <td className="px-4 py-2 text-slate-700">Vrishchik</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Sagittarius</td>
+                    <td className="px-4 py-2 text-slate-700">Dhanu</td>
+                    <td className="px-4 py-2 text-slate-700">Dhanu</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Capricorn</td>
+                    <td className="px-4 py-2 text-slate-700">Makara</td>
+                    <td className="px-4 py-2 text-slate-700">Makar</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Aquarius</td>
+                    <td className="px-4 py-2 text-slate-700">Kumbha</td>
+                    <td className="px-4 py-2 text-slate-700">Kumbh</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono text-slate-700">Pisces</td>
+                    <td className="px-4 py-2 text-slate-700">Meena</td>
+                    <td className="px-4 py-2 text-slate-700">Meen</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                A weekly love horoscope in Hindi follows the same system, with one reading for
+                the whole week instead of one day. The daily reading changes with the Moon,
+                which moves sign every two to three days, while the weekly reading changes with
+                the slower planets, mainly Venus and Jupiter. If you read in Hindi, look for
+                the rashi name first, then the date, because a reading without a date may be a
+                weekly or monthly one reused as a daily one.
+              </p>
+            </div>
           </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Love Match and Compatibility
-            </h2>
-            <p>
-              Most readings end with a match question: who does my sign get on with? The short
-              answer is the horoscope love match — the signs that suit yours best in love —
-              and the tool&apos;s own result names them for today before pointing you on. The
-              long answer lives on the{' '}
-              <a
-                href="/love-compatibility-by-zodiac-sign/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/love-compatibility-by-zodiac-sign/');
-                }}
-                className="text-indigo-600 hover:underline font-semibold"
-              >
-                Love Compatibility by Zodiac Sign
-              </a>
-              {' '}page: two signs, one match, with the reasons. The tool there works like a
-              horoscope love calculator — enter two signs, or two dates of birth, and get the
-              match. The question can also be asked from two names or two dates instead — the{' '}
-              <a
-                href="/love-calculator-by-date-of-birth/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/love-calculator-by-date-of-birth/');
-                }}
-                className="text-indigo-600 hover:underline font-semibold"
-              >
-                Love Calculator by Date of Birth
-              </a>
-              {' '}compares two dates, and the home page&apos;s calculator gives a{' '}
-              <a
-                href="/blog/what-does-love-percentage-mean/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/blog/what-does-love-percentage-mean/');
-                }}
-                className="text-indigo-600 hover:underline font-semibold"
-              >
-                love percentage
-              </a>
-              {' '}from two names. A match is a starting point, not a verdict: the chart says
-              which pairings run easy, and the two people decide whether it works.
-            </p>
+          {/* Section: How to tell the best love horoscope from a vague one */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+                <Moon className="w-3.5 h-3.5 text-indigo-600" />
+                <span>Judging a Reading</span>
+              </div>
+              <h2 id="best-love-horoscope" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                How to tell the best love horoscope from a vague one
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The best love horoscope today is the one that names the day, the sky and your
+                sign, and then says something specific enough to act on. A vague horoscope
+                says things that fit everyone: you will meet someone interesting, or love is in
+                the air. That is called a Barnum statement, and it feels true because it is
+                general enough to fit any life. A good horoscope is different, and you can judge
+                it with four checks.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                First, it is dated, so you know which day it belongs to. Second, it states its
+                method, whether it reads the Sun sign, the Moon sign, or a birth chart. Third,
+                it names the real sky for that day, the Moon&apos;s sign and phase, Venus and
+                the other planets.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Fourth, it gives guidance you can act on, a conversation to have or a decision
+                to make, instead of a prediction you can only wait for. If a reading fails the
+                first three checks, treat it as entertainment, not guidance. If it also asks
+                you to pay for a personal reading before it tells you anything specific, that
+                is a sign to leave.
+              </p>
+            </div>
           </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              How Accurate Is a Love Horoscope? The Best and Most Accurate Readings
-            </h2>
-            <p>
-              Are horoscopes accurate for love? It is the question that matters most, and it
-              deserves a straight answer: a reading here is a guide, not a guarantee. It
-              describes tendencies — a good day for honesty, a tense day for big talks — and it
-              earns its keep when it helps you act better today, not when it promises an
-              outcome. That is what an accurate love horoscope does: it describes the
-              day&apos;s mood, it doesn&apos;t claim to decide your future, and it never
-              claims a number or a sign guarantees luck, money or marriage. Judge a reading by
-              whether you can use it: &ldquo;today favours a calm conversation&rdquo; helps;
-              &ldquo;you will meet your soulmate at 4 pm&rdquo; doesn&apos;t. And a reading
-              built from your own sign and date, refreshed daily, will always beat a generic
-              paragraph written for everyone — which is why the tool asks for your sign or
-              date of birth and refreshes every morning.
-            </p>
-            <p className="mt-3">
-              Free doesn&apos;t mean vague. The free love horoscope here costs nothing because
-              a daily reading is short — one sign, one day, one piece of advice — and the tool
-              asks for nothing in return: no sign-up, no install. If you ever want a deeper
-              reading, the Birth Chart Calculator draws the full chart, and a human astrologer
-              can read it with you. But for today, the tool above is enough: the reading that
-              helps you love better today is the one worth keeping, and the one that tells you
-              the truth about the day, good or bad, is the one worth trusting.
-            </p>
+          {/* Section: Are love horoscopes accurate? */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+                <Moon className="w-3.5 h-3.5 text-indigo-600" />
+                <span>Honest Answer</span>
+              </div>
+              <h2 id="are-love-horoscopes-accurate" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Are love horoscopes accurate?
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                A love horoscope today is not a prediction, and that is the honest answer to
+                the accuracy question. Astrology has been tested, and the best known test is a
+                hard one to ignore. In 1985, Shawn Carlson published a double-blind test of
+                astrology in the journal Nature. Twenty-eight astrologers, chosen by their own
+                research council, tried to match natal charts to personality profiles.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                They picked the right profile in 40 of 116 trials, which is 34 percent, against
+                33 percent by chance, while they had predicted at least 50 percent. Carlson
+                wrote that astrology failed to perform at a level better than chance. A 2009
+                reanalysis by Suitbert Ertel found a slight, marginally significant advantage
+                in the same data, with a p value of .054, and Ertel himself said that did not
+                establish astrology. So the evidence is a weak, disputed signal in one small
+                study, not a demonstrated effect, and large studies of birth date and
+                personality have not recovered the usual zodiac predictions.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                That does not make a love horoscope useless, but it changes what it is for. A
+                horoscope is a structured way to pay attention to your relationship, to notice
+                a theme, and to have a conversation you might otherwise skip. It works as a
+                prompt, not as a forecast.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Read it for the theme, act on the guidance if it fits your life, and judge the
+                relationship by what the other person actually does, not by what the stars say
+                they will do. That is also why people trust a good love horoscope: not because
+                it predicts the future, but because it is honest about what it is, dated,
+                built from the real sky, and written so you can check it against your own day.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                That is the honest frame for a love horoscope today: a prompt, not a forecast.
+                This section gives the Carlson 1985 test numbers and the Ertel 2009 reanalysis
+                together, with the limits of both stated plainly, instead of a one-sided
+                verdict.
+              </p>
+            </div>
           </section>
-
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Love Horoscope and Marriage
-            </h2>
-            <p>
-              Marriage is often the reason someone opens a love reading. Is horoscope
-              important for love marriage? In the Indian tradition, yes — and the match is
-              where it starts. A match can suit a love marriage or an arranged one, and the{' '}
-              <a
-                href="/kundali-matching/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/kundali-matching/');
-                }}
-                className="text-indigo-600 hover:underline font-semibold"
-              >
-                Kundali Matching
-              </a>
-              {' '}page answers that with the full guna-milan check. The{' '}
-              <a
-                href="/when-will-i-get-married/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/when-will-i-get-married/');
-                }}
-                className="text-indigo-600 hover:underline font-semibold"
-              >
-                When Will I Get Married
-              </a>
-              {' '}page answers the other half — when love is likely to arrive, and when
-              marriage follows — with a prediction from your date of birth. Between the two
-              sits the daily reading: it reads the relationship as it stands today, while the
-              marriage pages read the life. Open this page for the day, and those pages for
-              the years.
-            </p>
-          </section>
-        </article>
+        </div>
 
         {/* FAQs */}
         <div className="mt-16">

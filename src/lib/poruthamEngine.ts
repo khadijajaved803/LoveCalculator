@@ -25,38 +25,38 @@ export interface TamilNakshatraMeta {
   rasiLord: string;
   gana: 'Deva' | 'Manushya' | 'Rakshasa';
   yoniAnimal: string;
-  rajju: 'Shiro' | 'Kantha' | 'Nabhi' | 'Ooru' | 'Pada';
+  rajju: 'Shiro' | 'Kantha' | 'Nabhi' | 'Kati' | 'Pada';
   rajjuTamil: string;
 }
 
 export const TAMIL_NAKSHATRAS: TamilNakshatraMeta[] = [
   { id: 1, sanskritName: 'Ashwini', tamilName: 'Aswini (அஸ்வினி)', rasiIndex: 0, rasiName: 'Aries (Mesha)', rasiTamilName: 'Mesham (மேஷம்)', rasiLord: 'Mars', gana: 'Deva', yoniAnimal: 'Horse', rajju: 'Pada', rajjuTamil: 'Pada Rajju (Foot / பாதம்)' },
-  { id: 2, sanskritName: 'Bharani', tamilName: 'Bharani (பரணி)', rasiIndex: 0, rasiName: 'Aries (Mesha)', rasiTamilName: 'Mesham (மேஷம்)', rasiLord: 'Mars', gana: 'Manushya', yoniAnimal: 'Elephant', rajju: 'Ooru', rajjuTamil: 'Ooru Rajju (Thigh / தொடை)' },
-  { id: 3, sanskritName: 'Krittika', tamilName: 'Karthigai (கார்த்திகை)', rasiIndex: 1, rasiName: 'Taurus (Vrishabha)', rasiTamilName: 'Rishabam (ரிஷபம்)', rasiLord: 'Venus', gana: 'Rakshasa', yoniAnimal: 'Sheep', rajju: 'Nabhi', rajjuTamil: 'Nabhi Rajju (Navel / நாபி)' },
+  { id: 2, sanskritName: 'Bharani', tamilName: 'Bharani (பரணி)', rasiIndex: 0, rasiName: 'Aries (Mesha)', rasiTamilName: 'Mesham (மேஷம்)', rasiLord: 'Mars', gana: 'Manushya', yoniAnimal: 'Elephant', rajju: 'Kati', rajjuTamil: 'Kati Rajju (Waist / இடுப்பு)' },
+  { id: 3, sanskritName: 'Krittika', tamilName: 'Karthigai (கார்த்திகை)', rasiIndex: 1, rasiName: 'Taurus (Vrishabha)', rasiTamilName: 'Rishabam (ரிஷபம்)', rasiLord: 'Venus', gana: 'Rakshasa', yoniAnimal: 'Goat', rajju: 'Nabhi', rajjuTamil: 'Nabhi Rajju (Navel / நாபி)' },
   { id: 4, sanskritName: 'Rohini', tamilName: 'Rohini (ரோகிணி)', rasiIndex: 1, rasiName: 'Taurus (Vrishabha)', rasiTamilName: 'Rishabam (ரிஷபம்)', rasiLord: 'Venus', gana: 'Manushya', yoniAnimal: 'Serpent', rajju: 'Kantha', rajjuTamil: 'Kantha Rajju (Neck / கழுத்து)' },
   { id: 5, sanskritName: 'Mrigashira', tamilName: 'Mrigasheersham (மிருகசீரிடம்)', rasiIndex: 2, rasiName: 'Gemini (Mithuna)', rasiTamilName: 'Mithunam (மிதுனம்)', rasiLord: 'Mercury', gana: 'Deva', yoniAnimal: 'Serpent', rajju: 'Shiro', rajjuTamil: 'Shiro Rajju (Head / சிரசு)' },
-  { id: 6, sanskritName: 'Ardra', tamilName: 'Thiruvathirai (திருவாதிரை)', rasiIndex: 2, rasiName: 'Gemini (Mithuna)', rasiTamilName: 'Mithunam (மிதுனம்)', rasiLord: 'Mercury', gana: 'Manushya', yoniAnimal: 'Dog', rajju: 'Shiro', rajjuTamil: 'Shiro Rajju (Head / சிரசு)' },
-  { id: 7, sanskritName: 'Punarvasu', tamilName: 'Punarpoosam (புனர்பூசம்)', rasiIndex: 3, rasiName: 'Cancer (Karka)', rasiTamilName: 'Kadagam (கடகம்)', rasiLord: 'Moon', gana: 'Deva', yoniAnimal: 'Cat', rajju: 'Kantha', rajjuTamil: 'Kantha Rajju (Neck / கழுத்து)' },
-  { id: 8, sanskritName: 'Pushya', tamilName: 'Poosam (பூசம்)', rasiIndex: 3, rasiName: 'Cancer (Karka)', rasiTamilName: 'Kadagam (கடகம்)', rasiLord: 'Moon', gana: 'Deva', yoniAnimal: 'Sheep', rajju: 'Nabhi', rajjuTamil: 'Nabhi Rajju (Navel / நாபி)' },
-  { id: 9, sanskritName: 'Ashlesha', tamilName: 'Aayilyam (ஆயில்யம்)', rasiIndex: 3, rasiName: 'Cancer (Karka)', rasiTamilName: 'Kadagam (கடகம்)', rasiLord: 'Moon', gana: 'Rakshasa', yoniAnimal: 'Cat', rajju: 'Ooru', rajjuTamil: 'Ooru Rajju (Thigh / தொடை)' },
+  { id: 6, sanskritName: 'Ardra', tamilName: 'Thiruvathirai (திருவாதிரை)', rasiIndex: 2, rasiName: 'Gemini (Mithuna)', rasiTamilName: 'Mithunam (மிதுனம்)', rasiLord: 'Mercury', gana: 'Manushya', yoniAnimal: 'Dog', rajju: 'Kantha', rajjuTamil: 'Kantha Rajju (Neck / கழுத்து)' },
+  { id: 7, sanskritName: 'Punarvasu', tamilName: 'Punarpoosam (புனர்பூசம்)', rasiIndex: 3, rasiName: 'Cancer (Karka)', rasiTamilName: 'Kadagam (கடகம்)', rasiLord: 'Moon', gana: 'Deva', yoniAnimal: 'Cat', rajju: 'Nabhi', rajjuTamil: 'Nabhi Rajju (Navel / நாபி)' },
+  { id: 8, sanskritName: 'Pushya', tamilName: 'Poosam (பூசம்)', rasiIndex: 3, rasiName: 'Cancer (Karka)', rasiTamilName: 'Kadagam (கடகம்)', rasiLord: 'Moon', gana: 'Deva', yoniAnimal: 'Goat', rajju: 'Kati', rajjuTamil: 'Kati Rajju (Waist / இடுப்பு)' },
+  { id: 9, sanskritName: 'Ashlesha', tamilName: 'Aayilyam (ஆயில்யம்)', rasiIndex: 3, rasiName: 'Cancer (Karka)', rasiTamilName: 'Kadagam (கடகம்)', rasiLord: 'Moon', gana: 'Rakshasa', yoniAnimal: 'Cat', rajju: 'Pada', rajjuTamil: 'Pada Rajju (Foot / பாதம்)' },
   { id: 10, sanskritName: 'Magha', tamilName: 'Magam (மகம்)', rasiIndex: 4, rasiName: 'Leo (Simha)', rasiTamilName: 'Simmam (சிம்மம்)', rasiLord: 'Sun', gana: 'Rakshasa', yoniAnimal: 'Rat', rajju: 'Pada', rajjuTamil: 'Pada Rajju (Foot / பாதம்)' },
-  { id: 11, sanskritName: 'Purva Phalguni', tamilName: 'Pooram (பூரம்)', rasiIndex: 4, rasiName: 'Leo (Simha)', rasiTamilName: 'Simmam (சிம்மம்)', rasiLord: 'Sun', gana: 'Manushya', yoniAnimal: 'Rat', rajju: 'Ooru', rajjuTamil: 'Ooru Rajju (Thigh / தொடை)' },
+  { id: 11, sanskritName: 'Purva Phalguni', tamilName: 'Pooram (பூரம்)', rasiIndex: 4, rasiName: 'Leo (Simha)', rasiTamilName: 'Simmam (சிம்மம்)', rasiLord: 'Sun', gana: 'Manushya', yoniAnimal: 'Rat', rajju: 'Kati', rajjuTamil: 'Kati Rajju (Waist / இடுப்பு)' },
   { id: 12, sanskritName: 'Uttara Phalguni', tamilName: 'Uthiram (உத்திரம்)', rasiIndex: 5, rasiName: 'Virgo (Kanya)', rasiTamilName: 'Kanni (கன்னி)', rasiLord: 'Mercury', gana: 'Manushya', yoniAnimal: 'Cow', rajju: 'Nabhi', rajjuTamil: 'Nabhi Rajju (Navel / நாபி)' },
   { id: 13, sanskritName: 'Hasta', tamilName: 'Hastham (அஸ்தம்)', rasiIndex: 5, rasiName: 'Virgo (Kanya)', rasiTamilName: 'Kanni (கன்னி)', rasiLord: 'Mercury', gana: 'Deva', yoniAnimal: 'Buffalo', rajju: 'Kantha', rajjuTamil: 'Kantha Rajju (Neck / கழுத்து)' },
   { id: 14, sanskritName: 'Chitra', tamilName: 'Chithirai (சித்திரை)', rasiIndex: 6, rasiName: 'Libra (Tula)', rasiTamilName: 'Thulam (துலாம்)', rasiLord: 'Venus', gana: 'Rakshasa', yoniAnimal: 'Tiger', rajju: 'Shiro', rajjuTamil: 'Shiro Rajju (Head / சிரசு)' },
-  { id: 15, sanskritName: 'Swati', tamilName: 'Swathi (சுவாதி)', rasiIndex: 6, rasiName: 'Libra (Tula)', rasiTamilName: 'Thulam (துலாம்)', rasiLord: 'Venus', gana: 'Deva', yoniAnimal: 'Buffalo', rajju: 'Shiro', rajjuTamil: 'Shiro Rajju (Head / சிரசு)' },
-  { id: 16, sanskritName: 'Vishakha', tamilName: 'Visakam (விசாகம்)', rasiIndex: 7, rasiName: 'Scorpio (Vrishchika)', rasiTamilName: 'Viruchigam (விருச்சிகம்)', rasiLord: 'Mars', gana: 'Rakshasa', yoniAnimal: 'Tiger', rajju: 'Kantha', rajjuTamil: 'Kantha Rajju (Neck / கழுத்து)' },
-  { id: 17, sanskritName: 'Anuradha', tamilName: 'Anusham (அனுஷம்)', rasiIndex: 7, rasiName: 'Scorpio (Vrishchika)', rasiTamilName: 'Viruchigam (விருச்சிகம்)', rasiLord: 'Mars', gana: 'Deva', yoniAnimal: 'Deer', rajju: 'Nabhi', rajjuTamil: 'Nabhi Rajju (Navel / நாபி)' },
-  { id: 18, sanskritName: 'Jyeshtha', tamilName: 'Kettai (கேட்டை)', rasiIndex: 7, rasiName: 'Scorpio (Vrishchika)', rasiTamilName: 'Viruchigam (விருச்சிகம்)', rasiLord: 'Mars', gana: 'Rakshasa', yoniAnimal: 'Deer', rajju: 'Ooru', rajjuTamil: 'Ooru Rajju (Thigh / தொடை)' },
+  { id: 15, sanskritName: 'Swati', tamilName: 'Swathi (சுவாதி)', rasiIndex: 6, rasiName: 'Libra (Tula)', rasiTamilName: 'Thulam (துலாம்)', rasiLord: 'Venus', gana: 'Deva', yoniAnimal: 'Buffalo', rajju: 'Kantha', rajjuTamil: 'Kantha Rajju (Neck / கழுத்து)' },
+  { id: 16, sanskritName: 'Vishakha', tamilName: 'Visakam (விசாகம்)', rasiIndex: 7, rasiName: 'Scorpio (Vrishchika)', rasiTamilName: 'Viruchigam (விருச்சிகம்)', rasiLord: 'Mars', gana: 'Rakshasa', yoniAnimal: 'Tiger', rajju: 'Nabhi', rajjuTamil: 'Nabhi Rajju (Navel / நாபி)' },
+  { id: 17, sanskritName: 'Anuradha', tamilName: 'Anusham (அனுஷம்)', rasiIndex: 7, rasiName: 'Scorpio (Vrishchika)', rasiTamilName: 'Viruchigam (விருச்சிகம்)', rasiLord: 'Mars', gana: 'Deva', yoniAnimal: 'Deer', rajju: 'Kati', rajjuTamil: 'Kati Rajju (Waist / இடுப்பு)' },
+  { id: 18, sanskritName: 'Jyeshtha', tamilName: 'Kettai (கேட்டை)', rasiIndex: 7, rasiName: 'Scorpio (Vrishchika)', rasiTamilName: 'Viruchigam (விருச்சிகம்)', rasiLord: 'Mars', gana: 'Rakshasa', yoniAnimal: 'Deer', rajju: 'Pada', rajjuTamil: 'Pada Rajju (Foot / பாதம்)' },
   { id: 19, sanskritName: 'Mula', tamilName: 'Moolam (மூலம்)', rasiIndex: 8, rasiName: 'Sagittarius (Dhanu)', rasiTamilName: 'Dhanusu (தனுசு)', rasiLord: 'Jupiter', gana: 'Rakshasa', yoniAnimal: 'Dog', rajju: 'Pada', rajjuTamil: 'Pada Rajju (Foot / பாதம்)' },
-  { id: 20, sanskritName: 'Purva Ashadha', tamilName: 'Pooradam (பூராடம்)', rasiIndex: 8, rasiName: 'Sagittarius (Dhanu)', rasiTamilName: 'Dhanusu (தனுசு)', rasiLord: 'Jupiter', gana: 'Manushya', yoniAnimal: 'Monkey', rajju: 'Ooru', rajjuTamil: 'Ooru Rajju (Thigh / தொடை)' },
+  { id: 20, sanskritName: 'Purva Ashadha', tamilName: 'Pooradam (பூராடம்)', rasiIndex: 8, rasiName: 'Sagittarius (Dhanu)', rasiTamilName: 'Dhanusu (தனுசு)', rasiLord: 'Jupiter', gana: 'Manushya', yoniAnimal: 'Monkey', rajju: 'Kati', rajjuTamil: 'Kati Rajju (Waist / இடுப்பு)' },
   { id: 21, sanskritName: 'Uttara Ashadha', tamilName: 'Uthiradam (உத்திராடம்)', rasiIndex: 9, rasiName: 'Capricorn (Makara)', rasiTamilName: 'Magaram (மகரம்)', rasiLord: 'Saturn', gana: 'Manushya', yoniAnimal: 'Mongoose', rajju: 'Nabhi', rajjuTamil: 'Nabhi Rajju (Navel / நாபி)' },
   { id: 22, sanskritName: 'Shravana', tamilName: 'Thiruvonam (திருவோணம்)', rasiIndex: 9, rasiName: 'Capricorn (Makara)', rasiTamilName: 'Magaram (மகரம்)', rasiLord: 'Saturn', gana: 'Deva', yoniAnimal: 'Monkey', rajju: 'Kantha', rajjuTamil: 'Kantha Rajju (Neck / கழுத்து)' },
   { id: 23, sanskritName: 'Dhanishta', tamilName: 'Avittam (அவிட்டம்)', rasiIndex: 10, rasiName: 'Aquarius (Kumbha)', rasiTamilName: 'Kumbam (கும்பம்)', rasiLord: 'Saturn', gana: 'Rakshasa', yoniAnimal: 'Lion', rajju: 'Shiro', rajjuTamil: 'Shiro Rajju (Head / சிரசு)' },
-  { id: 24, sanskritName: 'Shatabhisha', tamilName: 'Sadhayam (சதயம்)', rasiIndex: 10, rasiName: 'Aquarius (Kumbha)', rasiTamilName: 'Kumbam (கும்பம்)', rasiLord: 'Saturn', gana: 'Rakshasa', yoniAnimal: 'Horse', rajju: 'Shiro', rajjuTamil: 'Shiro Rajju (Head / சிரசு)' },
-  { id: 25, sanskritName: 'Purva Bhadrapada', tamilName: 'Poorattathi (பூரட்டாதி)', rasiIndex: 11, rasiName: 'Pisces (Meena)', rasiTamilName: 'Meenam (மீனம்)', rasiLord: 'Jupiter', gana: 'Manushya', yoniAnimal: 'Lion', rajju: 'Kantha', rajjuTamil: 'Kantha Rajju (Neck / கழுத்து)' },
-  { id: 26, sanskritName: 'Uttara Bhadrapada', tamilName: 'Uthirattathi (உத்திரட்டாதி)', rasiIndex: 11, rasiName: 'Pisces (Meena)', rasiTamilName: 'Meenam (மீனம்)', rasiLord: 'Jupiter', gana: 'Manushya', yoniAnimal: 'Cow', rajju: 'Nabhi', rajjuTamil: 'Nabhi Rajju (Navel / நாபி)' },
-  { id: 27, sanskritName: 'Revati', tamilName: 'Revathi (ரேவதி)', rasiIndex: 11, rasiName: 'Pisces (Meena)', rasiTamilName: 'Meenam (மீனம்)', rasiLord: 'Jupiter', gana: 'Deva', yoniAnimal: 'Elephant', rajju: 'Ooru', rajjuTamil: 'Ooru Rajju (Thigh / தொடை)' },
+  { id: 24, sanskritName: 'Shatabhisha', tamilName: 'Sadhayam (சதயம்)', rasiIndex: 10, rasiName: 'Aquarius (Kumbha)', rasiTamilName: 'Kumbam (கும்பம்)', rasiLord: 'Saturn', gana: 'Rakshasa', yoniAnimal: 'Horse', rajju: 'Kantha', rajjuTamil: 'Kantha Rajju (Neck / கழுத்து)' },
+  { id: 25, sanskritName: 'Purva Bhadrapada', tamilName: 'Poorattathi (பூரட்டாதி)', rasiIndex: 11, rasiName: 'Pisces (Meena)', rasiTamilName: 'Meenam (மீனம்)', rasiLord: 'Jupiter', gana: 'Manushya', yoniAnimal: 'Lion', rajju: 'Nabhi', rajjuTamil: 'Nabhi Rajju (Navel / நாபி)' },
+  { id: 26, sanskritName: 'Uttara Bhadrapada', tamilName: 'Uthirattathi (உத்திரட்டாதி)', rasiIndex: 11, rasiName: 'Pisces (Meena)', rasiTamilName: 'Meenam (மீனம்)', rasiLord: 'Jupiter', gana: 'Manushya', yoniAnimal: 'Cow', rajju: 'Kati', rajjuTamil: 'Kati Rajju (Waist / இடுப்பு)' },
+  { id: 27, sanskritName: 'Revati', tamilName: 'Revathi (ரேவதி)', rasiIndex: 11, rasiName: 'Pisces (Meena)', rasiTamilName: 'Meenam (மீனம்)', rasiLord: 'Jupiter', gana: 'Deva', yoniAnimal: 'Elephant', rajju: 'Pada', rajjuTamil: 'Pada Rajju (Foot / பாதம்)' },
 ];
 
 // Vedha Mutually Afflicting Pairs
@@ -80,7 +80,7 @@ const VEDHA_PAIRS: [number, number][] = [
 const YONI_ENEMIES: [string, string][] = [
   ['Horse', 'Buffalo'],
   ['Elephant', 'Lion'],
-  ['Sheep', 'Monkey'],
+  ['Goat', 'Monkey'],
   ['Serpent', 'Mongoose'],
   ['Dog', 'Deer'],
   ['Cat', 'Rat'],

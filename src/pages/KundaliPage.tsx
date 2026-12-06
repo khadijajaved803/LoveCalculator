@@ -24,6 +24,9 @@ import {
   Star,
   Users,
   Compass,
+  ShieldCheck,
+  BookOpen,
+  Heart,
 } from 'lucide-react';
 import kundaliWheelImage from '../assets/images/kundali-birth-chart-wheel.webp';
 import kundaliAstrologerImage from '../assets/images/kundali-astrologer-reading-chart.webp';
@@ -38,6 +41,7 @@ export const KundaliPage: React.FC<Props> = ({ onNavigate }) => {
 
   // User input states
   const [name, setName] = useState('');
+  const [gender, setGender] = useState('Prefer not to say');
   const [dob, setDob] = useState('');
   const [birthTime, setBirthTime] = useState('');
   const [birthPlace, setBirthPlace] = useState('');
@@ -77,6 +81,7 @@ export const KundaliPage: React.FC<Props> = ({ onNavigate }) => {
       const generated = generateKundali(
         {
           name: name.trim() || 'Native',
+          gender,
           dob,
           birthTime,
           birthPlace,
@@ -92,6 +97,7 @@ export const KundaliPage: React.FC<Props> = ({ onNavigate }) => {
   const handleReset = () => {
     setReport(null);
     setName('');
+    setGender('Prefer not to say');
     setDob('');
     setBirthTime('');
     setBirthPlace('');
@@ -101,79 +107,92 @@ export const KundaliPage: React.FC<Props> = ({ onNavigate }) => {
 
   const faqs = [
     {
-      question: 'What is kundli?',
+      question: 'What is a kundali in Vedic astrology?',
       answer:
-        'Kundli is the Vedic birth chart — a map of the twelve houses with the planets placed as they were at your birth. It is also called kundali, janam kundali, janampatri and jathagam. It is made from your date of birth, birth time and birth place, and it is read for career, marriage, health and future predictions.',
+        'A kundli is a birth chart showing the Ascendant and the position of every planet at your time and place of birth. Vedic astrologers read the signs, houses and planets together.',
     },
     {
-      question: 'How to check kundali?',
+      question: 'How do I make a kundli by date of birth?',
       answer:
-        'Enter your date of birth (and birth time, if you know it) in the tool above. It makes your kundali chart and shows your Lagna, Moon sign, Nakshatra, planetary positions and yogas. Checking your kundali online is free, with no app and no sign-up.',
+        'Enter your name, date, time and place of birth in the form on this page and press generate. Your Lagna and Navamsa charts, planet table, dasha and yogas open on the same page, free of charge.',
     },
     {
-      question: 'How to make kundali?',
+      question: 'Can I make a kundli without my birth time?',
       answer:
-        'Enter your birth details in the tool above — name, date of birth, birth time and place if known — and it generates your kundali chart in seconds. You can also make a kundali by date of birth only if you do not know the birth time.',
+        'You can enter an approximate time, but the Lagna, houses, D9 chart and dasha dates may be wrong. The Moon sign is usually still correct. Check hospital or municipal records first, and ask an astrologer about birth-time rectification if no record exists.',
     },
     {
-      question: 'Can I make a kundali without birth time?',
+      question: 'Is this kundali free?',
       answer:
-        'Yes. Choose the "by date of birth only" mode. The Moon sign and Nakshatra are fixed by the date alone, so the chart still works — the Lagna and house positions are approximate without the time, but the reading is still useful. Add the birth time later for the full chart. The date alone is enough to start, so kundli without time of birth works the same way.',
+        'Yes. The chart, the divisional charts, the dasha, the yogas and the doshas are free, with no sign-up and no payment.',
     },
     {
-      question: 'How to read kundli?',
+      question: 'How long does each Mahadasha last?',
       answer:
-        'Start with the Lagna (ascendant), then the Moon sign and Nakshatra, then the planets house by house — the tenth house for career, the seventh for marriage, the fifth for children. The section "Reading Your Kundali Chart" above walks through it step by step, and the tool\'s result explains each placement in plain words. Read our guide on love compatibility by date of birth to discover how planetary dynamics shape long-term alignment.',
+        'Ketu 7 years, Venus 20, Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19 and Mercury 17, adding up to 120 years. You start in the period of your Moon\'s nakshatra lord, with only the unexpired balance left.',
     },
     {
-      question: 'Is kundali free online?',
+      question: 'What is the difference between a kundali and a horoscope?',
       answer:
-        'Yes — the kundali tool on this page is completely free. No app, no software download and no sign-up. You can also save your kundali report from the result.',
+        'A kundli is calculated from your exact birth date, time and place. A newspaper horoscope is a general forecast for everyone who shares a Sun or Moon sign, so it cannot reflect your own chart.',
     },
     {
-      question: 'How to match kundali for marriage?',
+      question: 'What is Raj Yoga in a kundli?',
       answer:
-        'Make both people\'s kundalis on this page first, then compare them on our kundali matching page, which scores the match out of 36 gunas and checks for doshas. Matching compares two charts; this page reads one chart.',
+        'Raj Yoga is the name for a combination in which the lords of the kendra and trikona houses join, and tradition reads it as a rise in status. It is read from the whole chart, not from one planet alone, and the dasha decides when it shows.',
     },
     {
-      question: 'What is Raj Yoga in kundali?',
+      question: 'How do I check my kundli for love marriage?',
       answer:
-        'Raj Yoga is a combination of planets traditionally read as status and success, formed when the lords of the kendra and trikona houses combine. The tool above checks your chart for Raj Yoga and the other main yogas automatically.',
+        'Read the 7th house and its lord, Venus and Jupiter, and the dasha running now. Then run the matching check on the two charts and read the eight kootas. A love marriage is read from the same chart as an arranged one; the chart does not know how the two people met.',
     },
     {
-      question: 'What is kundali by dob?',
+      question: 'Does your kundali change with time?',
       answer:
-        'Kundali by dob means kundali by date of birth — dob is short for date of birth. Enter your date of birth in the tool above and it makes your kundali from the date alone. The same date-only mode covers kundli by dob, and if you only have a name, the kundli by name mode reads your Moon sign from its first letter.',
+        'No. The chart is fixed at your birth, and the positions never move. What changes is the dasha you are running and the transits passing over your chart, so the same chart reads differently at different ages.',
     },
     {
-      question: 'Is there a kundali in English?',
+      question: 'Is the Western natal chart different from a Vedic kundli?',
       answer:
-        'Yes. Kundali in English and kundli in English are the same request — the chart and its reading explained in English. The tool above reads your kundali in English, and the janampatri in English and janam kundli in English are the same English reading.',
+        'Yes. The Western chart uses the tropical zodiac and the Vedic chart uses the sidereal zodiac, so your signs can differ by about one sign. The houses and the reading method differ too, though both start from the same birth moment.',
+    },
+    {
+      question: 'How is marriage age calculated from a kundli?',
+      answer:
+        'It is not a fixed date. Astrologers read the 7th house, Venus and Jupiter, and the dasha and transits running at the time, and they give a likely window, not a year. Any site that names an exact age from a chart alone is guessing.',
+    },
+    {
+      question: 'Can a birth chart predict marriage, children or wealth?',
+      answer:
+        'It can show the houses and periods linked to those areas, and an astrologer reads them together with the dasha. It cannot promise a date or an outcome, and no chart on its own settles a decision about marriage, children or money.',
+    },
+    {
+      question: 'How do I find my Lagna, Rashi and Nakshatra?',
+      answer:
+        'Your Lagna is the rising sign, shown in the summary and as the first house in the chart. Your Rashi is the sign the Moon was in, and your Nakshatra is the 13°20\' segment the Moon was crossing. The date alone is not enough, because the Moon moves about 13 degrees a day. A sun-sign horoscope cannot tell you whether you are in Sade Sati, because Sade Sati is counted from your Vedic Moon sign, not your Western Sun sign.',
     },
   ];
 
   const schemaJson = {
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebApplication',
-        'name': 'Kundali',
-        'applicationCategory': 'LifestyleApplication',
-        'operatingSystem': 'Web browser',
-        'offers': {
-          '@type': 'Offer',
-          'price': '0',
-          'priceCurrency': 'USD',
-        },
-      },
-    ],
+    '@type': 'WebApplication',
+    'name': 'Kundali Free Online by Date of Birth and Time',
+    'url': 'https://calculatelove.online/kundali/',
+    'description': 'Kundali: free online chart by date of birth and time with Lagna, Rashi, Nakshatra, dasha, yogas and doshas.',
+    'applicationCategory': 'LifestyleApplication',
+    'operatingSystem': 'Web browser',
+    'offers': {
+      '@type': 'Offer',
+      'price': '0',
+      'priceCurrency': 'USD',
+    },
   };
 
   return (
     <>
       <SEOHead
-        title="Kundali | Free Kundali Online by Date of Birth"
-        description="Free kundali online — make your janam kundali by date of birth and time, read your kundli chart, yogas and predictions."
+        title="Kundali Free Online by Date of Birth and Time | Calculate Love"
+        description="Kundali: free online chart by date of birth and time with Lagna, Rashi, Nakshatra, dasha, yogas and doshas."
         canonicalPath="/kundali/"
         schemaJson={schemaJson}
       />
@@ -194,10 +213,10 @@ export const KundaliPage: React.FC<Props> = ({ onNavigate }) => {
             <span>Vedic Janam Kundali Generator &amp; Planetary Analysis</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 font-display tracking-tight leading-tight">
-            Kundali
+            Kundali: Free Online Birth Chart by Date of Birth and Time
           </h1>
           <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Make your free kundali online. Enter your date of birth — and your birth time, if you know it — and get your janam kundali: your birth chart, planetary positions, yogas and a plain reading of what they mean.
+            A kundali is a map of the sky at the moment you were born. It records where the Sun, Moon and planets stood, which sign was rising on the eastern horizon, and how the twelve houses fall around that rising sign. In India it is called a janam kundli, and the same chart is also known as a janam patri or a Vedic birth chart. You need only your date, time and place of birth to make one, and this page shows you how to read it.
           </p>
         </div>
 
@@ -208,7 +227,7 @@ export const KundaliPage: React.FC<Props> = ({ onNavigate }) => {
           {/* Copy on the tool card */}
           <div className="text-center mb-6">
             <p className="text-xs sm:text-sm font-semibold text-amber-800 bg-amber-50 inline-block px-4 py-1.5 rounded-full border border-amber-200">
-              Free kundali online — no app needed, no sign-up.
+              Free kundali online, no app needed, no sign-up.
             </p>
           </div>
 
@@ -275,6 +294,24 @@ export const KundaliPage: React.FC<Props> = ({ onNavigate }) => {
                       placeholder="e.g. Aryan Sharma"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 text-sm transition-all bg-white"
                     />
+                  </div>
+                )}
+
+                {/* Gender */}
+                {mode !== 'dob-only' && (
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      Gender <span className="text-[10px] text-slate-400 font-normal">(optional)</span>
+                    </label>
+                    <select
+                      value={gender}
+                      onChange={(e) => setGender(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 text-sm transition-all bg-white"
+                    >
+                      <option value="Prefer not to say">Prefer not to say</option>
+                      <option value="Female">Female</option>
+                      <option value="Male">Male</option>
+                    </select>
                   </div>
                 )}
 
@@ -372,176 +409,368 @@ export const KundaliPage: React.FC<Props> = ({ onNavigate }) => {
           )}
         </div>
 
-        {/* Guide Content Below Tool */}
-        <article className="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-8">
-          <section>
-            <p className="text-base sm:text-lg leading-relaxed">
-              People have read their lives from the sky for thousands of years, and in India that reading starts with the kundali — twelve houses, with the planets placed in them exactly as they were at the moment of birth. In India it still comes first before the big decisions: a wedding, a career change, a move. The tool above makes yours in seconds, and the quickest route is kundali by date of birth — enter the date, add the birth time if you know it, and it draws your janam kundali: the chart, the planetary positions and a plain reading of what they show. You get all of it as a free online kundali — the chart, the reading and the report — with no sign-up and no payment.
-            </p>
-            <p className="mt-3">
-              Once you have the chart, the rest of this page walks through it: how to read the houses, what the yogas mean, and where the South Indian jathagam fits in. The kundali sits inside a much older system, and the{' '}
-              <a
-                href="/astrology/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/astrology/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                astrology
-              </a>
-              {' '}hub explains how the pieces of that system fit together. And if your question is marriage, one chart only takes you halfway — two charts have to be compared, and that comparison is what{' '}
-              <a
-                href="/kundali-matching/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/kundali-matching/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                kundali matching
-              </a>
-              {' '}does.
-            </p>
-          </section>
+        {/* Quick answer: below the calculator so the tool sits above the fold */}
+        <blockquote className="mb-12 rounded-r-2xl border-l-4 border-amber-500 bg-amber-50/70 px-5 py-4 text-left">
+          <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+            Make yours now:{' '}
+            <a href="#make-your-kundli-online" className="text-rose-600 hover:underline font-semibold">
+              make your free kundli
+            </a>
+            {' '}with your date, time and place of birth. The chart, the planet table and the dasha timeline all open on this page in this free online tool, with no sign-up.
+          </p>
+        </blockquote>
 
-          <figure className="my-8">
+      {/* Unique In-Depth Editorial Showcase & Guide Section */}
+      <div className="mt-12 space-y-12">
+        {/* Section 1: What is a kundali */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
+              <Compass className="w-3.5 h-3.5 text-amber-600" />
+              <span>The Basics</span>
+            </div>
+            <h2 id="what-is-a-kundali" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              What is a kundali
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A kundli is a birth chart made from the exact moment and place of birth. The nine grahas, Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu and Ketu, are placed in the twelve signs and the twelve houses of the sidereal zodiac. The sign rising on the eastern horizon at that moment is the Lagna, and it sets the layout of the whole chart. That is the whole method: positions, signs and houses, read together.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Kundali shows the same chart that a pandit would draw by hand, only faster. The calculation is astronomy: the positions come from an ephemeris, the same kind of table astronomers use, and the houses follow from the birth time and place. The reading that follows is the traditional part, and it is where different astrologers can disagree. The chart itself does not change; the interpretation does.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Janam kundli, janam patri, jatakam and birth chart all mean the same thing. A newspaper horoscope is different: it is one forecast for everyone born under a sign, while a kundli depends on your exact date, time and place. That is why a kundli is personal and a horoscope is general.
+            </p>
+          </div>
+          <figure className="max-w-3xl">
             <img
               src={kundaliWheelImage}
-              alt="Kundali birth chart wheel in the North Indian style, with the twelve houses and planet symbols"
+              alt="Kundli birth chart wheel in the North Indian style, with the twelve houses and planet symbols"
               width="1200"
               height="1200"
               loading="lazy"
               className="w-full rounded-2xl object-cover"
             />
             <figcaption className="mt-2 text-center text-xs text-slate-500">
-              The twelve houses of a kundali, with the planets placed as they were at birth.
+              The twelve houses of a kundli, with the planets placed as they were at birth.
             </figcaption>
           </figure>
+        </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              What Is Kundali?
+        {/* Section 2: What your kundli includes */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+              <Layers className="w-3.5 h-3.5 text-indigo-600" />
+              <span>The Parts</span>
+            </div>
+            <h2 id="what-your-kundli-includes" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              What your kundli includes
             </h2>
-            <p>
-              Twelve houses hold the whole reading. The first house is you — your body, your manner, the way you meet the world. The seventh holds marriage, the tenth holds career, the fifth holds children and creativity, and the rest divide up health, money, family and everything in between. Into those houses go the planets as they stood at your birth, and the pattern they make is the chart. Three points matter most when you first look at it: the Lagna, the sign rising in the east at that moment; the Moon sign, or Rashi, found among the twelve{' '}
-              <a
-                href="/zodiac-signs/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/zodiac-signs/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                zodiac signs
-              </a>
-              {' '}and the Nakshatra, the birth star the Moon was passing through. Together they set the tone of the whole chart — your nature, your strengths, and the timing of the big events. Those three points are what turn twelve empty houses into a kundali birth chart worth reading.
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A full kundali has more than the diamond chart. It has the Lagna, the Moon sign and the nakshatra, the nine planets with their signs and houses, the twelve houses, the dasha timeline, and the yogas and doshas that shape the reading. Here is what each part is.
             </p>
-            <p className="mt-3">
-              Different families call the chart by different names, and the names tell you where the family comes from. In the north it is usually janam kundali, the chart of birth; in the south it is jathagam, read in the South Indian style with the houses drawn in a fixed square. The old texts call it janampatri, the written record of the birth, or jataka kundali — jataka meaning birth. Two systems read it most often: the Vedic way, which gives you a vedic kundali, and the Krishnamurti system, which gives you a kp kundali and divides the houses differently. People also reach this page through astro kundali searches, because the chart is what an astrologer actually reads — and the{' '}
-              <a
-                href="/astrology/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/astrology/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                astrology
-              </a>
-              {' '}hub explains how the chart fits into the wider system.
+            <ul className="list-disc pl-5 space-y-2 text-sm text-slate-600 leading-relaxed">
+              <li><strong>Lagna (Ascendant):</strong> the rising sign and the layout of the chart.</li>
+              <li><strong>Rashi (Moon sign):</strong> the sign the Moon was in, used for dasha and Sade Sati.</li>
+              <li><strong>Nakshatra:</strong> your birth star, the 13°20&apos; segment the Moon was crossing.</li>
+              <li><strong>The nine planets:</strong> Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu and Ketu.</li>
+              <li><strong>The twelve houses:</strong> one for each area of life, from self to foreign lands.</li>
+              <li><strong>Vimshottari dasha:</strong> your life timeline of planetary periods.</li>
+              <li><strong>Yogas and doshas:</strong> the combinations that strengthen or strain the chart.</li>
+              <li><strong>Divisional charts:</strong> D1, D9 and others that confirm what the main chart shows.</li>
+            </ul>
+            <h3 id="lagna-rising-sign" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display tracking-tight mt-6 mb-3">
+              Lagna: the rising sign
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The Lagna is the sign rising on the eastern horizon at your birth, and it is the most personal point in the chart. It changes roughly every two hours, so it is the part that most depends on an exact birth time. The Lagna sets the 1st house, and the other eleven houses follow from it in order. Two people born on the same day in the same city can have different Lagnas if they were born hours apart, and their charts will read differently from the first house on.
             </p>
-            <p className="mt-3">
-              Your kundli is personal to you. It is built from your own date, time and place of birth, so two people born on the same day can have different charts — a different Lagna, different houses, different yogas. That is why the tool makes a new kundali for every person, fresh each time, and why it asks for the birth time when you have it: the time is what sets the Lagna. From the result you can save the whole thing — the chart, the planetary table and the reading together — as a kundali report, free to download and yours to keep.
+            <h3 id="rashi-and-nakshatra" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display tracking-tight mt-6 mb-3">
+              Rashi and Nakshatra
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Your Rashi is the sign the Moon was in at your birth, and in India it is usually what people mean by &quot;your sign&quot;. The dasha timing and Sade Sati are both measured from it. Your nakshatra is finer: the Moon crosses 27 nakshatras, each an equal 13°20&apos; slice of the sky, from Ashwini to Revati.
             </p>
-            <p className="mt-3">
-              Open the result and you see the chart drawn out — the kundali image itself, a square of twelve houses with the planets placed in them, or the same chart as a circle, the kundli view with the planets around the wheel. Look first at five things: the houses, the planets, the Lagna, the Moon sign and the Nakshatra. Those are the kundali details that carry the reading, and the tool&apos;s result shows them all — a detailed kundali, with nothing left out. If you are looking for a chart you made before, the tool finds it again from your birth details, which is what a kundali finder does. And the kundli place the tool asks for is your place of birth: it fixes the Lagna. Type too fast and you get kunduli — the misspelling is common enough to have its own search numbers, and if you typed it, you are in the right place.
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The Moon takes about 27.3 days to circle the zodiac, spending about one day in each nakshatra. Each nakshatra is cut into four padas of 3°20&apos; each, giving 108 padas in all, and the pada fixes the first syllable of a traditional name. The dasha you start in comes from the Moon&apos;s nakshatra, not from the Lagna, so two people born on the same day can run different dashas if the Moon crossed into a new nakshatra.
             </p>
-            <p className="mt-3">
-              The whole page reads in English, including the tool&apos;s result. If you arrived by searching kundli in english, that is what you get — the chart and its reading in plain words, with the Sanskrit names explained as they come up. In Hindi the request is usually kundali nikale — to draw the chart out — and the tool does exactly that in seconds.
+            <h3 id="the-nine-planets" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display tracking-tight mt-6 mb-3">
+              The nine planets
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The chart holds nine grahas. The Sun and Moon lead them, followed by the five visible planets Mars, Mercury, Jupiter, Venus and Saturn. The last two are the nodes, Rahu and Ketu, which are not bodies but the two points where the Moon&apos;s path crosses the Sun&apos;s path, and they are always exactly opposite each other.
             </p>
-          </section>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Each planet has a sign, a house, a degree and a nakshatra in your chart, and a planet is read by all four together. A planet can also be retrograde, combust or vargottama, and each of those marks changes how strongly it speaks.
+            </p>
+            <h3 id="the-twelve-zodiac-signs" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display tracking-tight mt-6 mb-3">
+              The twelve zodiac signs
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The twelve signs run Mesha, Vrishabha, Mithuna, Karka, Simha, Kanya, Tula, Vrishchika, Dhanu, Makara, Kumbha and Meena. In the sidereal zodiac used here, each sign is 30° wide, and your Lagna decides which sign sits in the 1st house. A Western Sun sign can differ by one sign, because the Western zodiac is tropical and does not shift with the precession of the equinoxes. That is the most common reason a Vedic chart and a Western chart give different signs for the same person.
+            </p>
+          </div>
+        </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Kundali by Date of Birth
+        {/* Section 3: The twelve houses and what they mean */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+              <Star className="w-3.5 h-3.5 text-rose-600" />
+              <span>The Houses</span>
+            </div>
+            <h2 id="the-twelve-houses" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              The twelve houses and what they mean
             </h2>
-            <p>
-              The date of birth does most of the work. It fixes the Moon&apos;s position, and the Moon&apos;s position fixes your Nakshatra — the birth star the whole chart is built on. That is why kundali by date of birth is the way most people make their chart: enter the date in the tool above and you get your kundali chart, your Moon sign and your Nakshatra in seconds. You may have typed it as kundli by date of birth, or shortened it to kundali by dob — dob is short for date of birth — and either way the tool draws the same chart.
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Each house covers one area of life, and the planets in it show how that area plays out. Read the house, then the planet in it, then the lord of the house, in that order.
             </p>
-            <p className="mt-3">
-              Add the birth time and the chart gets sharper. The time fixes the Lagna — the sign rising when you were born — and the exact house each planet sits in, so the reading can speak about timing as well as character. That is the full version: a janam kundali by date of birth and time, the chart to use when you have the time written down somewhere — a hospital record, a family diary, an old horoscope. The same two details — date and time — are what a janampatri by date of birth needs, and what a jathakam based on date of birth and time needs in the south.
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">The twelve houses and the main themes of each one</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">House</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Main themes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">1st</td>
+                  <td className="px-4 py-2 text-slate-700">Self, body, temperament</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">2nd</td>
+                  <td className="px-4 py-2 text-slate-700">Money, family, speech</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">3rd</td>
+                  <td className="px-4 py-2 text-slate-700">Courage, siblings, effort</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">4th</td>
+                  <td className="px-4 py-2 text-slate-700">Home, mother, peace of mind</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">5th</td>
+                  <td className="px-4 py-2 text-slate-700">Education, creativity, children</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">6th</td>
+                  <td className="px-4 py-2 text-slate-700">Health, debts, daily work</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">7th</td>
+                  <td className="px-4 py-2 text-slate-700">Marriage, partnerships</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">8th</td>
+                  <td className="px-4 py-2 text-slate-700">Change, longevity, hidden matters</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">9th</td>
+                  <td className="px-4 py-2 text-slate-700">Luck, father, higher learning</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">10th</td>
+                  <td className="px-4 py-2 text-slate-700">Career, status, reputation</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">11th</td>
+                  <td className="px-4 py-2 text-slate-700">Income, gains, friends</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">12th</td>
+                  <td className="px-4 py-2 text-slate-700">Expenses, retreat, foreign lands</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Houses also fall into groups. Houses 1, 4, 7 and 10 are the kendras, the angles that carry the most weight. Houses 1, 5 and 9 are the trikonas, the supportive trines.
             </p>
-            <p className="mt-3">
-              If you do not know your birth time, use the &ldquo;by date of birth only&rdquo; mode. The tool builds the chart from the date alone, using the Moon sign and Nakshatra, and it is honest about what is missing: the Lagna and the house positions are approximate, not exact. The Moon sign, the Nakshatra and the planetary signs are still correct, and that is enough for a first reading. If your search was kundli without time of birth, this mode is your answer: the date alone is enough to start. With the date alone you get a kundali chart by date of birth — complete for the Moon sign and Nakshatra, approximate for the houses — and it is free: a free kundali by date of birth, made online in seconds. You can add the time later, when you find it, and the chart sharpens.
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Houses 6, 8 and 12 are the dusthanas, the harder houses. Houses 2 and 7 are the maraka houses. No house is good or bad on its own; the planets in it and the running dasha matter more.
             </p>
-            <p className="mt-3">
-              There is also a simpler way in: by name alone. The first letter of your name points to a Moon sign, and from that the tool gives a basic kundali by name — enough to start with, though far less detailed than a chart from the date. It works the same as a kundli by name check, and adding the date gives you kundali by name and date of birth: the name for the Moon sign, the date for the Nakshatra. It is the quickest check on the page, and the right one when a name is all you have. Families also pick a name from the chart — the kundali name by date of birth, the name the Nakshatra suggests for the child. For a lighter look at two names together, you can test{' '}
-              <a
-                href="/name-compatibility/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/name-compatibility/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                name compatibility
-              </a>
-              {' '}alongside your chart.
+            <p className="text-sm text-slate-600 leading-relaxed">
+              An empty house does not mean that area of life is empty. The lord of the house still sits somewhere, and its placement speaks for the house. A planet can also sit in a different house in the Bhava Chalit chart than in the sign chart, because Bhava Chalit divides the houses by the exact Lagna degree instead of by whole signs.
             </p>
-            <p className="mt-3">
-              You can also check date-based relationship synergy on our{' '}
-              <a
-                href="/love-calculator-by-date-of-birth/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/love-calculator-by-date-of-birth/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                love calculator by date of birth
-              </a>
-              {' '}The analysis section below explains the other thing people ask the date for: a kundali prediction by date of birth — what the chart says about your future, and what it can and cannot say.
-            </p>
-          </section>
+          </div>
+        </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              How to Make Your Kundali
+        {/* Section 4: How Vimshottari dasha works */}
+        <section className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-lg space-y-6">
+          <div className="max-w-3xl">
+            <span className="text-xs uppercase tracking-widest text-indigo-300 font-semibold block mb-2">
+              The Timeline
+            </span>
+            <h2 id="how-vimshottari-dasha-works" className="text-xl sm:text-2xl md:text-3xl font-extrabold font-display">
+              How Vimshottari dasha works
             </h2>
-            <p>
-              Kundali making used to mean sitting with an astrologer and a panchang — the almanac the calculations came from. The tool above does the same calculation in seconds, and you do not need to know the maths to use it. Most people arrive with a simple aim — to make my kundali — and if you have ever wondered how to make kundali online, the answer is three steps, and the first is the only one that needs you.
+            <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+              Vimshottari is a 120-year cycle of planetary periods, and it is the dasha most charts use. Nobody starts at the beginning. You begin in the period of the planet that rules your Moon&apos;s nakshatra, with only the unused part of it left.
             </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-white/20 rounded-2xl overflow-hidden">
+              <caption className="sr-only">The nine Vimshottari dasha lords and how many years each one lasts</caption>
+              <thead>
+                <tr className="bg-white/10 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Dasha lord</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Years</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-white/10">
+                  <td className="px-4 py-2 font-mono text-slate-300">Ketu</td>
+                  <td className="px-4 py-2 font-mono text-slate-300">7</td>
+                </tr>
+                <tr className="border-t border-white/10">
+                  <td className="px-4 py-2 font-mono text-slate-300">Venus</td>
+                  <td className="px-4 py-2 font-mono text-slate-300">20</td>
+                </tr>
+                <tr className="border-t border-white/10">
+                  <td className="px-4 py-2 font-mono text-slate-300">Sun</td>
+                  <td className="px-4 py-2 font-mono text-slate-300">6</td>
+                </tr>
+                <tr className="border-t border-white/10">
+                  <td className="px-4 py-2 font-mono text-slate-300">Moon</td>
+                  <td className="px-4 py-2 font-mono text-slate-300">10</td>
+                </tr>
+                <tr className="border-t border-white/10">
+                  <td className="px-4 py-2 font-mono text-slate-300">Mars</td>
+                  <td className="px-4 py-2 font-mono text-slate-300">7</td>
+                </tr>
+                <tr className="border-t border-white/10">
+                  <td className="px-4 py-2 font-mono text-slate-300">Rahu</td>
+                  <td className="px-4 py-2 font-mono text-slate-300">18</td>
+                </tr>
+                <tr className="border-t border-white/10">
+                  <td className="px-4 py-2 font-mono text-slate-300">Jupiter</td>
+                  <td className="px-4 py-2 font-mono text-slate-300">16</td>
+                </tr>
+                <tr className="border-t border-white/10">
+                  <td className="px-4 py-2 font-mono text-slate-300">Saturn</td>
+                  <td className="px-4 py-2 font-mono text-slate-300">19</td>
+                </tr>
+                <tr className="border-t border-white/10">
+                  <td className="px-4 py-2 font-mono text-slate-300">Mercury</td>
+                  <td className="px-4 py-2 font-mono text-slate-300">17</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Here is how the balance is worked out. If the Moon is at 5° Aries in Ashwini, it has covered 5° of Ashwini&apos;s 13°20&apos;, which is 37.5 percent, so 62.5 percent of Ketu&apos;s 7 years remains, about 4 years 4 and a half months. Venus Mahadasha then begins. Sub-periods split time the same way: the Venus-in-Venus Antardasha lasts 20 times 20 divided by 120, about 3 years 4 months.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Astrologers use dasha to talk about when a theme may become more visible. It does not promise that an event lands on a particular date. The dasha dates slide if the birth time is off, because the Moon&apos;s nakshatra and degree decide where the cycle starts. Longer-range views also exist, such as the Chakra 10-year prediction and the Sudarshana forecast, but Vimshottari is the one almost every chart starts with.
+            </p>
+          </div>
+        </section>
 
-            <ol className="list-decimal pl-5 space-y-2 mt-3">
-              <li>
-                <strong>Enter your birth details</strong> — name, date of birth, and birth time and place if you know them.
-              </li>
-              <li>
-                <strong>Generate the chart</strong> — the tool places the planets in the twelve houses and finds your Lagna, Moon sign and Nakshatra.
-              </li>
-              <li>
-                <strong>Read the result</strong> — the chart, the planetary positions table, the yogas in your kundali and the short reading below it.
-              </li>
+        {/* Section 5: North Indian vs South Indian chart */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
+              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+              <span>The Styles</span>
+            </div>
+            <h2 id="north-indian-vs-south-indian-chart" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              North Indian vs South Indian chart
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The same chart can be drawn two ways, and both show exactly the same information. The calculation underneath is identical; only the drawing changes.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">How the North Indian and South Indian chart styles differ</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold"><span className="sr-only">Aspect</span></th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">North Indian</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">South Indian</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-bold text-slate-900">Shape</td>
+                  <td className="px-4 py-2 text-slate-700">Diamond of triangles and kites</td>
+                  <td className="px-4 py-2 text-slate-700">4 by 4 square grid, twelve outer boxes</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-bold text-slate-900">What stays fixed</td>
+                  <td className="px-4 py-2 text-slate-700">Houses: 1st always top-centre</td>
+                  <td className="px-4 py-2 text-slate-700">Signs: Pisces always top-left</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-bold text-slate-900">What moves</td>
+                  <td className="px-4 py-2 text-slate-700">Sign numbers rotate to your Lagna</td>
+                  <td className="px-4 py-2 text-slate-700">The Lagna marker; houses counted from it</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-bold text-slate-900">Direction</td>
+                  <td className="px-4 py-2 text-slate-700">Houses run anticlockwise</td>
+                  <td className="px-4 py-2 text-slate-700">Signs run clockwise</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-bold text-slate-900">Common in</td>
+                  <td className="px-4 py-2 text-slate-700">North and central India</td>
+                  <td className="px-4 py-2 text-slate-700">Tamil Nadu, Kerala, Karnataka, Andhra, Telangana</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Beyond the main chart there are divisional charts. The D1 Lagna chart is the main chart, and the D9 Navamsa is traditionally checked for marriage and a planet&apos;s real strength. There are 16 divisional charts in all, called Shodashvarga, and D10 is the one most often read for career. Start with the D1 and use the D9 to confirm what you see.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A third East Indian style is used in Bengal, Odisha and Assam, with the signs fixed, Mesha in the top-centre section and the signs running anticlockwise. In Tamil Nadu the same chart is drawn as a jathagam online, and in Kerala it is called a jathakam. A jathakam based on date of birth and time works the same way as a North Indian kundli, and the numbers are the same in both.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 6: How to make your kundali online */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+              <Calendar className="w-3.5 h-3.5 text-rose-600" />
+              <span>Make Yours</span>
+            </div>
+            <h2 id="make-your-kundli-online" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              How to make your kundali online
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Kundli making is a fixed set of calculations, and a free kundli online does all of them in one pass. You do not need to visit an astrologer, wait for a pandit or download any software. Here are the steps.
+            </p>
+            <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-600 leading-relaxed">
+              <li>Enter your name and gender. The name only helps you find the chart later.</li>
+              <li>Enter your date of birth. Copy it from a birth certificate if you have one.</li>
+              <li>Enter your exact time of birth. Use the recorded time and check AM or PM.</li>
+              <li>Enter your place of birth. The chart is worked out from the date and time.</li>
+              <li>Press generate. The Lagna and Navamsa charts, the planet table and the dasha timeline open on the same page.</li>
             </ol>
-
-            <p className="mt-3">
-              That is all there is to it. The tool draws the chart from your birth details, then explains what the chart shows — a kundli maker in the plain sense. It costs nothing, a free kundali maker with no software to install and no app to download, and it works as an online kundali maker, so the same chart comes out on a phone, which is why people also use it as a kundali making app. To create kundli online, free, enter the details and press the button — the tool will generate kundali online in seconds, and the full report is yours immediately.
-            </p>
-            <p className="mt-3">
-              Behind the scenes, the tool works out the planetary positions from the date, time and place, so you never do the maths by hand. That is the kundali calculator at work — a kundali calculator free to use, with no payment and no sign-up — and the report it generates, chart, planetary table and yogas in one file, is the kundli generator at work. If all you want is the picture, it works as a kundali chart maker too, and the chart is ready to save from the result. The whole thing is free kundali making: no payment, no sign-up, no app.
-            </p>
-            <p className="mt-3">
-              If you are making a kundali for someone else — a child, a partner, a family member — enter their birth details instead of yours. A new kundali is made fresh for each person; there is no shared or family kundali, because every chart depends on the exact birth moment.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Reading Your Kundali Chart
-            </h2>
-            <p>
-              Look at the result and you see your kundali chart — a square divided into twelve houses. Each house stands for an area of life — the first house is you, the seventh is marriage, the tenth is career — and each planet in a house colours that area. Reading the chart means reading the planets in their houses, not just looking at the picture. A{' '}
+            <h3 id="how-the-calculation-works" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display tracking-tight mt-6 mb-3">
+              How the calculation works
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Planet positions here are a simplified calculation from your birth date and time, not a full ephemeris. The tool uses whole-sign houses, places Ketu exactly opposite Rahu, and starts the dasha dates from the Moon&apos;s nakshatra. This page works like a{' '}
               <a
                 href="/birth-chart-calculator/"
                 onClick={(e) => {
@@ -552,314 +781,328 @@ export const KundaliPage: React.FC<Props> = ({ onNavigate }) => {
               >
                 birth chart calculator
               </a>
-              {' '}draws the same square, and the tool above draws an online kundli chart in seconds — but the reading is yours to do, and this section is how. If your question is how to read kundli at all, start with the Lagna, then the Moon sign, then the planets house by house.
+              {' '}that follows the Vedic system, so your signs here can differ from a Western chart.
             </p>
+            <h3 id="your-data-and-privacy" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display tracking-tight mt-6 mb-3">
+              Your data and privacy
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A good kundli maker asks for nothing it does not need. This one is free and needs no sign-up, no OTP and no email. Your name, date and place never appear in the result link, and the chart is calculated in your browser, so your birth details never leave your device. You can save it or print it for later.
+            </p>
+          </div>
+        </section>
 
-            <div className="space-y-3 mt-4 text-sm sm:text-base">
-              <p>
-                <strong>Find the Lagna (ascendant).</strong> The Lagna is the sign rising at your birth, and it is the first house — the house the whole chart is built from. Everything else follows from it: the other houses are counted from the Lagna, so a wrong Lagna means a wrong chart, which is why the birth time matters so much. The tool above shows your lagna kundali with the ascendant marked, free — a free lagna kundali, made from your birth details in seconds.
-              </p>
-              <p>
-                <strong>Find the Moon sign and Nakshatra.</strong> Your Rashi, the Moon sign, is the sign the Moon was in when you were born, and your Nakshatra is the birth star it was passing through. Together they describe your mind, your emotions and your nature — the inner life, where the Lagna describes the outer one. It is your own chart that matters — my kundali chart, with your Lagna and Moon sign in it, not anyone else&apos;s.
-              </p>
-              <p>
-                <strong>Read the planets house by house.</strong> A planet in the tenth house speaks about career; a planet in the seventh speaks about marriage; a planet in the fifth speaks about children and creativity. The same planet means something different in each house, which is why the chart is read house by house, not planet by planet. Go house by house and the chart starts to speak — that slow reading, house by house, is what a kundali house chart is for.
-              </p>
-              <p>
-                <strong>Check the Navamsa (Navmansh) chart.</strong> The Navmansh kundali — also called a navamsa kundali — is a second, finer chart made from the same birth details. Astrologers read it alongside the main chart, especially for marriage — a planet that is strong in both charts is genuinely strong. Read the navmansh kundli alongside the main chart, and the tool above draws it for you: a navmansh kundli calculator is built into the result, and the Navamsa chart sits beside the main one.
-              </p>
-              <p>
-                <strong>Check the Chalit chart.</strong> The Chalit kundali adjusts the house positions for the exact birth time. It matters most when a planet sits near the edge of a house — the Chalit chart tells you which side of the line it falls on.
-              </p>
+        {/* Section 7: Why birth time matters */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+              <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" />
+              <span>Accuracy</span>
             </div>
-
-            <p className="mt-4">
-              You do not need to memorise all of this to use the tool: the result shows your Lagna chart, your Navamsa chart and your planetary positions, with a plain reading of each. The square and the circle are the same chart — the kundli chakra is the wheel diagram, drawn as a circle — and the chart is free: a free kundali chart, made online in seconds, yours to keep.
+            <h2 id="why-birth-time-matters" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Why birth time matters
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The date fixes the slow planets and the dasha sequence. The time fixes your Lagna and the Moon degree, which change roughly every two hours and every fifty minutes respectively. A few minutes can move the Lagna degree, and a few hours can change the Lagna sign. These are the mistakes seen most often.
             </p>
-            <p className="mt-3">
-              A kundli online check takes seconds; understanding the result takes a little longer, and that is what this section is for. If your question is how to check kundali at all, the answer is the tool above: enter the date, and the chart appears. From there you can read kundali online, on this page — the chart, the reading and the report together. The kundali photo on the result is the chart itself, drawn out for you to see — save it, and you have the chart wherever you go.
+            <ul className="list-disc pl-5 space-y-2 text-sm text-slate-600 leading-relaxed">
+              <li><strong>AM and PM swapped.</strong> The chart still looks believable, but the Ascendant can move about six signs.</li>
+              <li><strong>Wrong town.</strong> Many place names repeat, so choose the suggestion showing the right district or state.</li>
+              <li><strong>Rounded time.</strong> &quot;Around 6&quot; is a guess, and if your Lagna degree is close to 0° or 30°, a small error can change the sign.</li>
+              <li><strong>Midnight births.</strong> A baby born at 1:30 AM on the 15th was born on the 15th, even if the family says &quot;the night of the 14th.&quot;</li>
+            </ul>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              If you do not know your birth time, look at hospital papers, municipal records, school forms or an old janam patri. Without a time, the Moon sign is still right for most birthdays, but the Lagna, houses, D9 and dasha dates are not reliable.
             </p>
-          </section>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Entering 12:00 noon as a placeholder gives arbitrary houses, so do not read anything into them. An experienced astrologer can try birth-time rectification, though results vary between practitioners. If you only know the dates, a{' '}
+              <a
+                href="/love-calculator-by-date-of-birth/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/love-calculator-by-date-of-birth/');
+                }}
+                className="text-rose-600 hover:underline font-semibold"
+              >
+                date of birth calculator
+              </a>
+              {' '}gives a quick compatibility read, while a full kundli needs the time and place too.
+            </p>
+          </div>
+        </section>
 
-          <figure className="my-8">
+        {/* Section 8: How to read your kundli */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
+              <BookOpen className="w-3.5 h-3.5 text-amber-600" />
+              <span>Reading It</span>
+            </div>
+            <h2 id="how-to-read-your-kundli" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              How to read your kundli
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Read the chart in a fixed order, and do not start with a single planet. The chart is read as a whole, and one placement is never a verdict on its own.
+            </p>
+            <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-600 leading-relaxed">
+              <li>Start with the Lagna. Note the rising sign and its lord, and which houses that lord touches.</li>
+              <li>Read the Moon sign and the nakshatra. They set the dasha and the mind&apos;s baseline.</li>
+              <li>Read the dasha you are running now, with its start and end dates.</li>
+              <li>Check each planet&apos;s sign, house and dignity, and whether it is retrograde or combust.</li>
+              <li>Check the D9 Navamsa to confirm what the D1 shows, then read the yogas and doshas together.</li>
+            </ol>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Here is a worked example using a sample chart. Take a chart with Leo rising and the Moon in Pisces in Revati. The first check is the Lagna lord, the Sun, and where it sits.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The second is the Moon&apos;s nakshatra, Revati, which sets Mercury as the dasha lord. The third is the dasha running now. A single placement, like Saturn in the 7th or the Moon in the 8th, is not a verdict on its own: the sign, the planet&apos;s strength, its aspects and the running dasha all change what it says.
+            </p>
+          </div>
+          <figure className="max-w-3xl">
             <img
               src={kundaliAstrologerImage}
-              alt="A Vedic astrologer reading a kundali chart by lamplight"
+              alt="A Vedic astrologer reading a kundli chart by lamplight"
               width="1200"
               height="800"
               loading="lazy"
               className="w-full rounded-2xl object-cover"
             />
             <figcaption className="mt-2 text-center text-xs text-slate-500">
-              Reading a kundali means reading the planets in their houses — the chart is the starting point, not the answer.
+              Reading a kundli means reading the planets in their houses. The chart is the starting point, not the answer.
             </figcaption>
           </figure>
+        </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Kundali Analysis and Prediction
+        {/* Section 9: What a kundli can help with */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+              <Heart className="w-3.5 h-3.5 text-rose-600" />
+              <span>Uses</span>
+            </div>
+            <h2 id="what-a-kundli-can-help-with" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              What a kundli can help with
             </h2>
-            <p>
-              A chart only matters when it answers a question — about career, marriage, health or what is ahead. That is what analysis is: reading the chart with a question in mind, and letting the houses answer it. The tool above gives you a free kundali analysis from your birth details — the chart read for your questions, not in the abstract — and this section explains what each part of that analysis means.
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A kundli is a starting point for questions, not an answer on its own. Here is what people most often use it for.
             </p>
-
-            <ul className="list-disc pl-5 space-y-2 mt-3">
-              <li>
-                <strong>Career:</strong> the tenth house, its lord and the planets in it describe your career — the kind of work that suits you, and when career changes are likely. Start with the tenth house, then look at its lord, then at the planets sitting in it; a strong tenth house usually means a steady career, and a weak one means the work will take longer to settle. People looking for kundali for career usually want one thing: the tenth house, its lord and the planets in it, read in that order. A career kundli reading starts in the same place — the tenth house — and follows the same order.
-              </li>
-              <li>
-                <strong>Marriage and love:</strong> the seventh house describes marriage and partnership, and Venus describes love — read them together and you get{' '}
-                <a
-                  href="/when-will-i-get-married/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/when-will-i-get-married/');
-                  }}
-                  className="text-rose-600 hover:underline font-semibold"
-                >
-                  the timing of marriage
-                </a>
-                {' '}and the shape of the partnership. Love marriage in kundli is read from the seventh house and from Venus — the house for partnership, the planet for love — and the chart can show whether the marriage is likely to be love or arranged. For a full match between two people, use the{' '}
-                <a
-                  href="/kundali-matching/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/kundali-matching/');
-                  }}
-                  className="text-rose-600 hover:underline font-semibold"
-                >
-                  kundali matching
-                </a>
-                {' '}page — matching compares two kundalis, while this page reads one. You can also explore our core{' '}
-                <a
-                  href="/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/');
-                  }}
-                  className="text-rose-600 hover:underline font-semibold"
-                >
-                  love calculator
-                </a>
-                {' '}for romantic chemistry.
-              </li>
-              <li>
-                <strong>Future prediction:</strong> the Dasha periods — the planetary periods running through your life — say when things are likely to happen, not just what they are. A kundali prediction reads those periods, and a kundli prediction reads them the same way; the strongest signal in either is a Dasha change, when the ruling planet changes and the theme of your life changes with it. That timing is what a free kundali prediction gives you — the periods, laid out year by year, with what each one favours. In Hindi it is called kundali bhavishya — bhavishya means the future — and the question people usually bring is my kundali and future: their own chart, read for what is ahead.
-              </li>
-              <li>
-                <strong>My kundali, checked:</strong> if you came here by searching my kundali, this is the report you were looking for — your own chart, with your own placements. Enter your details above and the tool gives your chart, your analysis and your prediction in one report, including a free kundli analysis of the houses that matter for your question. The point is to know your kundli well enough to use it: not to memorise every placement, but to know which houses matter for the question you have. That is the report to save — a free kundali report, yours to download and keep. For additional destiny clues, explore our{' '}
-                <a
-                  href="/numerology-calculator/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/numerology-calculator/');
-                  }}
-                  className="text-rose-600 hover:underline font-semibold"
-                >
-                  numerology calculator
-                </a>
-                {' '}and{' '}
-                <a
-                  href="/numerology/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/numerology/');
-                  }}
-                  className="text-rose-600 hover:underline font-semibold"
-                >
-                  numerology
-                </a>
-                {' '}alongside your astrological chart.
-              </li>
-              <li>
-                <strong>Reading:</strong> the tool&apos;s result is written as a kundali reading: the chart first, then what it means, in plain words. It is free, and it is online — a free kundli reading, made in seconds — and you can come back to it whenever the question changes.
-              </li>
-              <li>
-                <strong>Horoscope and today:</strong> your horoscope is drawn from this chart, not from your sun sign alone — a kundali horoscope follows the Moon and the Lagna, so it is personal in a way a newspaper horoscope never is. The tool&apos;s daily reading is the same chart read for today: kundali today, with what the day favours and what needs care. It updates every day, which is why people call it a live kundali — the chart, read fresh each morning.
-              </li>
+            <ul className="list-disc pl-5 space-y-2 text-sm text-slate-600 leading-relaxed">
+              <li><strong>Career and business:</strong> the 10th house, its lord and the running dasha.</li>
+              <li><strong>Marriage and relationships:</strong> the 7th house, Venus and Jupiter.</li>
+              <li><strong>Finance:</strong> the 2nd and 11th houses and the yogas for wealth.</li>
+              <li><strong>Education:</strong> the 5th house and Mercury, and the dasha running through school years.</li>
+              <li><strong>Family:</strong> the 2nd and 4th houses and the Moon&apos;s strength.</li>
+              <li><strong>Health:</strong> the 6th house, the Lagna and Saturn&apos;s transits.</li>
             </ul>
-
-            <p className="mt-3">
-              Treat a kundali reading as a guide, not a verdict. The chart shows tendencies and timings; what you do with them is yours. If a prediction worries you, read the dosha and yoga sections too — a single placement is never the whole story. And the best kundli is your own chart made from correct birth details — the best kundli of a person is their own accurate kundali, not anyone else&apos;s.
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The same 27 nakshatras carry muhurta temperaments, so a kundli is also used to pick dates for weddings and other beginnings, not only to read personality. If you search for a kundli near me, you will find astrologers who read the same chart in person, and they will ask for the same three details: date, time and place.
             </p>
-          </section>
+          </div>
+        </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Yogas in Your Kundali
+        {/* Section 10: Free kundali vs paid report */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold mb-3 border border-emerald-200">
+              <Award className="w-3.5 h-3.5 text-emerald-600" />
+              <span>Free vs Paid</span>
+            </div>
+            <h2 id="free-kundli-vs-paid-report" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Free kundali vs paid report
             </h2>
-            <p>
-              Some combinations of planets matter more than single placements. When two or more planets combine in a particular way, the result has a name — a yoga — and the tool above checks your chart for the main ones automatically. To check yogas in your kundali free, enter your birth details above; the tool looks for kundli yog, one combination at a time, and lists the ones it finds with the reading, in plain words.
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A free kundali gives you the full calculated chart and the full dasha timeline. The paid reports give you the interpretation, which is where most people actually need help. Here is how they compare.
             </p>
-
-            <ul className="list-disc pl-5 space-y-2 mt-3">
-              <li>
-                <strong>Raj Yoga:</strong> the classic yoga of status and success — formed when the lords of the good houses, the kendra and trikona houses, combine. A raj yoga calculator checks your chart for these combinations, and a strong Raj Yoga is traditionally read as success in career and public life. From the date alone, a raj yoga calculator by date of birth finds the same combinations, and it is free — a raj yoga calculator free, in the tool above.
-              </li>
-              <li>
-                <strong>Vipreet Raj Yoga:</strong> a Raj Yoga formed from the lords of the difficult houses — the 6th, 8th and 12th. A vipreet raj yoga calculator checks for it. It is read as success rising out of difficulty — gains after struggle, and often later in life than a straight Raj Yoga.
-              </li>
-              <li>
-                <strong>Neech Bhang Raj Yoga:</strong> formed when a debilitated planet&apos;s weakness is cancelled — a weak planet made strong by the company it keeps. A neech bhang raj yoga calculator checks for it, and it is read as recovery: a weak start that turns strong.
-              </li>
-              <li>
-                <strong>Kaal Sarp Yoga (Kaal Sarp Dosh):</strong> formed when all seven planets sit between Rahu and Ketu. A kaal sarp dosh calculator checks for this pattern, and a kaal sarp yog calculator is the tool that looks for it. It is traditionally read as delays and struggle early in life, easing with time — a flag to look closer, not a final verdict.
-              </li>
-              <li>
-                <strong>Child Yog:</strong> combinations read for children — their timing and well-being — from the fifth house. If you came looking for child yog in my kundli free, the tool above checks it the same way: enter the birth details, and the yogas found are listed with the reading.
-              </li>
-            </ul>
-
-            <p className="mt-3">
-              A yoga is one combination among many — always read it with the rest of the chart. Use the tool above as a yoga calculator in kundli: enter your birth details, and the yogas found are listed with the reading.
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">What a free kundli gives you compared with a paid report</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">What you get</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Free kundli</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Paid report</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Lagna, D9 and planet table</td>
+                  <td className="px-4 py-2 text-slate-700">Yes</td>
+                  <td className="px-4 py-2 text-slate-700">Yes</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Vimshottari dasha timeline</td>
+                  <td className="px-4 py-2 text-slate-700">Yes</td>
+                  <td className="px-4 py-2 text-slate-700">Yes</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Yogas and doshas listed</td>
+                  <td className="px-4 py-2 text-slate-700">Yes</td>
+                  <td className="px-4 py-2 text-slate-700">Yes, with remedies</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Written interpretation</td>
+                  <td className="px-4 py-2 text-slate-700">Short notes</td>
+                  <td className="px-4 py-2 text-slate-700">Full reading</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">One-to-one astrologer time</td>
+                  <td className="px-4 py-2 text-slate-700">No</td>
+                  <td className="px-4 py-2 text-slate-700">Yes</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Price</td>
+                  <td className="px-4 py-2 text-slate-700">Free</td>
+                  <td className="px-4 py-2 text-slate-700">Paid</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              You can make a kundli in a kundli app on your phone, in a free kundli software program on a computer, or in a kundli maker on the web. A kundli online check gives you the same chart as a desktop program when the settings match. An ai kundli adds a written reading to the same calculation, and a kundli generator turns a date, time and place into the positions of the nine grahas against the sidereal zodiac. A free kundli analysis on this page gives you the chart, the dasha and the yogas without asking for payment or a login.
             </p>
-          </section>
+          </div>
+        </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Jathagam and Jathakam
+        {/* Section 11: Kundali matching for marriage */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+              <Users className="w-3.5 h-3.5 text-rose-600" />
+              <span>Marriage</span>
+            </div>
+            <h2 id="kundli-matching-for-marriage" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Kundali matching for marriage
             </h2>
-            <p>
-              In Tamil and Telugu families the chart has another name: jathagam, also spelled jathakam. It is the same birth chart, read in the South Indian style — a south indian kundali chart looks different from a North Indian one, because the houses are drawn in a fixed square, but the planets, the houses and the readings are the same. In Kerala it is a kerala kundali, and the tool above makes all three: the North Indian kundali, the South Indian jathagam and the Kerala chart, because the chart is the same.
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Kundli matching compares two birth charts before a marriage. In the north this is usually the Ashtakoota, or eight-part, score, called guna milan, out of 36 points. In the south it is the Dasha porutham, or ten agreements. Both use the Moon&apos;s nakshatra and sign of the two people.
             </p>
-
-            <ul className="list-disc pl-5 space-y-2 mt-3">
-              <li>
-                <strong>Jathagam online:</strong> make your jathagam online from your date of birth and time, in the same tool above. Enter your details and you get your jathagam chart, your Rashi and your Nakshatra. It is the most searched South Indian form — jathagam online is the way most Tamil and Telugu families look for it — and it is free: a jathagam online free check, with no sign-up.
-              </li>
-              <li>
-                <strong>Jathagam by date of birth:</strong> the date of birth fixes the Nakshatra, exactly as in a North Indian kundali. Add the time and you get the Lagna and the house positions as well — a jathagam by date of birth and time, the full chart. With the date alone, the south Indian form is a date of birth jathakam, and a jathakam based on date of birth and time is the full version with the Lagna included.
-              </li>
-              <li>
-                <strong>Jathakam matching:</strong> the South Indian form of kundali matching is jathakam matching — the same guna check between two charts, read in the Tamil or Telugu way. That matching is covered in full on our{' '}
-                <a
-                  href="/kundali-matching/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/kundali-matching/');
-                  }}
-                  className="text-rose-600 hover:underline font-semibold"
-                >
-                  kundali matching
-                </a>
-                {' '}page, including telugu jathakam matching for marriage and online jathakam for marriage in telugu. The Tamil form is checked as{' '}
-                <a
-                  href="/porutham/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/porutham/');
-                  }}
-                  className="text-rose-600 hover:underline font-semibold"
-                >
-                  thirumana porutham
-                </a>
-                {' '}in the Tamil way.
-              </li>
-              <li>
-                <strong>Jathagam calculator:</strong> the tool above is also a jathagam calculator — it makes the chart from your birth details and reads it, in English, for Tamil, Telugu and Malayalam names alike. Families looking for a tamil jathagam calculator land on the same tool, and a jathagam generator is the same tool named for what it generates: the jathagam itself.
-              </li>
-              <li>
-                <strong>Jathagam in English:</strong> the whole page reads in English, including the tool&apos;s result. If you arrived by searching jathagam in english, that is what you get — the South Indian chart, explained in plain words, with the Tamil and Telugu names explained as they come up. For marriage, the chart is read as a marriage jathagam — the same chart, read for the wedding rather than for career. A free jathagam is the chart itself, free — the same tool, no payment. You can save the jathagam report from the result — a free jathagam download, yours to keep.
-              </li>
-              <li>
-                <strong>Jathagam parka:</strong> in Tamil, to look at the chart is tamil jathagam parka — &ldquo;to look at the jathagam&rdquo; — and the tool above is where you look: enter the details, and the chart appears. Families searching computer jathagam tamil want a chart made by software, not by hand — and that is what the tool above is.
-              </li>
-            </ul>
-
-            <p className="mt-3">
-              There is no separate page per language or region — one kundali tool serves the North Indian kundali, the South Indian jathagam and the Kerala kundali, because the chart is the same.
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">The eight Ashtakoota kootas, their points, and what each one compares</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Koota</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Points</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">What it compares</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Varna</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">1</td>
+                  <td className="px-4 py-2 text-slate-700">The class of the two Moon signs</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Vashya</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">2</td>
+                  <td className="px-4 py-2 text-slate-700">Whether one sign is amenable to the other</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Tara</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">3</td>
+                  <td className="px-4 py-2 text-slate-700">The count between the two nakshatras</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Yoni</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">4</td>
+                  <td className="px-4 py-2 text-slate-700">The animal symbol of each nakshatra</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Graha Maitri</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">5</td>
+                  <td className="px-4 py-2 text-slate-700">The friendship of the two Moon-sign lords</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Gana</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">6</td>
+                  <td className="px-4 py-2 text-slate-700">The temperament of each nakshatra</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Bhakoot</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">7</td>
+                  <td className="px-4 py-2 text-slate-700">The distance between the two Moon signs</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 text-slate-700">Nadi</td>
+                  <td className="px-4 py-2 font-mono text-slate-700">8</td>
+                  <td className="px-4 py-2 text-slate-700">The pulse group of each nakshatra</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A total above 18 is the classical minimum for marriage approval. The modern bands of 18 to 24 average, 24 to 32 good and 32 to 36 excellent appear in no classical text; the Muhurta Martanda only says a total above 18 is auspicious. Nadi and Bhakoot alone hold 15 of the 36 points, so a couple can score well on the first six kootas and still fall under 18 if both are zero.
             </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Is Kundali Free? Online, App and Software
-            </h2>
-            <p>
-              Yes. Everything on this page is free kundali — the chart, the reading and the report — with no app to install and no sign-up. Open the page, enter your date of birth, and the chart appears in seconds. That is the whole offer: a free online kundali, with nothing to install and nothing to pay. What you get is a free janam kundali — the chart, the reading and the report, with no sign-up.
-            </p>
-
-            <ul className="list-disc pl-5 space-y-2 mt-3">
-              <li>
-                <strong>Online kundali:</strong> the tool above is an online kundali maker — a free kundali online, made in your browser, with nothing to install. The tool also makes a janam kundali online and a janampatri online — the written record of your birth, drawn from the same details. An online kundali check works the same way: enter the details, get the chart, read the result. The chart is Vedic — a free vedic kundali, read the Vedic way, with no payment.
-              </li>
-              <li>
-                <strong>Kundali app:</strong> a kundali app does the same job on a phone — the chart, the reading and the report, in an app instead of a browser. The website tool gives you the same chart without installing anything, and it works on any phone browser. A kundali app download takes a minute to install; the website tool takes seconds, and the chart is the same. If you prefer an app, a free kundali app does the same work for free — and a janam kundli app is the app form of the janam kundali, for families who want the chart on their phone. People ask for the best kundli app — the answer is the one that gives you the chart without a fee, and this tool does that in the browser.
-              </li>
-              <li>
-                <strong>Kundali software:</strong> kundli software is the desktop version of the same calculation — a program on your computer that draws the chart. Free kundali software does it for free, and kundli software for pc is the Windows version. Kundali software and the online tool do the same calculation; the online tool is the quicker way to get the same result. A kundli software download takes minutes to install; the online tool takes seconds, and the chart is the same. People ask for the best kundli software — the honest answer is the one that draws the chart correctly, and the online tool does that for free.
-              </li>
-              <li>
-                <strong>Kundali download:</strong> you can save your kundali report — the chart and the reading — from the result. That saved file is a kundali download, and it is free: a free kundali download, yours to keep. Save it as a kundli download and it is the same file — chart and reading together. The janampatri saves the same way — a janampatri online free download is the saved janampatri, free.
-              </li>
-              <li>
-                <strong>AI kundali:</strong> if you came looking for an ai kundali reading, the tool above already does that job — it takes the chart and turns the placements into a plain-language reading, without an astrologer in the room. The reading is written by software, and the chart comes first, then what it means. The same software reading is what people mean by kundali ai, and an online jyotish kundali is a reading through a jyotish — astrology — site.
-              </li>
-              <li>
-                <strong>Kundli near me:</strong> a lot of people search kundli near me, expecting a shop or an office to visit. There isn&apos;t one to visit — the chart is made online, so the same free tool answers it wherever you are. The same goes for kundali near me, and for a computer jathagam near me: the answer is the free online tool above, wherever you are.
-              </li>
-              <li>
-                <strong>Languages:</strong> the tool reads the chart in English, for names in any Indian language. Gujarati families looking for kundli online gujarati will find the same tool — the chart is drawn from the birth details, whatever language the name is in — and a free bengali kundali is the same free chart in Bengali.
-              </li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Kundali for Marriage
-            </h2>
-            <p>
-              Kundali for marriage works in two ways: reading your own chart, and matching two charts. Reading your own chart means the seventh house — its lord, the planets in it and Venus — which describes marriage timing and partnership. Read this way, your own chart is a marriage kundali, and a kundali check for marriage is that reading: the seventh house, read for marriage. A free janam kundali analysis for marriage is that reading, free — the chart read for marriage, with nothing to pay. The tool above reads the seventh house in your analysis, so the check is already in your result — and the{' '}
+            <p className="text-sm text-slate-600 leading-relaxed">
+              That is why a match can look strong on the surface and still be called a poor match. Regional guides such as a kundli match marathi tool use the same 36 guna method, and matching by name only guesses the nakshatra from the first syllable of a name, so it is a first look, not the birth-chart match. Read our{' '}
               <a
-                href="/kundali-matching/"
+                href="/blog/love-compatibility-by-date-of-birth/"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('/kundali-matching/');
+                  onNavigate('/blog/love-compatibility-by-date-of-birth/');
                 }}
                 className="text-rose-600 hover:underline font-semibold"
               >
-                kundali matching
+                love compatibility guide
               </a>
-              {' '}page takes it further, comparing your chart with a partner&apos;s.
+              {' '}for the full method and what each koota means.
             </p>
-            <p className="mt-3">
-              Matching two kundalis is a different check: it compares two charts, guna by guna, out of 36, and the result is a kundali compatibility score, with the doshas checked beside it. That comparison is covered in full on our{' '}
-              <a
-                href="/kundali-matching/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/kundali-matching/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                kundali matching
-              </a>
-              {' '}page — if your question is how to match kundali at all, that page walks through it. Use this page to make each person&apos;s kundali, then use the{' '}
-              <a
-                href="/kundali-matching/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/kundali-matching/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                kundali matching
-              </a>
-              {' '}page to compare them. To match kundali online, make both charts here first. Families searching in Marathi often ask for kundli match marathi, and the matching page covers that too, along with kundli match making for everyone else.
+            <h3 id="doshas-and-their-remedies" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display tracking-tight mt-6 mb-3">
+              Doshas and their remedies
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Mangal dosha, Kaal Sarp dosha, Pitra dosha and Shani dosha are the four most often checked. Mangal dosha is read from the position of Mars in the chart, and it is the dosha most often checked before a marriage. Kaal Sarp dosha is read when all seven planets fall between Rahu and Ketu.
             </p>
-          </section>
-        </article>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Sade Sati is the roughly seven-and-a-half-year stretch when Saturn passes over the sign before your Moon sign, your Moon sign itself and the sign after it, about two and a half years in each sign, returning about every 29.5 years. Most charts that show a dosha also carry a reason it is reduced, so a dosha on its own is not a verdict. The remedies most often given are simple ones: charity, fasting on a set day, a mantra, or a gemstone, and a good astrologer will first check whether the dosha is cancelled before naming a remedy.
+            </p>
+          </div>
+        </section>
 
-        {/* FAQs */}
-        <div className="mt-16">
-          <FAQSection faqs={faqs} />
-        </div>
+        {/* Section 12: Why your kundali looks different on another site */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold mb-3 border border-emerald-200">
+              <HelpCircle className="w-3.5 h-3.5 text-emerald-600" />
+              <span>The Honest Answer</span>
+            </div>
+            <h2 id="why-your-kundli-looks-different" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Why your kundali looks different on another site
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              If another site shows different degrees or a different dasha start, check the settings first. A Raman or KP ayanamsa, or a tropical zodiac, will change the numbers for the same person. The house system and the mean or true node can also shift the result. Small degree differences are normal, but a different Lagna sign usually means a different birth time or place was entered.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A kundli is not 100 percent accurate, and astrology cannot predict the future accurately. No site can promise a perfect chart, because the chart is only as good as the details entered. Astrology is an interpretive tradition, not a scientifically proven way to predict events, so use the chart as a starting point for reflection, not as a basis for medical, legal or money decisions.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The calculation, meaning planet positions, Lagna and dasha dates, can be just as precise online as from an astrologer if the birth details are right. An astrologer adds interpretation, weighing the full chart, the running dasha and your circumstances together.
+            </p>
+          </div>
+        </section>
+      </div>
 
-        {/* Related Tools & Articles */}
-        <div className="mt-16 space-y-12">
-          <RelatedTools onNavigate={onNavigate} currentToolId="dob" />
-          <RelatedArticles onNavigate={onNavigate} />
-        </div>
+      <div className="mt-12 space-y-10">
+        <RelatedTools currentToolId="kundali" onNavigate={onNavigate} />
+        <RelatedArticles onNavigate={onNavigate} preferredSlugs={['love-compatibility-by-date-of-birth', 'love-vs-arranged-marriage']} />
+        <FAQSection faqs={faqs} />
+      </div>
       </div>
     </>
   );

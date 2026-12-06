@@ -20,6 +20,25 @@ interface RashifalResultCardProps {
   onNavigate: (path: string) => void;
 }
 
+/**
+ * Article anchor for each sign's section on the page (the "Today's rashifal
+ * for all 12 signs" section uses the Hindi-name anchors from the article).
+ */
+const SIGN_ANCHORS: Record<string, string> = {
+  aries: 'mesh-aries',
+  taurus: 'vrishabh-taurus',
+  gemini: 'mithun-gemini',
+  cancer: 'kark-cancer',
+  leo: 'simha-leo',
+  virgo: 'kanya-virgo',
+  libra: 'tula-libra',
+  scorpio: 'vrishchik-scorpio',
+  sagittarius: 'dhanu-sagittarius',
+  capricorn: 'makar-capricorn',
+  aquarius: 'kumbh-aquarius',
+  pisces: 'meen-pisces',
+};
+
 export const RashifalResultCard: React.FC<RashifalResultCardProps> = ({
   prediction,
   onReset,
@@ -179,7 +198,7 @@ export const RashifalResultCard: React.FC<RashifalResultCardProps> = ({
           </button>
 
           <a
-            href={`#${prediction.sign.id}`}
+            href={`#${SIGN_ANCHORS[prediction.sign.id] ?? prediction.sign.id}`}
             className="py-3 px-4 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-all flex items-center justify-center gap-1.5"
           >
             <span>Read {prediction.sign.name} Guide</span>

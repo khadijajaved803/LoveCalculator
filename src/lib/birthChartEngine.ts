@@ -632,8 +632,8 @@ export function generateBirthChart(input: BirthChartInput): BirthChartResult {
     user: {
       name: input.name || 'Seeker',
       dob: input.dob,
-      birthTime: input.birthTime || (input.mode === 'full' ? '12:00' : 'Not provided'),
-      birthPlace: input.birthPlace || 'Standard Horizon',
+      birthTime: input.birthTime || 'Not provided',
+      birthPlace: input.birthPlace || 'Not provided',
     },
     bigThree,
     planets,

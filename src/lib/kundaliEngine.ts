@@ -173,9 +173,13 @@ export function getNakshatraFromName(name: string): NakshatraData {
 }
 
 /**
- * Determine Nakshatra from Date of Birth & optional birth time
+ * Moon's position within its nakshatra (0 = just entered, 1 = about to leave),
+ * from the same simplified sidereal Moon progression getNakshatraFromDob uses
+ * (27.321661-day cycle from a Jan 1, 2000 epoch). Used to work out the
+ * unexpired balance of the birth Vimshottari dasha, which starts from the
+ * Moon's nakshatra.
  */
-export function getNakshatraFromDob(dob: string, birthTime?: string): NakshatraData {
+export function getMoonNakshatraProgress(dob: string, birthTime?: string): { nakshatra: NakshatraData; fractionTraversed: number } {
   const [yearStr, monthStr, dayStr] = dob.split('-');
   const y = parseInt(yearStr, 10);
   const m = parseInt(monthStr, 10);
@@ -200,8 +204,16 @@ export function getNakshatraFromDob(dob: string, birthTime?: string): NakshatraD
   const cycles = (diffDays / 27.321661) % 1;
   const normalized = cycles < 0 ? cycles + 1 : cycles;
 
-  const nakshatraIndex = Math.floor(normalized * 27) % 27;
-  return NAKSHATRAS[nakshatraIndex];
+  const position = normalized * 27;
+  const nakshatraIndex = Math.floor(position) % 27;
+  return { nakshatra: NAKSHATRAS[nakshatraIndex], fractionTraversed: position - Math.floor(position) };
+}
+
+/**
+ * Determine Nakshatra from Date of Birth & optional birth time
+ */
+export function getNakshatraFromDob(dob: string, birthTime?: string): NakshatraData {
+  return getMoonNakshatraProgress(dob, birthTime).nakshatra;
 }
 
 /**

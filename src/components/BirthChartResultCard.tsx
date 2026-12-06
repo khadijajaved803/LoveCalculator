@@ -24,7 +24,10 @@ interface Props {
 
 export const BirthChartResultCard: React.FC<Props> = ({ result, onNavigate }) => {
   const [activeTab, setActiveTab] = useState<'overview' | 'planets' | 'houses' | 'divisions'>('overview');
-  const isTimeProvided = result.mode === 'full';
+  // A time counts as provided only when the engine actually fixed a rising
+  // sign from it. Using the mode alone would show houses for a full-mode
+  // result where the time was left blank, which is not a real calculation.
+  const isTimeProvided = result.bigThree.rising.isAvailable;
 
   return (
     <div className="space-y-8 animate-fade-in">
@@ -105,12 +108,12 @@ export const BirthChartResultCard: React.FC<Props> = ({ result, onNavigate }) =>
               )}
             </div>
             <div className="text-xl sm:text-2xl font-black text-slate-900 font-display">
-              {result.bigThree.rising.sign}
+              {result.bigThree.rising.isAvailable ? result.bigThree.rising.sign : 'Not available'}
             </div>
             <div className="text-xs font-semibold text-rose-700 mt-0.5">
               {result.bigThree.rising.isAvailable
                 ? `Ruler: ${result.bigThree.rising.lord} • House 1`
-                : 'Approximate Mode'}
+                : 'Needs birth time'}
             </div>
             <p className="text-xs text-slate-600 mt-3 leading-relaxed">
               {result.bigThree.rising.interpretation}
@@ -318,6 +321,7 @@ export const BirthChartResultCard: React.FC<Props> = ({ result, onNavigate }) =>
 
           {/* TAB 3: 12 Houses Chart Table */}
           {activeTab === 'houses' && (
+            isTimeProvided ? (
             <div className="overflow-x-auto">
               <table className="w-full text-xs sm:text-sm text-left">
                 <thead className="bg-slate-50 text-slate-800 font-bold border-b border-slate-200">
@@ -356,7 +360,12 @@ export const BirthChartResultCard: React.FC<Props> = ({ result, onNavigate }) =>
                 </tbody>
               </table>
             </div>
-          )}
+          ) : (
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The twelve houses need a birth time. Without a time, the rising sign cannot be fixed, so the houses cannot be built. Add your birth time to see the houses and which planets sit in each one.
+            </p>
+          )
+        )}
 
           {/* TAB 4: Divisional Charts D1 to D60 */}
           {activeTab === 'divisions' && (

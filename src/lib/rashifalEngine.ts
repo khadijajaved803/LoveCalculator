@@ -32,7 +32,7 @@ const LOVE_REFLECTIONS = [
   'Express what you feel plainly and with sincerity; your honesty will dissolve lingering doubts.',
   'A calm, affectionate conversation over tea or coffee brings unexpected closeness.',
   'Patience is your strongest romantic ally today. Give your partner room to share their thoughts.',
-  'A thoughtful small gesture — a kind text or small compliment — resonates much deeper than grand displays.',
+  'A thoughtful small gesture, a kind text or small compliment, resonates much deeper than grand displays.',
   'Vulnerability turns into mutual strength. Open up about what you have been keeping to yourself.',
   'Shared humor and lighthearted banter rekindle vibrant chemistry today.',
   'Emotional balance is key: listen with curiosity instead of rushing to formulate answers.',
@@ -60,6 +60,23 @@ const GENERAL_REFLECTIONS = [
 
 const COLORS = ['Crimson Red', 'Golden Amber', 'Emerald Green', 'Royal Blue', 'Rose Pink', 'Deep Violet', 'Warm Coral', 'Sky Blue', 'Saffron Yellow', 'Turquoise'];
 const MOODS = ['Radiant & Confident', 'Peaceful & Reflective', 'Passionate & Dynamic', 'Harmonious & Joyful', 'Grounded & Patient', 'Playful & Witty'];
+
+/**
+ * Traditional planetary lucky number and colour, per the article's
+ * lucky-number table. A sign inherits the number and colour of its ruling
+ * planet, so two signs that share a ruler share a number.
+ * (Sun 1, Moon 2, Jupiter 3, Mercury 5, Venus 6, Saturn 8, Mars 9.)
+ * Rahu (4) and Ketu (7) rule no sign, so they never appear here.
+ */
+const PLANET_LUCK: Record<string, { number: number; color: string }> = {
+  Sun: { number: 1, color: 'Orange, gold' },
+  Moon: { number: 2, color: 'White, silver' },
+  Mars: { number: 9, color: 'Red' },
+  Mercury: { number: 5, color: 'Green' },
+  Jupiter: { number: 3, color: 'Yellow' },
+  Venus: { number: 6, color: 'White, pink' },
+  Saturn: { number: 8, color: 'Blue, black' },
+};
 
 /**
  * Get formatted current date in 'Month Day, Year'
@@ -96,8 +113,17 @@ export function getDailyPredictionForSign(sign: ZodiacSignDetails): DailySignPre
 
   const loveIndex = (combinedSeed + signIndex) % LOVE_REFLECTIONS.length;
   const generalIndex = (combinedSeed + signIndex * 3) % GENERAL_REFLECTIONS.length;
-  const luckyNumber = (combinedSeed % 9) + 1; // 1 to 9
-  const luckyColor = COLORS[(combinedSeed + signIndex) % COLORS.length];
+  // Lucky number and colour come from the sign's ruling planet (the
+  // traditional planetary numbers), not from the daily seed, so they match
+  // the article's lucky-number table. The primary ruler is the first planet
+  // listed (e.g. Mars for Scorpio, whose engine value is 'Mars & Pluto').
+  const primaryRuler = sign.rulingPlanet.split(' & ')[0];
+  const planetLuck = PLANET_LUCK[primaryRuler] ?? {
+    number: (combinedSeed % 9) + 1,
+    color: COLORS[(combinedSeed + signIndex) % COLORS.length],
+  };
+  const luckyNumber = planetLuck.number;
+  const luckyColor = planetLuck.color;
   const mood = MOODS[(combinedSeed + signIndex * 2) % MOODS.length];
   const compIndex = (signIndex + 4) % ALL_ZODIAC_SIGNS.length;
   const compatibilityWith = ALL_ZODIAC_SIGNS[compIndex].name;

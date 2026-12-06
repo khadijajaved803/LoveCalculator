@@ -296,6 +296,32 @@ export const KundaliResultCard: React.FC<KundaliResultCardProps> = ({
                 </p>
               </div>
             </div>
+
+            {/* Bhakoot Dosha Flag */}
+            <div
+              className={`p-3 rounded-xl border flex items-start gap-2.5 ${
+                result.doshas.bhakoot.hasDosha
+                  ? 'bg-rose-50/80 border-rose-200 text-rose-900'
+                  : 'bg-emerald-50/80 border-emerald-200 text-emerald-900'
+              }`}
+            >
+              {result.doshas.bhakoot.hasDosha ? (
+                <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              ) : (
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              )}
+              <div>
+                <div className="font-bold flex items-center gap-1">
+                  <span>Bhakoot Dosha:</span>
+                  <span className="font-semibold">
+                    {result.doshas.bhakoot.hasDosha ? 'Present (0/7)' : 'Clean (7/7)'}
+                  </span>
+                </div>
+                <p className="text-[11px] leading-snug mt-0.5 opacity-90">
+                  {result.doshas.bhakoot.description}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 

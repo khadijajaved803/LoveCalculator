@@ -134,7 +134,7 @@ export const ZodiacResultCard: React.FC<ZodiacResultCardProps> = ({
               Star: <span className="font-semibold text-slate-700">{result.rashi.nakshatra}</span>
             </div>
             <div className="text-[11px] text-slate-500">
-              {result.rashi.isApproximate ? 'Estimated Midday' : 'Exact via Time'}
+              {result.rashi.isApproximate ? 'Estimated Midday' : 'Refined by Time'}
             </div>
           </div>
 

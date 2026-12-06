@@ -12,7 +12,6 @@ import {
   Calendar,
   Star,
   User,
-  Clock,
   ArrowRight,
   ShieldCheck,
   AlertCircle,
@@ -30,8 +29,6 @@ export const PoruthamTool: React.FC = () => {
   // Mode: DOB
   const [brideDob, setBrideDob] = useState('');
   const [groomDob, setGroomDob] = useState('');
-  const [brideTime, setBrideTime] = useState('');
-  const [groomTime, setGroomTime] = useState('');
 
   // Mode: Star
   const [brideStarId, setBrideStarId] = useState<number>(1);
@@ -224,17 +221,6 @@ export const PoruthamTool: React.FC = () => {
                           className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-hidden text-sm transition-all"
                         />
                       </div>
-                      <div>
-                        <label className="block text-xs font-semibold text-slate-700 mb-1">
-                          Birth Time (Optional)
-                        </label>
-                        <input
-                          type="time"
-                          value={brideTime}
-                          onChange={(e) => setBrideTime(e.target.value)}
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-hidden text-sm transition-all"
-                        />
-                      </div>
                     </>
                   )}
 
@@ -288,17 +274,6 @@ export const PoruthamTool: React.FC = () => {
                           type="date"
                           value={groomDob}
                           onChange={(e) => setGroomDob(e.target.value)}
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-hidden text-sm transition-all"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-semibold text-slate-700 mb-1">
-                          Birth Time (Optional)
-                        </label>
-                        <input
-                          type="time"
-                          value={groomTime}
-                          onChange={(e) => setGroomTime(e.target.value)}
                           className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-hidden text-sm transition-all"
                         />
                       </div>

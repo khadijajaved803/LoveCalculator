@@ -42,6 +42,10 @@ type Strings = {
   venus: string;
   jupiter: string;
   dasha: string;
+  mahadasha: string;
+  antardasha: string;
+  jupiterTransit: string;
+  manglik: string;
   nakshatra: string;
   lagna: string;
   ascendant: string;
@@ -87,6 +91,10 @@ const STRINGS: Record<Lang, Strings> = {
     venus: 'Venus',
     jupiter: 'Jupiter',
     dasha: 'Dasha',
+    mahadasha: 'Mahadasha',
+    antardasha: 'Antardasha',
+    jupiterTransit: 'Jupiter transit',
+    manglik: 'Manglik Dosha',
     nakshatra: 'Nakshatra',
     lagna: 'Lagna basis',
     ascendant: 'Ascendant',
@@ -130,6 +138,10 @@ const STRINGS: Record<Lang, Strings> = {
     venus: 'शुक्र',
     jupiter: 'गुरु',
     dasha: 'दशा',
+    mahadasha: 'महादशा',
+    antardasha: 'अंतर्दशा',
+    jupiterTransit: 'गुरु गोचर',
+    manglik: 'मांगलिक दोष',
     nakshatra: 'नक्षत्र',
     lagna: 'लग्न का आधार',
     ascendant: 'लग्न',
@@ -268,6 +280,33 @@ export const MarriagePredictionTool: React.FC<Props> = () => {
         : t.balancedStrength
     : '';
 
+  const houseOrdinal: Record<number, string> = { 1: '1st', 4: '4th', 7: '7th', 8: '8th', 12: '12th' };
+  const houseOrdinalHi: Record<number, string> = { 1: 'पहले', 4: 'चौथे', 7: 'सातवें', 8: 'आठवें', 12: 'बारहवें' };
+  const manglikText = result
+    ? result.manglik.isManglik
+      ? result.manglik.cancelled
+        ? `Present but cancelled (Mars in the ${houseOrdinal[result.manglik.house]} house, in its own sign or exalted)`
+        : `Present (Mars in the ${houseOrdinal[result.manglik.house]} house)`
+      : 'Not present (Mars is outside the 1st, 4th, 7th, 8th and 12th houses)'
+    : '';
+  const manglikTextHi = result
+    ? result.manglik.isManglik
+      ? result.manglik.cancelled
+        ? `है पर भंग (मंगल ${houseOrdinalHi[result.manglik.house]} भाव में है, पर अपनी राशि या उच्च राशि में है)`
+        : `है (मंगल ${houseOrdinalHi[result.manglik.house]} भाव में है)`
+      : 'नहीं है (मंगल 1, 4, 7, 8 या 12वें भाव में नहीं है)'
+    : '';
+  const jupiterTransitText = result
+    ? result.working.jupiterAspectsSeventh
+      ? `Jupiter in ${result.working.jupiterTransitSign} aspects your 7th house (${result.working.seventhHouseSign}) at age ${result.peakAge}`
+      : `Jupiter in ${result.working.jupiterTransitSign} at age ${result.peakAge}, and it does not aspect the 7th house inside this window`
+    : '';
+  const jupiterTransitTextHi = result
+    ? result.working.jupiterAspectsSeventh
+      ? `गुरु ${result.working.jupiterTransitSign} में है और ${result.peakAge} वर्ष की आयु में सप्तम भाव (${result.working.seventhHouseSign}) को देखता है`
+      : `गुरु ${result.peakAge} वर्ष की आयु में ${result.working.jupiterTransitSign} में है, और इस अवधि में सप्तम भाव को नहीं देखता`
+    : '';
+
   return (
     <div className="w-full">
       {/* ─── Calculating Loader ─── */}
@@ -372,8 +411,17 @@ export const MarriagePredictionTool: React.FC<Props> = () => {
                 </p>
                 <p>
                   <span className="font-semibold">{t.dasha}: </span>
-                  {result.working.dashaAtMarriage} ({t.ages} {result.working.dashaStartAge}–
+                  {result.working.mahadashaAtMarriage} {t.mahadasha} · {result.working.dashaAtMarriage}{' '}
+                  {t.antardasha} ({t.ages} {result.working.dashaStartAge}–
                   {result.working.dashaEndAge})
+                </p>
+                <p>
+                  <span className="font-semibold">{t.jupiterTransit}: </span>
+                  {lang === 'hi' ? jupiterTransitTextHi : jupiterTransitText}
+                </p>
+                <p>
+                  <span className="font-semibold">{t.manglik}: </span>
+                  {lang === 'hi' ? manglikTextHi : manglikText}
                 </p>
                 <p>
                   <span className="font-semibold">{t.nakshatra}: </span>

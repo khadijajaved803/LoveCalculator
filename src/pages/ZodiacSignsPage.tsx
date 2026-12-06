@@ -83,32 +83,27 @@ export const ZodiacSignsPage: React.FC<Props> = ({ onNavigate }) => {
     {
       question: 'What is my zodiac sign?',
       answer:
-        'Enter your date of birth in the tool above. It gives you your sun sign, your moon sign (when you add your birth time) and your rashi.',
+        'Your zodiac sign is the sign the Sun was in on your birth date. Match your birth day and month to the table above. If you were born on a boundary day, check the exact changeover time for your birth year.',
     },
     {
-      question: 'How to know my zodiac sign?',
+      question: 'How do I find my Moon sign?',
       answer:
-        'By your date of birth: the sign the Sun was in on that date is your sun sign. Use the tool above, or look up your birth date in the sign sections. Read our in-depth blog post on love compatibility by date of birth to understand how signs connect emotionally.',
+        'Your Moon sign needs your birth date and birth time, because the Moon changes sign about every 2.5 days. Use a moon sign calculator to work it out from your full birth details.',
     },
     {
-      question: 'What is a moon sign?',
+      question: 'What is the difference between a Sun sign and a rashi?',
       answer:
-        'Your moon sign is the sign the Moon was in when you were born. It describes your feelings and inner life, while your sun sign describes your outer nature. It needs your birth time for an exact answer, because the Moon changes sign every two and a half days.',
+        'Your Sun sign is the Western sign from your birth date. Your rashi, in Vedic astrology, is usually your Moon sign, which needs your birth time. The two can be different signs.',
     },
     {
-      question: 'What is my rashi?',
+      question: 'Do the signs really affect personality?',
       answer:
-        'Your rashi is your Indian moon sign — the sign the Moon was in at your birth, in the Vedic system. Find it with the rashi calculator in the tool above, from your date of birth and time. Rashi by date of birth alone is usually right too, because the Moon stays in one sign for about two and a half days.',
+        'There is no scientific evidence that they do. Tests, including Carlson\'s 1985 Nature study and a 2003 meta-analysis of more than 40 studies, found no link between birth date and personality. Many people still enjoy astrology as a way to think about themselves.',
     },
     {
-      question: 'How do I find my zodiac sign by name?',
+      question: 'What are the 12 signs in order?',
       answer:
-        'From the first letter of your name, in the Indian rashi system: the letter gives your Nakshatra, and the Nakshatra gives your rashi. S name zodiac sign and t name zodiac sign are the signs for names starting with S and T. The name check is less exact than the date-of-birth check, so confirm it with your birth date when you can.',
-    },
-    {
-      question: 'What are the two zodiac signs for November?',
-      answer:
-        'Scorpio until November 21, then Sagittarius from November 22.',
+        'They are listed in order in the table above, starting with Aries and ending with Pisces.',
     },
   ];
 
@@ -132,8 +127,8 @@ export const ZodiacSignsPage: React.FC<Props> = ({ onNavigate }) => {
   return (
     <>
       <SEOHead
-        title="Zodiac Signs | All 12 Signs, Dates & Your Sign"
-        description="All 12 zodiac signs with dates by month — find your zodiac sign, sun sign, moon sign and rashi by date of birth, free."
+        title="Zodiac Signs: All 12 Signs and Dates | Calculate Love"
+        description="Zodiac signs: all 12 signs with dates, Sun sign, Moon sign and rashi, and how to check your sign."
         canonicalPath="/zodiac-signs/"
         schemaJson={schemaJson}
       />
@@ -154,10 +149,10 @@ export const ZodiacSignsPage: React.FC<Props> = ({ onNavigate }) => {
             <span>Discover Your Sun Sign, Moon Sign &amp; Vedic Rashi</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 font-display tracking-tight leading-tight">
-            Zodiac Signs
+            Zodiac Signs: All 12 Signs, Dates, Sun and Moon Signs
           </h1>
           <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Find your zodiac sign free — enter your date of birth in the tool above and get your sun sign, your moon sign and your rashi, with the dates and what they mean.
+            Find your zodiac sign free. Enter your date of birth in the tool above and get your sun sign, your moon sign and your rashi, with the dates and what they mean.
           </p>
         </div>
 
@@ -168,7 +163,7 @@ export const ZodiacSignsPage: React.FC<Props> = ({ onNavigate }) => {
           {/* Copy on the tool card */}
           <div className="text-center mb-6">
             <p className="text-xs sm:text-sm font-semibold text-rose-600 bg-rose-50/80 inline-block px-4 py-1.5 rounded-full border border-rose-100">
-              Find your zodiac sign free — enter your date of birth.
+              Find your zodiac sign free: enter your date of birth.
             </p>
           </div>
 
@@ -337,473 +332,576 @@ export const ZodiacSignsPage: React.FC<Props> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* Guide Content Below Tool */}
-        <article className="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-8">
-          <section>
-            <p className="text-base sm:text-lg leading-relaxed">
-              Twelve slices of sky, one for each stretch of the year — that is the wheel behind everything on this page. If you have ever wondered what is a zodiac sign, the practical answer is in the tool above: put your date of birth in and it reads the wheel for you — the sign the Sun was in that day, the sign the Moon was in, and your rashi in the Indian system, all free and in a few seconds. Below the tool you will find all zodiac signs with their dates, the signs month by month, and the three ways to find your own sign — by birth date, by birth date and time, and by name. If you want the wider picture, our{' '}
-              <a
-                href="/astrology/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/astrology/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                astrology
-              </a>
-{' '}hub walks through the planets and houses behind the signs.
-            </p>
-          </section>
+      {/* Article intro: below the tool, before the sections */}
+      <blockquote className="mb-12 rounded-r-2xl border-l-4 border-rose-500 bg-rose-50/70 px-5 py-4 text-left">
+        <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+          The 12 zodiac signs are the starting point of astrology. Each one covers about a month of the year, and your sign comes from the date you were born. People check their sign to read a horoscope, to compare compatibility, or to find their rashi in Vedic astrology. This guide lists all 12 signs with their dates, symbols, elements and ruling planets, then explains how to find your sign, what the Moon sign and rising sign add, and how the Vedic rashi system differs.
+        </p>
+        <p className="text-sm sm:text-base text-slate-700 leading-relaxed mt-3">
+          The 12 zodiac signs are Aries, Taurus, Gemini, Cancer, Leo, Virgo, Libra, Scorpio, Sagittarius, Capricorn, Aquarius and Pisces. Each sign runs for about a month, and the Sun moves through all 12 in the same order every year.{' '}
+          <a href="#the-12-zodiac-signs" className="text-rose-600 hover:underline font-semibold">
+            See the full table with dates, symbols, elements and rulers
+          </a>
+          .
+        </p>
+      </blockquote>
 
-          <figure className="my-8">
-            <img src={zodiacSignsWheelImage} alt="The twelve zodiac signs arranged in a circular wheel under a night sky" width="1200" height="1200" loading="lazy" className="w-full rounded-2xl object-cover" />
-            <figcaption className="mt-2 text-center text-xs text-slate-500">
-              The twelve signs in a circle — the wheel every reading on this page is drawn from.
-            </figcaption>
-          </figure>
-
-
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              What Is a Zodiac Sign?
-            </h2>
-            <p>
-              Look up at the night sky and the stars seem scattered at random, but astrologers have always divided the band of sky the Sun travels through into twelve equal slices. Each slice is a sign, and the Sun spends about a month in each one as the year turns. The Moon moves much faster, crossing a sign in about two and a half days, which is why your moon sign can differ from your sun sign even though both come from the same wheel. Your rising sign is a third layer again: the sign that was climbing over the eastern horizon at the exact moment you were born, which is why it needs a birth time and a birth place. In India the same Moon sign is called your rashi, and the rashi chart is the Indian form of the wheel — the same twelve signs, read through the Vedic system. Drawn out, that wheel is a zodiac chart — twelve slices in a circle, with the dates marked on it.
-            </p>
-            <p className="mt-3">
-              People often ask what the signs are for, and the honest answer is that they are a language for talking about temperament — not a verdict. A fire sign tends to act first and think later; an earth sign tends to want something solid before moving; air signs talk things through; water signs feel their way in. The twelve split into four types of zodiac signs by element — fire, earth, air and water — and the element is the quickest clue to a sign&apos;s temperament. None of that is a prediction about your day, and no sign is better than another. The tool above keeps it practical: it tells you which sign belongs to your birth date, and the sections below show what each sign is traditionally read as, so you can decide for yourself how much weight to give it. Outside the US you will more often hear the twelve called star signs — the name most newspapers use — and the word is sometimes written as one word, sunsigns.
-            </p>
-            <p className="mt-3">
-              Your sign has three layers, and this page covers all three: the sun sign from your date of birth, the moon sign from the Moon&apos;s position, and the rising sign from the exact birth time and place. The tool above finds all three, and the sections below walk through each one — the moon sign in its own section, the rising sign beside the sun sign, and the rashi in the Indian section. For the wider story behind the wheel, our{' '}
-              <a
-                href="/astrology/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/astrology/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                astrology
-              </a>
-{' '}hub explains the planets and houses that sit behind the signs.
-            </p>
-          </section>
-
-          {/* The 12 Zodiac Signs Section */}
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-6">
-              The 12 Zodiac Signs
-            </h2>
-            <p className="mb-6">
-              Here is the full list of zodiac signs — the zodiac signs in order from Aries to Pisces — with the zodiac signs in english and the zodiac signs and names together on each card. The zodiac names run from Aries to Pisces, and the zodiac list below runs the same way — a birth signs list with the dates on every card. The zodiac star signs are listed below in the same order. Each card gives the birth signs dates, the birth month and the horoscope dates for its sign. Can you name all the zodiac signs? The twelve, in order, are Aries, Taurus, Gemini, Cancer, Leo, Virgo, Libra, Scorpio, Sagittarius, Capricorn, Aquarius and Pisces — and the zodiac birth dates are on the cards, so you can find your sign however you search for it. The zodiac signs dates here are the ones the tool above uses to place a birthday, and the dates on the cards are the sun sign dates, the dates the Sun is in each sign. All 12 zodiac signs are below.
-            </p>
-
-            <div className="space-y-6">
-              {/* 1. Aries */}
-              <div id="aries" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-                  <span className="text-2xl">♈</span>
-                  <span>1. Aries — March 21 to April 19</span>
-                </h3>
-                <p>
-                  Aries is the 1st zodiac sign of the wheel, and it opens the year with a rush: bold, direct and quick to start things, ruled by Mars. The aries dates run March 21 to April 19, so the aries birth month is mostly April — the last ten days of March belong to Aries too, which is why the aries birthday month is March and April together. The aries date range is March 21–April 19, and your daily reading uses the aries horoscope dates to decide which sign&apos;s forecast to show you. If you are checking aries birth dates for a birthday card or a gift, the tool above settles it in seconds: born on April 18, your sign is Aries; born on April 21, it is Taurus.
-                </p>
-              </div>
-
-              {/* 2. Taurus */}
-              <div id="taurus" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-                  <span className="text-2xl">♉</span>
-                  <span>2. Taurus — April 20 to May 20</span>
-                </h3>
-                <p>
-                  Taurus is the steady one of the wheel: patient, practical and fond of comfort, ruled by Venus. The taurus dates run April 20 to May 20, and the taurus birth month is May for most of the sign, with the last ten days of April in Taurus too. The taurus birth dates run April 20 to May 20, and the taurus zodiac dates and the taurus sign dates mark the same window — so April 23 is Taurus and so is May 12. The taurus date range covers both, and the taurus sun sign dates are what the tool above uses to place a May birthday.
-                </p>
-              </div>
-
-              {/* 3. Gemini */}
-              <div id="gemini" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-                  <span className="text-2xl">♊</span>
-                  <span>3. Gemini — May 21 to June 20</span>
-                </h3>
-                <p>
-                  Gemini is the quick one: curious, talkative and good with words, ruled by Mercury. The gemini dates run May 21 to June 20, so the gemini birth month is June for most of the sign, with the last ten days of May in Gemini too. The gemini birth dates run May 21 to June 20, and the gemini zodiac dates mark the same window. The gemini date range straddles the two months — a May 31 birthday and a June 1 birthday share the same sign.
-                </p>
-              </div>
-
-              {/* 4. Cancer */}
-              <div id="cancer" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-                  <span className="text-2xl">♋</span>
-                  <span>4. Cancer — June 21 to July 22</span>
-                </h3>
-                <p>
-                  Cancer is the home sign: caring, protective and close to family, ruled by the Moon. The cancer zodiac dates run June 21 to July 22, and the cancer zodiac sign dates and the cancer sign dates mark the same window. The cancer birth month is July for most of the sign, with the last ten days of June in Cancer too. July 12 is Cancer, and the cancer zodiac sign personality — warm at home, guarded with strangers — is the part people usually recognise first. Your daily reading follows the cancer horoscope dates, June 21 to July 22, and the cancer sun sign dates are the same June-to-July window. The cancer birthday month is June and July together.
-                </p>
-              </div>
-
-              {/* 5. Leo */}
-              <div id="leo" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-                  <span className="text-2xl">♌</span>
-                  <span>5. Leo — July 23 to August 22</span>
-                </h3>
-                <p>
-                  Leo likes the spotlight: warm, proud and generous, ruled by the Sun itself. The leo horoscope dates run July 23 to August 22, and the leo birth month is August for most of the sign, with the last nine days of July in Leo too. The leo birth dates run July 23 to August 22, and the leo zodiac dates mark the same window — so August 21 is Leo and so is August 12. The leo date range covers both, and the leo sun sign dates are what the tool uses to place a late-July birthday. The leo zodiac sign dates are July 23 to August 22.
-                </p>
-              </div>
-
-              {/* 6. Virgo */}
-              <div id="virgo" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-                  <span className="text-2xl">♍</span>
-                  <span>6. Virgo — August 23 to September 22</span>
-                </h3>
-                <p>
-                  Virgo is the careful one: practical, precise and good with detail, ruled by Mercury. The virgo birth dates run August 23 to September 22, and the virgo zodiac sign dates mark the same window on any calendar. September 12 is Virgo, and so are September 20 and 21 — the sign holds right up to the autumn equinox.
-                </p>
-              </div>
-
-              {/* 7. Libra */}
-              <div id="libra" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-                  <span className="text-2xl">♎</span>
-                  <span>7. Libra — September 23 to October 22</span>
-                </h3>
-                <p>
-                  Libra is the peacemaker: fair, social and fond of balance, ruled by Venus. The libra dates run September 23 to October 22, so the libra birth month is October for most of the sign, with the last week of September in Libra too. The libra birth dates run September 23 to October 22, and the libra zodiac dates mark the same window. The libra zodiac sign dates are September 23 to October 22, and your daily reading follows the libra horoscope dates. September 24 is Libra, and so are October 12 and October 19 — the libra date range covers all three, and a libra birthday is any date inside it. The libra birthday month is September and October together.
-                </p>
-              </div>
-
-              {/* 8. Scorpio */}
-              <div id="scorpio" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-                  <span className="text-2xl">♏</span>
-                  <span>8. Scorpio — October 23 to November 21</span>
-                </h3>
-                <p>
-                  Scorpio is the intense one: private, determined and hard to read, ruled by Mars and Pluto. The scorpio birth dates run October 23 to November 21, and the scorpio sign dates mark the same window. The scorpio birth month is November for most of the sign, with the last nine days of October in Scorpio too. November 19 is Scorpio, and the scorpio date range is the one to check if a birthday falls near the edges. Your daily reading follows the scorpio horoscope dates, and the scorpio sun sign dates are October 23 to November 21. The scorpio zodiac sign dates are the same October-to-November window.
-                </p>
-              </div>
-
-              {/* 9. Sagittarius */}
-              <div id="sagittarius" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-                  <span className="text-2xl">♐</span>
-                  <span>9. Sagittarius — November 22 to December 21</span>
-                </h3>
-                <p>
-                  Sagittarius is the traveller: open, honest and fond of new ideas, ruled by Jupiter. The sagittarius dates run November 22 to December 21, and the sagittarius birth month is December for most of the sign, with the last nine days of November in Sagittarius too. The sagittarius birth dates run November 22 to December 21, and the sagittarius date range crosses into winter — a late-November birthday and an early-December one share the same sign.
-                </p>
-              </div>
-
-              {/* 10. Capricorn */}
-              <div id="capricorn" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-                  <span className="text-2xl">♑</span>
-                  <span>10. Capricorn — December 22 to January 19</span>
-                </h3>
-                <p>
-                  Capricorn is the long-game sign: patient, ambitious and steady, ruled by Saturn. Capricorn is the 10th zodiac sign of the wheel, and the capricorn date range runs December 22 to January 19 — across the new year, which catches people out. The capricorn birth month is January for most of the sign, with the last ten days of December in Capricorn too.
-                </p>
-              </div>
-
-              {/* 11. Aquarius */}
-              <div id="aquarius" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-                  <span className="text-2xl">♒</span>
-                  <span>11. Aquarius — January 20 to February 18</span>
-                </h3>
-                <p>
-                  Aquarius is the original: independent, inventive and fond of new ideas, ruled by Saturn and Uranus. The aquarius dates run January 20 to February 18, and the aquarius birth month is February for most of the sign, with the last twelve days of January in Aquarius too. The aquarius sun sign dates run January 20 to February 18, and the aquarius zodiac sign dates mark the same window. The aquarius birth dates fall in the same January-to-February window.
-                </p>
-              </div>
-
-              {/* 12. Pisces */}
-              <div id="pisces" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-                  <span className="text-2xl">♓</span>
-                  <span>12. Pisces — February 19 to March 20</span>
-                </h3>
-                <p>
-                  Pisces is the dreamer: kind, imaginative and quick to feel what others feel, ruled by Neptune and Jupiter. The pisces dates run February 19 to March 20, and the pisces birth month is March for most of the sign, with the last ten days of February in Pisces too. The pisces birth dates run February 19 to March 20, and the pisces zodiac dates mark the same window. March 12 is Pisces. Your daily reading follows the pisces horoscope dates, and the pisces date range ends the wheel — Pisces is the last sign before Aries begins again.
-                </p>
-              </div>
+      {/* Article sections */}
+      <div className="mt-12 space-y-12">
+        {/* Section 1: What is a zodiac sign */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+              <Sun className="w-3.5 h-3.5 text-rose-600" />
+              <span>The Basics</span>
             </div>
-          </section>
-
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Zodiac Signs by Month
+            <h2 id="what-is-a-zodiac-sign" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              What is a zodiac sign
             </h2>
-            <p>
-              Every month holds two signs, because each sign straddles two months. The zodiac and months list below covers January to December: read it by your birth month, and let the exact day decide which of the two signs is yours — the changeover usually falls around the 19th to the 23rd. The zodiac signs according to months below use the same sun sign dates as the cards above, just arranged by month instead of by sign, and the zodiac signs months and dates are listed together so you can check a birthday in one glance. The zodiac signs dates by month are in the list below. The zodiac signs for each month are in the list below, and the zodiac signs for every month are always two — two zodiac signs per month, every month. The zodiac signs and their months are laid out with the zodiac signs and dates on each line. The star signs and months follow the same split, two signs to a month. If you want the month wise zodiac sign for a birthday, find the month below and check which side of the changeover the day falls on — a zodiac sign according to birth month alone is only a rough guess, because two signs share every month. The zodiac signs by birth month are the quickest way to check a birthday, and birth months and zodiac signs go together the same way all year: the month narrows it to two, the day picks one.
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              What is a zodiac sign? It is one of 12 equal divisions of the sky, each 30 degrees wide, through which the Sun, Moon and planets appear to move. The belt of sky is called the zodiac, from the Greek zodiakos kyklos, meaning circle of animals. Your Sun sign is the division the Sun was in on the day you were born.
             </p>
-
-            <ul className="list-disc pl-5 space-y-2.5 mt-4">
-              <li>
-                <strong>January:</strong> Capricorn until January 19, then Aquarius from January 20. A january born zodiac sign is Capricorn before the 20th and Aquarius after it, and the january sun sign follows the same split. The january month zodiac sign is Capricorn for most of the month, and a jan born zodiac sign is Capricorn or Aquarius depending on the day.
-              </li>
-              <li>
-                <strong>February:</strong> Aquarius until February 18, then Pisces from February 19. A february month zodiac sign is Aquarius before the 19th and Pisces after it, and the february star sign and february sun sign follow the same split. A feb born zodiac sign is Aquarius or Pisces depending on the day, and a feb star sign is Aquarius before the 19th and Pisces after it.
-              </li>
-              <li>
-                <strong>March:</strong> Pisces until March 20, then Aries from March 21. A march born zodiac sign is Pisces before the 21st and Aries after it, and the march month zodiac sign follows the same split. March 12 is Pisces, and a march born zodiac is Pisces or Aries depending on the day.
-              </li>
-              <li>
-                <strong>April:</strong> Aries until April 19, then Taurus from April 20. The april 18 zodiac sign is Aries, the april 21 zodiac sign is Taurus, and the april 23 zodiac sign is Taurus — the changeover sits right in the middle of the month.
-              </li>
-              <li>
-                <strong>May:</strong> Taurus until May 20, then Gemini from May 21. A may month zodiac sign is Taurus before the 21st and Gemini after it, and a may born zodiac sign is Taurus or Gemini depending on the day. The may zodiac split is Taurus then Gemini, and the may 12 zodiac sign is Taurus.
-              </li>
-              <li>
-                <strong>June:</strong> Gemini until June 20, then Cancer from June 21. A june zodiac sign is Gemini before the 21st and Cancer after it, and a june born zodiac sign is Gemini or Cancer depending on the day. The june sun sign and the june month zodiac sign follow the same split, and the june zodiac split is Gemini then Cancer.
-              </li>
-              <li>
-                <strong>July:</strong> Cancer until July 22, then Leo from July 23. A july sun sign is Cancer before the 23rd and Leo after it, and a july zodiac sign and a july born zodiac sign follow the same split. The july 12 zodiac is Cancer — the 12 july star sign and the july month zodiac sign are Cancer for most of July — and the 19th july zodiac sign is Cancer too. The july zodiac split is Cancer then Leo.
-              </li>
-              <li>
-                <strong>August:</strong> Leo until August 22, then Virgo from August 23. An august zodiac sign is Leo before the 23rd and Virgo after it, and an august born zodiac sign is Leo or Virgo depending on the day. The august sun sign is Leo for most of the month, and the august star sign and august month zodiac sign follow the same split. The august 21 zodiac sign is Leo, the august 12 zodiac sign is Leo, and the 18 august zodiac sign is Leo too.
-              </li>
-              <li>
-                <strong>September:</strong> Virgo until September 22, then Libra from September 23. A september zodiac sign is Virgo before the 23rd and Libra after it, and a september born zodiac sign is Virgo or Libra depending on the day. The september sun sign, the september star sign and the september month zodiac sign follow the same split. September 12 is Virgo — the september 12 zodiac sign, the 12 sep zodiac sign and the 12 sep zodiac all point to Virgo — and the sept 20 zodiac sign is Virgo, while the september 21 zodiac sign is Virgo and September 24 is Libra. A september born zodiac is Virgo or Libra depending on the day, and the september birthday zodiac is Virgo or Libra depending on the day.
-              </li>
-              <li>
-                <strong>October:</strong> Libra until October 22, then Scorpio from October 23. An october zodiac sign is Libra before the 23rd and Scorpio after it, and an october born zodiac sign is Libra or Scorpio depending on the day. The october sun sign and the oct sun sign follow the same split, and the october month zodiac sign, the october star sign and the october zodiac follow it too. October 12 is Libra — the october 12 zodiac, the october 12 zodiac sign and the 12 october zodiac sign are all Libra — and the october 19 zodiac sign is Libra too. The october birthday zodiac sign is Libra or Scorpio depending on the day.
-              </li>
-              <li>
-                <strong>November:</strong> Scorpio until November 21, then Sagittarius from November 22. A november zodiac sign is Scorpio before the 22nd and Sagittarius after it, and a november born zodiac sign is Scorpio or Sagittarius depending on the day. The november sun sign, the november star sign and the november month zodiac sign follow the same split. November 19 is Scorpio — the november 19 zodiac sign and the 19 november zodiac both point to Scorpio. The november zodiac split is Scorpio then Sagittarius, and what are the two zodiac signs for november? Scorpio and Sagittarius.
-              </li>
-              <li>
-                <strong>December:</strong> Sagittarius until December 21, then Capricorn from December 22. A december zodiac sign is Sagittarius before the 22nd and Capricorn after it, and a december born zodiac sign is Sagittarius or Capricorn depending on the day. The december star sign, the december month zodiac sign and the december zodiac follow the same split, and a december born zodiac is Sagittarius or Capricorn depending on the day.
-              </li>
-            </ul>
-
-            <p className="mt-4">
-              A single date is all it takes: the july 12 zodiac is Cancer, the september 24 zodiac sign is Libra, the april 23 zodiac sign is Taurus, the march 12 zodiac sign is Pisces, the august 21 zodiac sign is Leo and the october 19 zodiac sign is Libra. The tool above answers any other date the same way, in seconds.
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Zodiac signs are not the constellations themselves. The signs were fixed about 2,000 years ago, and precession has since moved the constellations about 24 degrees eastward, so the Sun is now in a different constellation than the sign dates suggest. Astrologers still use the signs as a seasonal system, not as a map of the stars.
             </p>
-            <p className="mt-3">
-              The dates above are the sun sign dates — the dates each sun sign covers — and the sun signs and dates are listed the same way in the cards above. Printed as a calendar, they make a zodiac calendar you can check a birthday against at a glance, and the sun sign calendar on this page is the quick-jump grid at the top. All zodiac signs dates are in the sign sections above, and the zodiac signs dates of birth are read from your own birth date in the tool. The sunsign months run January to December, two signs to a month.
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Most people mean their Sun sign when they say their sign. The Sun sign comes from the birth date alone, so it is the only sign you can find without a birth time. The Moon sign and the rising sign need more detail, and they are covered below. In everyday speech, the signs are also called star signs.
             </p>
-          </section>
+          </div>
+        </section>
 
-          <figure className="my-8">
-            <img src={zodiacSignsConstellationsImage} alt="Zodiac constellations over a calm landscape at dusk" width="1200" height="800" loading="lazy" className="w-full rounded-2xl object-cover" />
+        {/* Section 2: The 12 signs and their dates */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+              <Calendar className="w-3.5 h-3.5 text-rose-600" />
+              <span>All 12 Signs</span>
+            </div>
+            <h2 id="the-12-zodiac-signs" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              The 12 zodiac signs and their dates
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              All 12 zodiac signs run in the same order every year, starting with Aries at the March equinox. The table below gives each sign with its usual dates, symbol, element, modality and traditional ruler. The dates are approximate, because the Sun changes sign at a precise moment that moves by a day or two from year to year.
+            </p>
+          </div>
+          <figure className="my-2">
+            <img src={zodiacSignsWheelImage} alt="The twelve signs arranged in a circular wheel under a night sky" width="1200" height="1200" loading="lazy" className="w-full rounded-2xl object-cover" />
             <figcaption className="mt-2 text-center text-xs text-slate-500">
-              The constellations above a quiet landscape at dusk — the same sky the signs are read from.
+              The twelve signs in a circle, the wheel every reading on this page is drawn from.
             </figcaption>
           </figure>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-3xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">All 12 signs with dates, symbols, elements, modalities and rulers</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Sign</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Dates</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Symbol</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Element</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Modality</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Ruler</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Aries</td>
+                  <td className="px-4 py-2 text-slate-700">Mar 21 - Apr 19</td>
+                  <td className="px-4 py-2 text-slate-700">Ram</td>
+                  <td className="px-4 py-2 text-slate-700">Fire</td>
+                  <td className="px-4 py-2 text-slate-700">Cardinal</td>
+                  <td className="px-4 py-2 text-slate-700">Mars</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Taurus</td>
+                  <td className="px-4 py-2 text-slate-700">Apr 20 - May 20</td>
+                  <td className="px-4 py-2 text-slate-700">Bull</td>
+                  <td className="px-4 py-2 text-slate-700">Earth</td>
+                  <td className="px-4 py-2 text-slate-700">Fixed</td>
+                  <td className="px-4 py-2 text-slate-700">Venus</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Gemini</td>
+                  <td className="px-4 py-2 text-slate-700">May 21 - Jun 20</td>
+                  <td className="px-4 py-2 text-slate-700">Twins</td>
+                  <td className="px-4 py-2 text-slate-700">Air</td>
+                  <td className="px-4 py-2 text-slate-700">Mutable</td>
+                  <td className="px-4 py-2 text-slate-700">Mercury</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Cancer</td>
+                  <td className="px-4 py-2 text-slate-700">Jun 21 - Jul 22</td>
+                  <td className="px-4 py-2 text-slate-700">Crab</td>
+                  <td className="px-4 py-2 text-slate-700">Water</td>
+                  <td className="px-4 py-2 text-slate-700">Cardinal</td>
+                  <td className="px-4 py-2 text-slate-700">Moon</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Leo</td>
+                  <td className="px-4 py-2 text-slate-700">Jul 23 - Aug 22</td>
+                  <td className="px-4 py-2 text-slate-700">Lion</td>
+                  <td className="px-4 py-2 text-slate-700">Fire</td>
+                  <td className="px-4 py-2 text-slate-700">Fixed</td>
+                  <td className="px-4 py-2 text-slate-700">Sun</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Virgo</td>
+                  <td className="px-4 py-2 text-slate-700">Aug 23 - Sep 22</td>
+                  <td className="px-4 py-2 text-slate-700">Maiden</td>
+                  <td className="px-4 py-2 text-slate-700">Earth</td>
+                  <td className="px-4 py-2 text-slate-700">Mutable</td>
+                  <td className="px-4 py-2 text-slate-700">Mercury</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Libra</td>
+                  <td className="px-4 py-2 text-slate-700">Sep 23 - Oct 22</td>
+                  <td className="px-4 py-2 text-slate-700">Scales</td>
+                  <td className="px-4 py-2 text-slate-700">Air</td>
+                  <td className="px-4 py-2 text-slate-700">Cardinal</td>
+                  <td className="px-4 py-2 text-slate-700">Venus</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Scorpio</td>
+                  <td className="px-4 py-2 text-slate-700">Oct 23 - Nov 21</td>
+                  <td className="px-4 py-2 text-slate-700">Scorpion</td>
+                  <td className="px-4 py-2 text-slate-700">Water</td>
+                  <td className="px-4 py-2 text-slate-700">Fixed</td>
+                  <td className="px-4 py-2 text-slate-700">Mars</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Sagittarius</td>
+                  <td className="px-4 py-2 text-slate-700">Nov 22 - Dec 21</td>
+                  <td className="px-4 py-2 text-slate-700">Archer</td>
+                  <td className="px-4 py-2 text-slate-700">Fire</td>
+                  <td className="px-4 py-2 text-slate-700">Mutable</td>
+                  <td className="px-4 py-2 text-slate-700">Jupiter</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Capricorn</td>
+                  <td className="px-4 py-2 text-slate-700">Dec 22 - Jan 19</td>
+                  <td className="px-4 py-2 text-slate-700">Goat</td>
+                  <td className="px-4 py-2 text-slate-700">Earth</td>
+                  <td className="px-4 py-2 text-slate-700">Cardinal</td>
+                  <td className="px-4 py-2 text-slate-700">Saturn</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Aquarius</td>
+                  <td className="px-4 py-2 text-slate-700">Jan 20 - Feb 18</td>
+                  <td className="px-4 py-2 text-slate-700">Water Bearer</td>
+                  <td className="px-4 py-2 text-slate-700">Air</td>
+                  <td className="px-4 py-2 text-slate-700">Fixed</td>
+                  <td className="px-4 py-2 text-slate-700">Saturn</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Pisces</td>
+                  <td className="px-4 py-2 text-slate-700">Feb 19 - Mar 20</td>
+                  <td className="px-4 py-2 text-slate-700">Fish</td>
+                  <td className="px-4 py-2 text-slate-700">Water</td>
+                  <td className="px-4 py-2 text-slate-700">Mutable</td>
+                  <td className="px-4 py-2 text-slate-700">Jupiter</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="space-y-6">
+            {/* 1. Aries */}
+            <div id="aries" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span className="text-2xl">♈</span>
+                <span>Aries (March 21 - April 19)</span>
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Aries is the first sign, a fire sign ruled by Mars. People born under it are described in astrology as bold, direct and quick to act.
+              </p>
+            </div>
 
+            {/* 2. Taurus */}
+            <div id="taurus" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span className="text-2xl">♉</span>
+                <span>Taurus (April 20 - May 20)</span>
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Taurus is an earth sign ruled by Venus. It is described as steady, patient and fond of comfort and routine.
+              </p>
+            </div>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              How to Find Your Zodiac Sign
+            {/* 3. Gemini */}
+            <div id="gemini" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span className="text-2xl">♊</span>
+                <span>Gemini (May 21 - June 20)</span>
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Gemini is an air sign ruled by Mercury. It is described as curious, quick-witted and fond of talk and variety.
+              </p>
+            </div>
+
+            {/* 4. Cancer */}
+            <div id="cancer" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span className="text-2xl">♋</span>
+                <span>Cancer (June 21 - July 22)</span>
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Cancer is a water sign ruled by the Moon. It is described as sensitive, protective and tied to home and family.
+              </p>
+            </div>
+
+            {/* 5. Leo */}
+            <div id="leo" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span className="text-2xl">♌</span>
+                <span>Leo (July 23 - August 22)</span>
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Leo is a fire sign ruled by the Sun. It is described as warm, generous and fond of attention and praise.
+              </p>
+            </div>
+
+            {/* 6. Virgo */}
+            <div id="virgo" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span className="text-2xl">♍</span>
+                <span>Virgo (August 23 - September 22)</span>
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Virgo is an earth sign ruled by Mercury. It is described as careful, analytical and fond of order and detail.
+              </p>
+            </div>
+
+            {/* 7. Libra */}
+            <div id="libra" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span className="text-2xl">♎</span>
+                <span>Libra (September 23 - October 22)</span>
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Libra is an air sign ruled by Venus. It is described as fair-minded, sociable and fond of balance and harmony.
+              </p>
+            </div>
+
+            {/* 8. Scorpio */}
+            <div id="scorpio" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span className="text-2xl">♏</span>
+                <span>Scorpio (October 23 - November 21)</span>
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Scorpio is a water sign ruled by Mars in traditional astrology, with Pluto as the modern ruler. It is described as intense, private and determined.
+              </p>
+            </div>
+
+            {/* 9. Sagittarius */}
+            <div id="sagittarius" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span className="text-2xl">♐</span>
+                <span>Sagittarius (November 22 - December 21)</span>
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Sagittarius is a fire sign ruled by Jupiter. It is described as open, restless and fond of travel and new ideas.
+              </p>
+            </div>
+
+            {/* 10. Capricorn */}
+            <div id="capricorn" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span className="text-2xl">♑</span>
+                <span>Capricorn (December 22 - January 19)</span>
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Capricorn is an earth sign ruled by Saturn. It is described as steady, ambitious and fond of structure and long-term plans.
+              </p>
+            </div>
+
+            {/* 11. Aquarius */}
+            <div id="aquarius" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span className="text-2xl">♒</span>
+                <span>Aquarius (January 20 - February 18)</span>
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Aquarius is an air sign ruled by Saturn in traditional astrology, with Uranus as the modern ruler. It is described as independent, original and fond of ideas and groups.
+              </p>
+            </div>
+
+            {/* 12. Pisces */}
+            <div id="pisces" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <span className="text-2xl">♓</span>
+                <span>Pisces (February 19 - March 20)</span>
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Pisces is a water sign ruled by Jupiter in traditional astrology, with Neptune as the modern ruler. It is described as imaginative, kind and fond of dreams and feeling.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 3: How to know your zodiac sign */}
+        <section className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-lg space-y-6">
+          <div className="max-w-3xl">
+            <span className="text-xs uppercase tracking-widest text-indigo-300 font-semibold block mb-2">
+              Step by Step
+            </span>
+            <h2 id="how-to-know-your-zodiac-sign" className="text-xl sm:text-2xl md:text-3xl font-extrabold font-display">
+              How to know your zodiac sign
             </h2>
-            <p>
-              Start with your date of birth — that is all the tool above needs. Pick the By Date of Birth tab, enter the day you were born, and it gives you your sun sign straight away. That is how to find your zodiac sign in under a minute, and how to know your zodiac sign if you have only ever guessed from your birth month. People usually arrive here asking how to know my zodiac sign, and the answer is the same for everyone: start with the birth date. How to find my zodiac sign is the same tab, and it is also how to check zodiac sign when a birthday sits near a changeover — the exact day decides it. The button says Find My Zodiac Sign, and that is all it takes — one birth date in, one sign out. It helps to know your zodiac sign before you read a daily horoscope, because the forecast is written for the sign, not the person.
+            <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+              How to know your zodiac sign takes less than a minute. You need only your birth date for the Sun sign. All 12 signs are found from dates of birth, so the year you were born does not matter.
             </p>
-            <p className="mt-3">
-              The tool above is built around one question — what is my zodiac sign — and it answers it from your birth date in seconds. It answers what is my zodiac sign by date of birth from the date alone, with no time needed, and if a friend asks what is your zodiac sign, the tool gives you the answer to pass on. Ask for my zodiac sign by date of birth and the tool returns it from the date alone. Which zodiac sign is yours is decided by the Sun&apos;s position on the day you were born — not by your name, not by your birth month alone. If your birthday sits near a changeover, the exact day matters: someone born on April 20 is Taurus, and someone born on April 19 is Aries. And if you are wondering how can i know my zodiac sign without a birth time, the date alone is enough for the sun sign.
-            </p>
-            <p className="mt-3">
-              The card above is a zodiac sign calculator: one date in, one sign out, with the moon sign added when you give it your birth time. If you arrived here looking for a zodiac sign finder, a zodiac finder or a zodiac calculator, the tool at the top of the page is the one you want — it takes a date of birth and returns your sign, and it takes a birth time too when you want the moon sign as well. Use it as a birth sign finder when you only have a date to work with, or ask for a zodiac sign by date of birth and time and the tool adds your moon sign to the answer. The By Date of Birth tab answers how to find zodiac sign by date of birth and how to know zodiac sign by date of birth — enter the date, read the sign — and you can find zodiac sign by date of birth in the tool above, or find zodiac by date of birth the same way. Enter your birth date and the tool returns your zodiac sign according to birth date — and your zodiac sign according to date of birth, from the same date. That is the Sun&apos;s sign on the day you were born. The tool also shows how to determine zodiac sign from a birth date, step by step. The same birth dates can also run a love score — our{' '}
-              <a
-                href="/love-calculator-by-date-of-birth/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/love-calculator-by-date-of-birth/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                love calculator by date of birth
-              </a>
-              .
-            </p>
-            <p className="mt-3">
-              There is a second way in, through your name. In the Indian rashi system the first letter of your name gives your Nakshatra, and the Nakshatra gives your rashi — so a zodiac sign by name is the rashi read from the name instead of the date. The By Name Only tab does this for you: type your name and it returns the sign. That is how to find zodiac sign by name, and the tab also answers how to know zodiac sign by name: the first letter gives the Nakshatra, and the Nakshatra gives the rashi. The By Name Only tab answers what is my zodiac sign by name, from the first letter of the name. An s name zodiac sign is the sign for names starting with S, and a t name zodiac sign is the sign for names starting with T — both are read from the first letter, in the Indian rashi system. The zodiac signs by name and date of birth together give you both readings — the rashi from the name and the sun sign from the date — and your rashi by name and date of birth is the fullest answer the tool gives. A zodiac sign according to name is read the same way, from the first letter of your name. The name check is less exact than the date check, so confirm it with your birth date when you can. Two names can also be read together in our{' '}
-              <a
-                href="/name-compatibility/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/name-compatibility/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                name compatibility
-              </a>
-{' '}tool.
-            </p>
-            <p className="mt-3">
-              If you prefer a phone, a zodiac app or a zodiac sign app asks for your birth date and returns your sign — the tool above does the same without installing anything. The best zodiac app is the one you already have open, and a star sign app does the same job on a phone. A star sign calculator on the web does the same work for free. The star sign dates for each sign are on the cards above, the star sign symbols are the glyphs beside each name, and the star sign months run January to December, two signs to a month. The star signs in english — Aries to Pisces — are the names on the cards above. If you grew up calling them star signs, ask the tool what is my star sign and it will answer from your birth date, just as it does for zodiac signs. To find star sign by date of birth, use the By Date of Birth tab.
-            </p>
-            <p className="mt-3">
-              Love is where most people take the signs next. A zodiac love calculator reads two signs and gives a love score, and it lives on the{' '}
-              <a
-                href="/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                love calculator
-              </a>
-{' '}home page. Love rashi asks it from the Indian side: two rashis, read for love. Birth sign love compatibility is the fuller check — how well two birth signs get along — covered in full on our Love Compatibility by Zodiac Sign page.
-            </p>
-          </section>
+          </div>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Rashi — Your Indian Zodiac Sign
-            </h2>
-            <p>
-              In India the sign most people ask about is not the sun sign but the rashi — the sign the Moon was in when you were born. A rashi chart draws the Indian wheel: the same twelve signs, read through the Vedic system, with the Moon&apos;s position at the centre of the reading. In Hindi the same chart is often called a rashi ka chart, and if you want the rashi chart in english, the tool above labels every sign in English. The rashi calculator in the tool above finds your rashi from your birth details, and a rashi by date of birth is the rashi found from the date alone. The tool gives your rashi by date from the date alone, and your rashi by birth date and time when you add the hour. For the full chart behind it, our{' '}
-              <a
-                href="/kundali/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/kundali/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                kundali
-              </a>
-{' '}generator builds the whole birth chart from your birth details.
-            </p>
-            <p className="mt-3">
-              The question most people start with is how to know rashi by date of birth: the date fixes the Moon&apos;s Nakshatra, and the Nakshatra gives the rashi. That is also how to find rashi by date of birth, and how to find my rashi when you only have the date to work with — the tool above answers find my rashi from a birth date, and find rashi by date of birth from the date alone. The tool above is a rashi finder in the simplest sense: birth date in, rashi out. The By Date of Birth tab is the way to find my rashi by date of birth: enter the date, read the rashi. Ask what is my rashi by date of birth and the tool returns it from the date alone, and it finds your rashi according to date of birth from the date alone. The all rashi symbol list is on the cards above — the Ram for Mesha, the Bull for Vrishabha, the Twins for Mithuna, and so on through all twelve. You can know your rashi by date of birth in seconds, using the tool above. If you want to find your rashi, the tool above does it from your birth date in seconds. To know rashi by date of birth is to enter the date and read the sign — and how to know my rashi comes down to two things: the date gives the Nakshatra, and the Nakshatra gives the rashi.
-            </p>
-            <p className="mt-3">
-              The tool above is a rashi calculator by date of birth, and adding your birth time makes it a rashi calculator by birth date and time — the time fixes the exact Moon position, so the answer is precise to the degree. A birth rashi by birth time and date is the fullest answer the tool gives, and it is the one to use when the Moon sat near the edge of a sign on your birthday. A janam rashi by date of birth and time is the reading most Indian families ask for by that name, and the tool gives it from the same two boxes. Ask for your rashi from birth date and time and the tool uses both. To find rashi by date of birth and time, use the DOB + Time tab — it fixes the exact Moon position. To check rashi by date of birth, use the date tab — it returns your rashi in seconds, and it is how to check my rashi from the date alone. This page is an online rashi calculator: no app, no sign-up, just your birth details. It is a free rashi calculator, and it stays free — the result is on the page, not behind a paywall. Run an online rashi check here and the answer is on the page in seconds. A rashi calculator by name runs the same tool from your name — type it in the By Name Only tab.
-            </p>
-            <p className="mt-3">
-              The other spelling you will see is rasi: a rasi calculator works from the same birth details, and rasi by date of birth is the rasi found from the date alone. A date of birth rasi is the rasi for your birth date, and a rasi finder by date of birth is the tool that finds it. The wheel is also drawn as a rasi chart in South Indian almanacs, and a name rasi chart is the chart read from a name. To find rasi, use the date tab — it returns the rasi from your birth date. Ask it to find my rasi and it answers from the date alone, and how to find rasi comes down to the birth date: enter it, read the sign. Enter a birth date and the tool returns a rasi based on date of birth, ready to read. A rasi chart for date of birth is the wheel for one birth date — the tool above reads it from the date you enter. A rasi calculator by date of birth does the same work from the date, and a date of birth rasi palan is the daily forecast read from that rasi.
-            </p>
-            <p className="mt-3">
-              The Vedic side of the tool has its own names. A vedic rashi calculator reads the Moon&apos;s sign the Vedic way, and a vedic astrology rashi calculator is the fuller Vedic chart behind it. A lagna rashi calculator finds the rising sign&apos;s rashi, a chandra rashi calculator finds the Moon&apos;s rashi, and a janma rashi calculator finds the birth rashi — three readings from the same birth details, each answering a different question. A hindu rashi calculator is the tool most families reach for first, and it reads the Moon&apos;s sign the Vedic way. Ask for a rashi name by date of birth in hindu and the tool returns the Hindu name of your rashi. The hindu zodiac signs by date of birth are read the Vedic way, from the Moon&apos;s position on your birth date, and the zodiac signs in hindi by date of birth are the Hindi names for the same twelve signs. A rashi according to month is only a rough guide, because the Moon changes sign every two and a half days. A rashi by month tells you the sign most people born that month share, and a rashi by month and date narrows it to the day. Wondering how to know rashi by date of birth without time? The date alone still gives your rashi, because the Moon stays in one sign for about two and a half days — only the exact degree is approximate. In Hindi the question is date of birth se rashi — rashi from the date of birth — and the tool above answers it from the date alone. The today birth rashi is the rashi of babies born today — the Moon&apos;s sign right now. A rashi prediction takes your rashi and says what it is said to mean for your day, week or year — read your{' '}
-              <a
-                href="/rashifal-today/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/rashifal-today/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                rashifal today
-              </a>
-              {' '}for the daily version, or run your numbers through our{' '}
-              <a
-                href="/numerology-calculator/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/numerology-calculator/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                numerology calculator
-              </a>
-              .
-            </p>
-            <p className="mt-3">
-              Rashi is also how two people are matched in India.{' '}
-              <a
-                href="/when-will-i-get-married/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/when-will-i-get-married/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                Rashi matching for marriage
-              </a>
-              {' '}compares two rashis before a wedding, looking at whether the two Moon signs sit well together. In Tamil families the comparison is often called rasi matching for marriage. It adds the Nakshatras to the reading: rashi nakshatra matching for marriage compares both the rashis and the Nakshatras, and rasi nakshatra matching looks at the same two things from the Tamil side. Rasi matching is used the same way in Tamil families. Couples in the West usually ask about zodiac matching for marriage instead — two sun signs, read for how they get along. A zodiac signs match for marriage is judged by the same elements and rulers: fire with air, earth with water, and signs of the same element understanding each other best. The fullest version of that reading is on our{' '}
-              <a
-                href="/kundali-matching/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/kundali-matching/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                kundali matching
-              </a>
-              {' '}page, which compares two charts guna by guna, and on our{' '}
-              <a
-                href="/porutham/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/porutham/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                thirumana porutham
-              </a>
-{' '}tool for Tamil compatibility.
-            </p>
-          </section>
+          <ol className="max-w-3xl list-decimal space-y-3 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <li>Write down your birth date, day and month. The year does not change your Sun sign.</li>
+            <li>Find the date range your birthday falls in using the table above.</li>
+            <li>If your birthday falls on the first or last day of a range, check the exact time the Sun changed signs in your birth year, because the changeover moves by a day or two.</li>
+            <li>Read your sign. That is your Sun sign, the sign most horoscopes use.</li>
+          </ol>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Moon Sign
-            </h2>
-            <p>
-              The Moon moves fast — it spends about two and a half days in each sign — so the sign it was in on your birthday says something different from your sun sign. The tool above finds it when you add your birth time, and what is my moon sign is the question the DOB + Time tab answers. People usually ask what is a moon sign when they see it beside their sun sign — it is the Moon&apos;s sign on the day you were born, and the tool reads it from your birth time. A moon sign calculator reads the Moon&apos;s position from your date of birth and time, and a moon sign calculator by date of birth works from the date alone — the answer is usually right, because the Moon stays in one sign for about two and a half days. It is a free moon sign calculator, and it stays free: the result is on the page, not behind a paywall. Run it as an online moon sign calculator or a vedic moon sign calculator and the reading comes back the Vedic way. You can calculate moon sign free in the tool above, from your birth date and time, and find moon sign by date of birth in the same place. How to calculate moon sign comes down to one thing: the Moon&apos;s position at your birth, which the tool reads from your birth time. The tool is a moon calculator in the simplest sense: birth time in, moon sign out. If you want a moon on my birthday calculator, the DOB + Time tab does exactly that — it shows the Moon&apos;s sign on the day you were born. A moon chart calculator draws the Moon&apos;s place in the wheel, and the tool above gives it with your sun sign.
+          <div className="max-w-3xl space-y-4">
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              What is my zodiac sign if I was born on a boundary day? You have one sign only, decided by the exact moment the Sun moved. The popular idea of a cusp sign, with traits of two signs, is not a rule of traditional astrology. The same method is how to check a zodiac sign for a friend or partner: you need only their birth date.
             </p>
-            <p className="mt-3">
-              People care most about the moon sign meaning — the Moon rules your feelings, your habits and your inner life, while the Sun rules your outer nature. Read a{' '}
-              <a
-                href="/love-horoscope/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/love-horoscope/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                moon sign horoscope
-              </a>
-              {' '}and you get the forecast for your inner life, not your outer day. The moon sign dates change every two and a half days, so the Moon&apos;s sign is different for people born a week apart. In India the moon sign is the moon sign rashi, and most families just say moon rashi. A moon sign chart draws the Moon&apos;s place in the wheel, and the study of it is moon astrology.
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              This is also how to find your zodiac sign without a calculator, and it works the same way every year. The only extra step is checking the exact changeover time if your birthday falls on the first or last day of a range.
             </p>
-            <p className="mt-3">
-              To find your moon sign, add your birth time to the tool above — that is how to find moon sign, how to know moon sign and how to know your moon sign in one step. If you only have the date, the tool still gives a moon sign by date of birth, because the Moon stays in one sign for about two and a half days — it is just less precise at the edges. People also ask how to know my moon sign, how to find out moon sign and how to find your moon sign; all three are answered by the same step, with your birth time added. And my moon is the shortest way to ask for it — your own moon sign, from your birth time. Use the tool above to find moon sign from your birth date and time.
-            </p>
-          </section>
+          </div>
+        </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Sun Sign vs Moon Sign vs Rising Sign
+        {/* Section 4: The four elements */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
+              <Flame className="w-3.5 h-3.5 text-amber-600" />
+              <span>Elements</span>
+            </div>
+            <h2 id="the-four-elements" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              The four elements
             </h2>
-            <p>
-              Your sun sign comes from your date of birth alone — the sign the Sun was in on the day you were born. A sun sign calculator finds it from the date, and a sun sign by date of birth is the reading the tool above gives first. If you are wondering what is my sun sign, the tool answers it from the date alone. Ask what&apos;s my sun sign and the tool answers from the date you enter. How to know sun sign comes down to the birth date: enter it, read the sign. Use the tool above as a sun sign finder — one date in, one sign out. The sun sign list is the twelve signs in order, in the cards above, and there are 12 sun signs in the wheel. The sun sign months run January to December, two signs to a month, and the sunsign months are listed the same way in the month section below. Drawn as a circle, the twelve make a sun sign chart — the wheel with the dates marked on it. A sun sign by name is read from the first letter of your name, in the Indian system.
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The zodiac signs fall into four elements, and each element holds three signs. The element is the simplest way to group the signs by temperament.
             </p>
-            <p className="mt-3">
-              Read together, the two signs describe you better than either alone: the sun sign is your outer nature, the moon sign is your inner nature, and the gap between them is where most of the interesting stuff lives. The DOB + Time tab gives you both at once. That is the sun and moon signs reading, and the sun sign moon sign is the pair the tool returns together. The zodiac sun and moon signs are the two lists the cards above hold, and the zodiac sun signs and the zodiac moon sign are the two halves of that pair — the sun signs by date, the moon signs by birth time. Ask it what is my sun sign and moon sign, or what is my sun and moon sign, and it answers both from one birth date and time. The DOB + Time tab works as a sun and moon sign calculator: one birth date and time in, both signs out. Sun sign compatibility — how well two sun signs get along — is covered in full on our{' '}
-              <a
-                href="/love-compatibility-by-zodiac-sign/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/love-compatibility-by-zodiac-sign/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                {' '}
-                <a
-                  href="/love-compatibility-by-zodiac-sign/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/love-compatibility-by-zodiac-sign/');
-                  }}
-                  className="text-rose-600 hover:underline font-semibold"
-                >
-                  Love Compatibility by Zodiac Sign
-                </a>
-                {' '}
-              </a>
-              {' '}page.
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">The four elements and the three signs in each one</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Element</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Signs</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">What it means</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Fire</td>
+                  <td className="px-4 py-2 text-slate-700">Aries, Leo, Sagittarius</td>
+                  <td className="px-4 py-2 text-slate-700">Passion, energy and action</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Earth</td>
+                  <td className="px-4 py-2 text-slate-700">Taurus, Virgo, Capricorn</td>
+                  <td className="px-4 py-2 text-slate-700">Practicality, stability and the material world</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Air</td>
+                  <td className="px-4 py-2 text-slate-700">Gemini, Libra, Aquarius</td>
+                  <td className="px-4 py-2 text-slate-700">Intellect, ideas and communication</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Water</td>
+                  <td className="px-4 py-2 text-slate-700">Cancer, Scorpio, Pisces</td>
+                  <td className="px-4 py-2 text-slate-700">Emotion, intuition and sensitivity</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Each element has three signs spaced 120 degrees apart, a trine, which astrologers read as the most harmonious angle. Fire and air are read as a lively pair, and earth and water as a steady pair. The element of your Sun sign is the first thing many astrologers look at after the sign itself.
             </p>
-            <p className="mt-3">
-              The third layer is the rising sign — the sign that was climbing over the eastern horizon at the exact moment you were born. It needs your birth time and your birth place, because the horizon turns fast: a few hours can change it. The rising sign is sometimes written as the rising sun sign. A sun moon rising calculator finds all three at once — sun sign, moon sign and rising sign. Sun moon rising is the three-sign reading the birth chart is built on, and for the full chart with houses and planets, use our{' '}
+          </div>
+        </section>
+
+        {/* Section 5: The three modalities */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
+              <Compass className="w-3.5 h-3.5 text-amber-600" />
+              <span>Modalities</span>
+            </div>
+            <h2 id="the-three-modalities" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              The three modalities
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The zodiac signs are also sorted by modality, which describes how a sign acts. There are three modalities, and each one holds four signs.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">The three modalities and the four signs in each one</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Modality</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Signs</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">What it means</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Cardinal</td>
+                  <td className="px-4 py-2 text-slate-700">Aries, Cancer, Libra, Capricorn</td>
+                  <td className="px-4 py-2 text-slate-700">Starts things, leads, begins each season</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Fixed</td>
+                  <td className="px-4 py-2 text-slate-700">Taurus, Leo, Scorpio, Aquarius</td>
+                  <td className="px-4 py-2 text-slate-700">Sustains things, holds steady, stays the course</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Mutable</td>
+                  <td className="px-4 py-2 text-slate-700">Gemini, Virgo, Sagittarius, Pisces</td>
+                  <td className="px-4 py-2 text-slate-700">Adapts, changes, finishes each season</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Each modality opens, sustains or closes a season. Cardinal signs start the four seasons, fixed signs hold the middle of each season, and mutable signs close them. A sign is read by combining its element and its modality: Aries is cardinal fire, so it starts things with energy, while Taurus is fixed earth, so it holds things steady.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 6: Ruling planets of each sign */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
+              <Globe className="w-3.5 h-3.5 text-amber-600" />
+              <span>Rulers</span>
+            </div>
+            <h2 id="ruling-planets" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Ruling planets of each sign
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Each of the zodiac signs has a ruling planet, the planet astrologers link to that sign. The ruler adds a second layer to the sign: Mars gives Aries its drive, Venus gives Taurus its taste for comfort, and Mercury gives Gemini its speed of thought.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">Traditional and modern ruling planets for each sign</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Sign</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Traditional ruler</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Modern ruler</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Aries</td>
+                  <td className="px-4 py-2 text-slate-700">Mars</td>
+                  <td className="px-4 py-2 text-slate-700">Mars</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Taurus</td>
+                  <td className="px-4 py-2 text-slate-700">Venus</td>
+                  <td className="px-4 py-2 text-slate-700">Venus</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Gemini</td>
+                  <td className="px-4 py-2 text-slate-700">Mercury</td>
+                  <td className="px-4 py-2 text-slate-700">Mercury</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Cancer</td>
+                  <td className="px-4 py-2 text-slate-700">Moon</td>
+                  <td className="px-4 py-2 text-slate-700">Moon</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Leo</td>
+                  <td className="px-4 py-2 text-slate-700">Sun</td>
+                  <td className="px-4 py-2 text-slate-700">Sun</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Virgo</td>
+                  <td className="px-4 py-2 text-slate-700">Mercury</td>
+                  <td className="px-4 py-2 text-slate-700">Mercury</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Libra</td>
+                  <td className="px-4 py-2 text-slate-700">Venus</td>
+                  <td className="px-4 py-2 text-slate-700">Venus</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Scorpio</td>
+                  <td className="px-4 py-2 text-slate-700">Mars</td>
+                  <td className="px-4 py-2 text-slate-700">Pluto</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Sagittarius</td>
+                  <td className="px-4 py-2 text-slate-700">Jupiter</td>
+                  <td className="px-4 py-2 text-slate-700">Jupiter</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Capricorn</td>
+                  <td className="px-4 py-2 text-slate-700">Saturn</td>
+                  <td className="px-4 py-2 text-slate-700">Saturn</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Aquarius</td>
+                  <td className="px-4 py-2 text-slate-700">Saturn</td>
+                  <td className="px-4 py-2 text-slate-700">Uranus</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Pisces</td>
+                  <td className="px-4 py-2 text-slate-700">Jupiter</td>
+                  <td className="px-4 py-2 text-slate-700">Neptune</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Three signs changed rulers in modern astrology after Uranus (1781), Neptune (1846) and Pluto (1930) were discovered, but traditional astrology still uses the seven visible planets. The Sun and the Moon count as rulers too: the Sun rules Leo and the Moon rules Cancer. A planet in its own sign is read as strong, and a planet in the opposite sign is read as weak.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 7: Sun sign, Moon sign and rising sign */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 text-purple-800 text-xs font-bold mb-3 border border-purple-200">
+              <Star className="w-3.5 h-3.5 text-purple-600" />
+              <span>The Big Three</span>
+            </div>
+            <h2 id="sun-moon-and-rising-sign" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Sun sign, Moon sign and rising sign
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Your Sun sign is only one of three placements that shape how astrologers read a chart. The Sun, Moon and rising sign are called the big three, and each one needs different birth details.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The Sun sign comes from your birth date alone. It is read as your core identity and ego. The Moon sign comes from the Moon&apos;s place at your birth, and the Moon changes sign about every 2.5 days, so it needs your birth date and a rough birth time.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The Moon sign is read as your inner emotional world. The rising sign, or Ascendant, is the sign on the eastern horizon at the exact time and place of your birth, and it changes about every 2 hours. It is read as how you present yourself.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Your rising sign changes about every two hours, so two people born on the same day in different cities can have different rising signs. The Moon sign needs your birth date and time, and a{' '}
               <a
                 href="/birth-chart-calculator/"
                 onClick={(e) => {
@@ -814,52 +912,384 @@ export const ZodiacSignsPage: React.FC<Props> = ({ onNavigate }) => {
               >
                 birth chart calculator
               </a>
-              {' '}or{' '}
-              <a
-                href="/kundali/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/kundali/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                kundali
-              </a>
-              {' '}page, which builds the whole birth chart from your birth details. You can also explore our{' '}
-              <a
-                href="/numerology/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/numerology/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                numerology
-              </a>
-{' '}hub to calculate your core numbers alongside your cosmic signs.
+              {' '}works out all three placements from your full birth details.
             </p>
-          </section>
+          </div>
+        </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Zodiac Compatibility
+        {/* Section 8: Signs by month */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+              <Calendar className="w-3.5 h-3.5 text-rose-600" />
+              <span>By Month</span>
+            </div>
+            <h2 id="zodiac-signs-by-month" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Zodiac signs by month
             </h2>
-            <p>
-              Different zodiac signs get along in different ways: fire signs get along with air signs, earth signs with water signs, and signs of the same element usually understand each other best — that is the whole logic of zodiac compatibility, and the compatibility page turns it into a score for every pair. The zodiac sign matches that score highest are the pairs whose elements feed each other: fire with air, earth with water. Birth sign love compatibility looks at it from the birth-date side — how well two birth signs get along — and zodiac matching for marriage looks at it for a wedding: two signs, read for a lifetime together. The compatibility page holds a score and a reading for every pair, including the four people ask about most — taurus and sagittarius compatibility percentage, capricorn and aries compatibility percentage, libra and pisces compatibility percentage and aries and scorpio compatibility percentage. Each one comes with the reasons, not just the number. For a marriage match between two people, our{' '}
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The signs by month follow the same date ranges as the main table. No month belongs to one sign, because signs change around the 20th to 23rd of the month. The table below gives the two signs for each month.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">The two signs for each month</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Month</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Signs</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">January</td>
+                  <td className="px-4 py-2 text-slate-700">Capricorn, Aquarius</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">February</td>
+                  <td className="px-4 py-2 text-slate-700">Aquarius, Pisces</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">March</td>
+                  <td className="px-4 py-2 text-slate-700">Pisces, Aries</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">April</td>
+                  <td className="px-4 py-2 text-slate-700">Aries, Taurus</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">May</td>
+                  <td className="px-4 py-2 text-slate-700">Taurus, Gemini</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">June</td>
+                  <td className="px-4 py-2 text-slate-700">Gemini, Cancer</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">July</td>
+                  <td className="px-4 py-2 text-slate-700">Cancer, Leo</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">August</td>
+                  <td className="px-4 py-2 text-slate-700">Leo, Virgo</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">September</td>
+                  <td className="px-4 py-2 text-slate-700">Virgo, Libra</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">October</td>
+                  <td className="px-4 py-2 text-slate-700">Libra, Scorpio</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">November</td>
+                  <td className="px-4 py-2 text-slate-700">Scorpio, Sagittarius</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">December</td>
+                  <td className="px-4 py-2 text-slate-700">Sagittarius, Capricorn</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The December zodiac sign is Sagittarius until 21 December, then Capricorn from 22 December. The September zodiac sign is Virgo until 22 September, then Libra from 23 September. The November zodiac sign is Scorpio until 21 November, then Sagittarius from 22 November.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The October zodiac sign is Libra until 22 October, then Scorpio from 23 October. The August zodiac sign is Leo until 22 August, then Virgo from 23 August.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The July sun sign is Cancer until 22 July, then Leo from 23 July. The May month zodiac sign is Taurus until 20 May, then Gemini from 21 May. The June sign is Gemini until 20 June, then Cancer from 21 June.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 9: Rashi and the Vedic zodiac */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 text-purple-800 text-xs font-bold mb-3 border border-purple-200">
+              <Sparkles className="w-3.5 h-3.5 text-purple-600" />
+              <span>Vedic Astrology</span>
+            </div>
+            <h2 id="rashi-and-the-vedic-zodiac" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Rashi and the Vedic zodiac
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The zodiac signs of Vedic astrology are called rashis, and they follow the sidereal zodiac, which is tied to the fixed stars. The Western signs follow the tropical zodiac, tied to the seasons. The two systems were aligned about 2,000 years ago and have now drifted about 24 degrees apart.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The gap between the two zodiacs is called the ayanamsa. The Lahiri ayanamsa stood at 24 degrees 13 minutes 19 seconds on 1 January 2026. Because the Sun moves about one degree a day, Vedic sign dates run roughly 23 to 24 days later than Western dates. A person born in the first 24 days of a tropical sign has the previous sign in the sidereal system.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-3xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">The 12 rashis with their Western signs and Vedic Sun dates</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Rashi</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Western sign</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Vedic Sun dates</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Mesha</td>
+                  <td className="px-4 py-2 text-slate-700">Aries</td>
+                  <td className="px-4 py-2 text-slate-700">14 Apr - 14 May</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Vrishabha</td>
+                  <td className="px-4 py-2 text-slate-700">Taurus</td>
+                  <td className="px-4 py-2 text-slate-700">15 May - 14 Jun</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Mithuna</td>
+                  <td className="px-4 py-2 text-slate-700">Gemini</td>
+                  <td className="px-4 py-2 text-slate-700">15 Jun - 15 Jul</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Karka</td>
+                  <td className="px-4 py-2 text-slate-700">Cancer</td>
+                  <td className="px-4 py-2 text-slate-700">16 Jul - 16 Aug</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Simha</td>
+                  <td className="px-4 py-2 text-slate-700">Leo</td>
+                  <td className="px-4 py-2 text-slate-700">17 Aug - 16 Sep</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Kanya</td>
+                  <td className="px-4 py-2 text-slate-700">Virgo</td>
+                  <td className="px-4 py-2 text-slate-700">17 Sep - 16 Oct</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Tula</td>
+                  <td className="px-4 py-2 text-slate-700">Libra</td>
+                  <td className="px-4 py-2 text-slate-700">17 Oct - 15 Nov</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Vrishchika</td>
+                  <td className="px-4 py-2 text-slate-700">Scorpio</td>
+                  <td className="px-4 py-2 text-slate-700">16 Nov - 15 Dec</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Dhanu</td>
+                  <td className="px-4 py-2 text-slate-700">Sagittarius</td>
+                  <td className="px-4 py-2 text-slate-700">16 Dec - 13 Jan</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Makara</td>
+                  <td className="px-4 py-2 text-slate-700">Capricorn</td>
+                  <td className="px-4 py-2 text-slate-700">14 Jan - 12 Feb</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Kumbha</td>
+                  <td className="px-4 py-2 text-slate-700">Aquarius</td>
+                  <td className="px-4 py-2 text-slate-700">13 Feb - 13 Mar</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Meena</td>
+                  <td className="px-4 py-2 text-slate-700">Pisces</td>
+                  <td className="px-4 py-2 text-slate-700">14 Mar - 13 Apr</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A rashi chart, also called a janma kundali, is a Vedic birth chart drawn from your date, time and place of birth. It maps where the Sun, Moon and the other grahas stood across the 12 rashis, and it shows the Lagna (ascendant), the Moon sign and nakshatra, the nine grahas, the houses and the Vimshottari dasha. The spelling rasi chart is a common variant of the same term.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              In Vedic astrology your main rashi is your Moon sign, called Janma Rashi or Chandra Rashi, not your Sun sign. The Moon moves through a sign in about 2.25 days, while the Sun takes about a month, so the Moon sign is more specific than the Sun sign. It is the sign used for daily and yearly rashifal, for Sade Sati and for kundali matching. That is why the rashi most Indians check is different from the Western Sun sign.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              To find your rashi by date of birth alone gives the Vedic Sun sign, not the Moon-sign rashi. For the Moon sign, enter your birth date and birth time in a rashi calculator, which estimates the Moon&apos;s sidereal sign at that moment. Date alone is not reliable near a Moon sign change. A{' '}
               <a
-                href="/kundali-matching/"
+                href="/love-calculator-by-date-of-birth/"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('/kundali-matching/');
+                  onNavigate('/love-calculator-by-date-of-birth/');
                 }}
                 className="text-rose-600 hover:underline font-semibold"
               >
-                kundali matching
+                birth date calculator
               </a>
-{' '}page compares the two full charts, guna by guna.
+              {' '}can also work out the age difference and Life Path number from two birth dates.
             </p>
-          </section>
-        </article>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The 27 nakshatras are the lunar mansions of Vedic astrology. Each one spans 13 degrees 20 minutes of the sky, and the Moon passes through all 27 in about 27.3 days. Your nakshatra comes from the Moon&apos;s place at birth, and it is read alongside your rashi in a full kundali.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 10: Other zodiac traditions */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+              <Globe className="w-3.5 h-3.5 text-rose-600" />
+              <span>Around the World</span>
+            </div>
+            <h2 id="other-zodiac-traditions" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Other zodiac traditions
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The Western zodiac is not the only system of signs. Two other traditions use signs in a different way, and both are still used today.
+            </p>
+            <h3 id="chinese-zodiac" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display tracking-tight">
+              Chinese zodiac
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The Chinese zodiac assigns one animal to each year in a repeating 12-year cycle, in the order Rat, Ox, Tiger, Rabbit, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog and Pig. Each year is also paired with one of five elements, wood, fire, earth, metal and water, so the full cycle takes 60 years to repeat. Your Chinese animal comes from your birth year, not your birth month.
+            </p>
+            <h3 id="mayan-astrology" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display tracking-tight">
+              Mayan astrology
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Mayan astrology is based on the Tzolk&apos;in, a sacred 260-day calendar that combines 20 named day signs with a cycle of 13 numbers, giving 260 unique day combinations. It was used for ritual, divination and personal identity, not for 12 monthly Sun signs. The Tzolk&apos;in is still used by Maya communities in the Guatemalan highlands.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Persian astrology also has a 12-sign zodiac, close to the Western one, with its own month names. It is less widely used today than the Western, Vedic and Chinese systems.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 11: Zodiac sign compatibility */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+              <Sparkles className="w-3.5 h-3.5 text-rose-600" />
+              <span>Compatibility</span>
+            </div>
+            <h2 id="zodiac-sign-compatibility" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Zodiac sign compatibility
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Zodiac signs are often paired by element when astrologers talk about compatibility. The claim is that signs of the same element get along most easily, and that fire pairs well with air while earth pairs well with water. This is a traditional astrological claim, not a tested fact.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">Element pairings and how astrologers read them</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Pairing</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Signs</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Read as</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Fire with fire</td>
+                  <td className="px-4 py-2 text-slate-700">Aries, Leo, Sagittarius</td>
+                  <td className="px-4 py-2 text-slate-700">High energy, shared drive</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Earth with earth</td>
+                  <td className="px-4 py-2 text-slate-700">Taurus, Virgo, Capricorn</td>
+                  <td className="px-4 py-2 text-slate-700">Steady, practical, grounded</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Air with air</td>
+                  <td className="px-4 py-2 text-slate-700">Gemini, Libra, Aquarius</td>
+                  <td className="px-4 py-2 text-slate-700">Talk, ideas, social ease</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Water with water</td>
+                  <td className="px-4 py-2 text-slate-700">Cancer, Scorpio, Pisces</td>
+                  <td className="px-4 py-2 text-slate-700">Feeling, intuition, depth</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Fire with air</td>
+                  <td className="px-4 py-2 text-slate-700">Fire signs with air signs</td>
+                  <td className="px-4 py-2 text-slate-700">Energy meets ideas</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Earth with water</td>
+                  <td className="px-4 py-2 text-slate-700">Earth signs with water signs</td>
+                  <td className="px-4 py-2 text-slate-700">Steadiness meets feeling</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              For a fuller match, astrologers compare two whole birth charts, not just two Sun signs. The Sun signs alone are a rough guide. A{' '}
+              <a
+                href="/blog/love-compatibility-by-date-of-birth/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/blog/love-compatibility-by-date-of-birth/');
+                }}
+                className="text-rose-600 hover:underline font-semibold"
+              >
+                compatibility by birth date
+              </a>
+              {' '}reading looks at the full date of birth for a closer match.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 12: The history of the zodiac */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
+              <Clock className="w-3.5 h-3.5 text-amber-600" />
+              <span>History</span>
+            </div>
+            <h2 id="history-of-the-zodiac" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              The history of the zodiac
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The zodiac signs we use today were fixed about 2,000 years ago, but the system is older. The Babylonians divided the zodiac into 12 signs, each 30 degrees wide, around 500 BCE. The Greeks took the system and gave it the name zodiac, from zodiakos kyklos, meaning circle of animals.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The signs were fixed to the seasons, not to the stars. Because of the precession of the equinoxes, a wobble of Earth&apos;s axis over a roughly 26,000-year cycle, the constellations have shifted eastward by about one whole sign since then. The shift is about one degree every 72 years. That is why the Sun is now in a different constellation than the sign dates suggest, while the tropical signs still follow the seasons.
+            </p>
+          </div>
+          <figure className="my-2">
+            <img src={zodiacSignsConstellationsImage} alt="Zodiac constellations over a calm landscape at dusk" width="1200" height="800" loading="lazy" className="w-full rounded-2xl object-cover" />
+            <figcaption className="mt-2 text-center text-xs text-slate-500">
+              The constellations above a quiet landscape at dusk, the same sky the signs are read from.
+            </figcaption>
+          </figure>
+        </section>
+
+        {/* Section 13: What science says */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold mb-3 border border-slate-200">
+              <Compass className="w-3.5 h-3.5 text-slate-600" />
+              <span>Science</span>
+            </div>
+            <h2 id="what-science-says" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              What science says about zodiac signs
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The signs have been tested against personality, and the tests have not found a link. In a double-blind test published in Nature in 1985, Shawn Carlson asked astrologers to match natal charts to personality profiles, and they scored at the level of chance. A meta-analysis of more than 40 controlled studies by Dean and Kelly in 2003 reached the same result, and a large 2006 study by Hartmann, Reuter and Nyborg of more than 15,000 people found no link between date of birth, including Sun sign, and personality or general intelligence.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The scientific consensus is that astrology is a pseudoscience with no evidence for its claims about personality or events. The APA Dictionary of Psychology defines astrology as a pseudoscience, and Britannica lists it among the popular pseudosciences. That does not stop people reading horoscopes, and research gives reasons why: belief can offer comfort, meaning and a sense of control in uncertain times. That raises the question of why we believe in astrology when the tests say otherwise.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              One reason horoscopes feel accurate is the Barnum effect, also called the Forer effect. In 1949, Bertram Forer gave 39 students the same personality sketch, assembled from a newsstand astrology book, and they rated its accuracy 4.26 to 4.30 out of 5 on average. Vague, general statements feel personal, even when they could apply to almost anyone.
+            </p>
+          </div>
+        </section>
+      </div>
+
 
         {/* FAQs */}
         <div className="mt-16">

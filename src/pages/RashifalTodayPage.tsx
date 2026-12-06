@@ -19,7 +19,6 @@ import {
   Heart,
   Sun,
   Flame,
-  ArrowRight,
   Clock,
   Compass,
 } from 'lucide-react';
@@ -82,44 +81,39 @@ export const RashifalTodayPage: React.FC<Props> = ({ onNavigate }) => {
 
   const faqs = [
     {
-      question: 'What is my rashifal?',
+      question: 'Which rashi should I read, my Moon sign or my Sun sign?',
       answer:
-        'Your rashifal is your daily horoscope, read from your rashi — your Moon sign. Enter your date of birth in the tool above and it finds your rashi and shows today\'s rashifal. What is my rashifal, in short, is today\'s reading for your sign.',
+        'Read your Moon sign for a Vedic rashifal, and your Sun sign for a Western horoscope. The two can be different signs, because the Moon and the Sun stood in different places when you were born. If a site does not say which sign it uses, ask before you trust the reading.',
     },
     {
-      question: 'How to check rashifal?',
+      question: 'Should I read my Moon sign or my lagna?',
       answer:
-        'Enter your date of birth in the tool above, or pick your sign from the 12 sections. The date of birth gives the rashi, and the rashi gives today\'s rashifal — the tool does both steps for you.',
+        'Read your Moon sign for the daily rashifal. Your lagna, the rising sign, is the ascendant of your birth chart, and it matters for the personal chart, not for the sign reading. The daily note is written for the Moon sign, so the lagna reading belongs to a full chart.',
     },
     {
-      question: 'What is aaj ka rashifal?',
+      question: 'When is the horoscope updated?',
       answer:
-        'Aaj ka rashifal is Hindi for "today\'s rashifal". Aj ka rashifal is the same phrase, spelled "aj". Aaj ka rashifal kya hoga means "what will today\'s rashifal be?" — the tool above answers it for your sign.',
+        'Rashifal today is made fresh each morning, because the Moon\u2019s position is read for this date. Some publishers read the Moon at 6 am local time and others at midnight, so two sites can show a different Moon sign on the day the Moon changes sign. If the readings disagree, check which time the site uses.',
     },
     {
-      question: 'Is today\'s rashifal the same every day?',
+      question: 'Is the horoscope available in Hindi?',
       answer:
-        'No. A rashifal changes every day, because the Moon moves to a new sign every two and a half days. Today\'s rashifal is today\'s line, and tomorrow\'s rashifal — kal ka rashifal — is a new line. The tool on this page refreshes daily, so always read the date on the result.',
+        'Yes, most Indian sites publish the same reading in Hindi as aaj ka rashifal, alongside the English version. The Hindi page uses the Hindi sign names, Mesh to Meen, and the same Moon-sign method. You can read either version; they say the same thing.',
     },
     {
-      question: 'Are daily horoscopes accurate?',
+      question: 'How do I get my own auspicious timings for today?',
       answer:
-        'A daily horoscope is a general reading for a whole sign, not a personal prediction. Some days it fits well, some days less so. Read it as a nudge for the day, not as a fixed fate, and never make a big decision on one day\'s line alone. Read our blog post on love compatibility by date of birth to see how lasting connections work.',
+        'Auspicious timings, or muhurta, come from the same panchang as the rashifal: the tithi, the nakshatra and the yoga of the day, read against your birth chart. A sign reading cannot give a personal muhurta, because the timing depends on your own chart. Use a panchang or a birth chart calculator for the exact window.',
     },
     {
-      question: 'What is the lucky number in today\'s rashifal?',
+      question: 'Can a horoscope predict my future?',
       answer:
-        'Aaj ka rashifal number — the ank rashifal — is the lucky number for your sign today. The tool above shows it with today\'s rashifal. It is a traditional part of the reading, not a lottery number, and this site never gives lottery picks.',
+        'No, not in the sense of a dated event. A sign reading describes the day\u2019s themes from the Moon\u2019s position, and the best-controlled test of astrology, Carlson\u2019s 1985 study, found astrologers matching charts to profiles at chance levels. Read the note as guidance for the day, and leave marriage, job changes and investments to careful thought and expert advice.',
     },
     {
-      question: 'How is rashifal different from kundali?',
+      question: 'Is there a daily horoscope app?',
       answer:
-        'A kundali is your whole birth chart, fixed for life. A rashifal is today\'s reading from your rashi, and it changes daily. For the full chart, use our kundali page; for today, this page is the right one.',
-    },
-    {
-      question: 'Where is the weekly love rashifal?',
-      answer:
-        'The weekly love rashifal is the love reading for the whole week, rather than one day. This page shows today\'s love rashifal; the weekly shape is covered in the "Love Rashifal Today" section above, and the daily line is the one to read each morning.',
+        'Yes, several apps publish a daily horoscope, and a daily horoscope app does the same job on your phone that this page does in the browser. An app is convenient for a morning reminder, but the reading itself is the same sign-based note. You can read it here without installing anything.',
     },
   ];
 
@@ -143,8 +137,8 @@ export const RashifalTodayPage: React.FC<Props> = ({ onNavigate }) => {
   return (
     <>
       <SEOHead
-        title="Rashifal Today | Aaj Ka Rashifal & Daily Love Rashifal"
-        description="Rashifal today — check today's rashifal, aaj ka rashifal love and daily horoscope by date of birth, free. All 12 signs, in Hindi and English."
+        title="Rashifal Today: Aaj Ka Love Rashifal in Hindi | Calculate Love"
+        description="Rashifal today for all 12 rashis by Moon sign, with love rashifal, Hindi reading, lucky number and colour."
         canonicalPath="/rashifal-today/"
         schemaJson={schemaJson}
       />
@@ -165,10 +159,10 @@ export const RashifalTodayPage: React.FC<Props> = ({ onNavigate }) => {
             <span>Aaj Ka Love Rashifal · Refreshes Daily ({dateStr})</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 font-display tracking-tight leading-tight">
-            Rashifal Today
+            Rashifal Today: Aaj Ka Rashifal for All 12 Signs
           </h1>
           <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Check your rashifal today free — enter your date of birth in the tool above and get today&apos;s rashifal, with the love reading first.
+            Rashifal today is the daily horoscope for all 12 rashis, read by Moon sign in the Vedic way. Pick your rashi below and read what the Moon&apos;s position means for your day, from work and money to love and health. The reading is general guidance for everyone born under that sign, not a personal prediction, and it is refreshed every morning.
           </p>
         </div>
 
@@ -179,7 +173,7 @@ export const RashifalTodayPage: React.FC<Props> = ({ onNavigate }) => {
           {/* Copy on the tool card */}
           <div className="text-center mb-6">
             <p className="text-xs sm:text-sm font-semibold text-rose-600 bg-rose-50/80 inline-block px-4 py-1.5 rounded-full border border-rose-100">
-              Check your rashifal today free — enter your date of birth.
+              Check your rashifal today free. Enter your date of birth.
             </p>
           </div>
 
@@ -258,7 +252,7 @@ export const RashifalTodayPage: React.FC<Props> = ({ onNavigate }) => {
                   >
                     {ALL_ZODIAC_SIGNS.map((s) => (
                       <option key={s.id} value={s.id}>
-                        {s.glyph} {s.name} ({s.rashiName}) — {s.dates}
+                        {s.glyph} {s.name} ({s.rashiName}) · {s.dates}
                       </option>
                     ))}
                   </select>
@@ -363,26 +357,78 @@ export const RashifalTodayPage: React.FC<Props> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* Guide Content Below Tool */}
-        <article className="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-8">
-          <section>
-            <p className="text-base sm:text-lg leading-relaxed">
-              Millions of readers start the morning the same way: a quick look at rashifal today before the day gets busy. The tool above does the looking for you — enter your date of birth and it works out your rashi, then shows today's rashifal with the love line first, because that is the part most readers open the page for. Below the tool, every sign has its own section, so you can read your sign in full or glance at another sign's day, and the Hindi reading, aaj ka rashifal hindi, sits further down the page for readers who prefer it. For the wider picture — how the signs fit together and what the planets are doing — explore our{' '}
-              <a
-                href="/astrology/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/astrology/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                astrology
-              </a>{' '}
-              hub.
-            </p>
+        {/* Article */}
+        <div className="mt-12 space-y-12">
+          {/* Table of contents: the 12 signs */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <ol className="max-w-3xl space-y-2 text-sm text-slate-600 leading-relaxed list-decimal list-inside">
+              <li>
+                <a href="#mesh-aries" className="text-rose-600 hover:underline font-semibold">Mesh (Aries)</a>
+              </li>
+              <li>
+                <a href="#vrishabh-taurus" className="text-rose-600 hover:underline font-semibold">Vrishabh (Taurus)</a>
+              </li>
+              <li>
+                <a href="#mithun-gemini" className="text-rose-600 hover:underline font-semibold">Mithun (Gemini)</a>
+              </li>
+              <li>
+                <a href="#kark-cancer" className="text-rose-600 hover:underline font-semibold">Kark (Cancer)</a>
+              </li>
+              <li>
+                <a href="#simha-leo" className="text-rose-600 hover:underline font-semibold">Simha (Leo)</a>
+              </li>
+              <li>
+                <a href="#kanya-virgo" className="text-rose-600 hover:underline font-semibold">Kanya (Virgo)</a>
+              </li>
+              <li>
+                <a href="#tula-libra" className="text-rose-600 hover:underline font-semibold">Tula (Libra)</a>
+              </li>
+              <li>
+                <a href="#vrishchik-scorpio" className="text-rose-600 hover:underline font-semibold">Vrishchik (Scorpio)</a>
+              </li>
+              <li>
+                <a href="#dhanu-sagittarius" className="text-rose-600 hover:underline font-semibold">Dhanu (Sagittarius)</a>
+              </li>
+              <li>
+                <a href="#makar-capricorn" className="text-rose-600 hover:underline font-semibold">Makar (Capricorn)</a>
+              </li>
+              <li>
+                <a href="#kumbh-aquarius" className="text-rose-600 hover:underline font-semibold">Kumbh (Aquarius)</a>
+              </li>
+              <li>
+                <a href="#meen-pisces" className="text-rose-600 hover:underline font-semibold">Meen (Pisces)</a>
+              </li>
+            </ol>
           </section>
 
-          <figure className="my-8">
+          {/* Section: What is rashifal */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <Sun className="w-3.5 h-3.5 text-rose-600" />
+                <span>The Basics</span>
+              </div>
+              <h2 id="what-is-rashifal" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                What is rashifal
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Rashifal today works the same way every morning. The Moon&apos;s position is read against your rashi, and the reading follows from that count. The word comes from Sanskrit rashi, a sign, and phal, fruit or result, so rashifal means the results for a sign.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Vedic rashifal is read by the Moon sign, the Chandra rashi or janma rashi, which is the sign the Moon stood in when you were born. Western horoscopes use the Sun sign instead, the sign the Sun stood in on your birthday. The two systems also use different zodiacs: Vedic astrology follows the stars, Western astrology follows the seasons, and the gap between them is now about 24 degrees. That is why your Vedic rashi is often one sign behind your Western Sun sign.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Jyotisha, the science behind rashifal, is one of the six Vedangas, the limbs of the Veda, and its oldest surviving text, the Vedanga Jyotisha, covers timekeeping and says nothing about horoscopes. The classical horoscope texts came later, above all the Brihat Parashara Hora Shastra. Read this way, today&apos;s horoscope helps you plan the day around the Moon&apos;s position rather than react to it.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The daily horoscope column itself is a modern invention. The first regular newspaper horoscope column was R. H. Naylor&apos;s in the Sunday Express, starting with a horoscope for the newborn Princess Margaret published on 24 August 1930. The column proved so popular that other British newspapers copied it, and the 12-sign format became the daily reading millions now check each morning.
+              </p>
+            </div>
+          </section>
+
+          <figure>
             <img
               src={rashifalTodaySunriseImage}
               alt="Sun rising over a zodiac wheel at the start of a new day for rashifal today"
@@ -392,239 +438,402 @@ export const RashifalTodayPage: React.FC<Props> = ({ onNavigate }) => {
               className="w-full rounded-2xl object-cover"
             />
             <figcaption className="mt-2 text-center text-xs text-slate-500">
-              A new day begins — the tool above shows today&apos;s line for your sign.
+              A new day begins. The tool above shows today&apos;s line for your sign.
             </figcaption>
           </figure>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              What Is Rashifal?
-            </h2>
-            <p>
-              Your rashi is the sign the Moon was sitting in on the day you were born, and the reading that follows from that sign is your rashifal. Because the Moon shifts into a new sign roughly every two and a half days, the reading changes with it — yesterday&apos;s line never carries over, and the tool on this page refreshes every morning so the line you see is always today&apos;s. The result leads with love: one short love rashifal for your sign, then the rest of the day — mood, work, and the small things worth watching.
-            </p>
-            <p className="mt-3">
-              There are three ways to reach your reading, and the tool above offers all of them. The surest is your date of birth: it pins down the Moon&apos;s sign on the day you were born, so the rashi it returns is the one to trust. If you already know your sign, pick it straight from the list and the reading appears at once. And if you only have a name, the first letter can point to a rashi too — the tool does that through the old Janmakshar method — though a name alone is a rougher guide than a birth date, so it is worth confirming with the date when you can.
-            </p>
-            <p className="mt-3">
-              A rashifal is not a kundali, and mixing the two up is the most common confusion on this page. A{' '}
-              <a
-                href="/kundali/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/kundali/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                kundali
-              </a>{' '}
-              is your whole birth chart, fixed for life; a rashifal is one day&apos;s reading from one sign, and it is new again tomorrow. For the full chart, use our{' '}
-              <a
-                href="/kundali/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/kundali/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                kundali
-              </a>{' '}
-              page; for today, this page is the right one. The love half of the day has its own home too — the{' '}
-              <a
-                href="/love-horoscope/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/love-horoscope/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                Love Horoscope
-              </a>{' '}
-              page carries the full daily love reading by sign, while here the love line leads the day&apos;s rashifal.
-            </p>
-          </section>
+          {/* Section: Today's rashifal for all 12 signs */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <Calendar className="w-3.5 h-3.5 text-rose-600" />
+                <span>All 12 Signs</span>
+              </div>
+              <h2 id="todays-rashifal-12-signs" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Today&apos;s rashifal for all 12 signs
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Rashifal today covers the same life areas for every sign: work, money, love and health. Choose your rashi from the list above and read its note.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The table gives the Hindi names of the zodiac signs alongside the English ones, with the tropical dates most English horoscope pages use. Note that these dates are tropical: the Vedic reading itself is by Moon sign, so confirm your rashi by birth details if the dates put you near a boundary. If you want the pair reading rather than the day reading, check{' '}
+                <a
+                  href="/love-compatibility-by-zodiac-sign/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/love-compatibility-by-zodiac-sign/');
+                  }}
+                  className="text-rose-600 hover:underline font-semibold"
+                >
+                  zodiac sign compatibility
+                </a>{' '}
+                for the two signs together.
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                <caption className="sr-only">The 12 rashis with Hindi names, dates, elements and ruling planets</caption>
+                <thead>
+                  <tr className="bg-slate-900 text-white">
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Rashi</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Hindi name</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Dates</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Element</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Ruling planet</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Aries</td>
+                    <td className="px-4 py-2 text-slate-700">Mesh</td>
+                    <td className="px-4 py-2 text-slate-700">21 March to 19 April</td>
+                    <td className="px-4 py-2 text-slate-700">Fire</td>
+                    <td className="px-4 py-2 text-slate-700">Mars</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Taurus</td>
+                    <td className="px-4 py-2 text-slate-700">Vrishabh</td>
+                    <td className="px-4 py-2 text-slate-700">20 April to 20 May</td>
+                    <td className="px-4 py-2 text-slate-700">Earth</td>
+                    <td className="px-4 py-2 text-slate-700">Venus</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Gemini</td>
+                    <td className="px-4 py-2 text-slate-700">Mithun</td>
+                    <td className="px-4 py-2 text-slate-700">21 May to 20 June</td>
+                    <td className="px-4 py-2 text-slate-700">Air</td>
+                    <td className="px-4 py-2 text-slate-700">Mercury</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Cancer</td>
+                    <td className="px-4 py-2 text-slate-700">Kark</td>
+                    <td className="px-4 py-2 text-slate-700">21 June to 22 July</td>
+                    <td className="px-4 py-2 text-slate-700">Water</td>
+                    <td className="px-4 py-2 text-slate-700">Moon</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Leo</td>
+                    <td className="px-4 py-2 text-slate-700">Simha</td>
+                    <td className="px-4 py-2 text-slate-700">23 July to 22 August</td>
+                    <td className="px-4 py-2 text-slate-700">Fire</td>
+                    <td className="px-4 py-2 text-slate-700">Sun</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Virgo</td>
+                    <td className="px-4 py-2 text-slate-700">Kanya</td>
+                    <td className="px-4 py-2 text-slate-700">23 August to 22 September</td>
+                    <td className="px-4 py-2 text-slate-700">Earth</td>
+                    <td className="px-4 py-2 text-slate-700">Mercury</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Libra</td>
+                    <td className="px-4 py-2 text-slate-700">Tula</td>
+                    <td className="px-4 py-2 text-slate-700">23 September to 22 October</td>
+                    <td className="px-4 py-2 text-slate-700">Air</td>
+                    <td className="px-4 py-2 text-slate-700">Venus</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Scorpio</td>
+                    <td className="px-4 py-2 text-slate-700">Vrishchik</td>
+                    <td className="px-4 py-2 text-slate-700">23 October to 21 November</td>
+                    <td className="px-4 py-2 text-slate-700">Water</td>
+                    <td className="px-4 py-2 text-slate-700">Mars</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Sagittarius</td>
+                    <td className="px-4 py-2 text-slate-700">Dhanu</td>
+                    <td className="px-4 py-2 text-slate-700">22 November to 21 December</td>
+                    <td className="px-4 py-2 text-slate-700">Fire</td>
+                    <td className="px-4 py-2 text-slate-700">Jupiter</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Capricorn</td>
+                    <td className="px-4 py-2 text-slate-700">Makar</td>
+                    <td className="px-4 py-2 text-slate-700">22 December to 19 January</td>
+                    <td className="px-4 py-2 text-slate-700">Earth</td>
+                    <td className="px-4 py-2 text-slate-700">Saturn</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Aquarius</td>
+                    <td className="px-4 py-2 text-slate-700">Kumbh</td>
+                    <td className="px-4 py-2 text-slate-700">20 January to 18 February</td>
+                    <td className="px-4 py-2 text-slate-700">Air</td>
+                    <td className="px-4 py-2 text-slate-700">Saturn</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Pisces</td>
+                    <td className="px-4 py-2 text-slate-700">Meen</td>
+                    <td className="px-4 py-2 text-slate-700">19 February to 20 March</td>
+                    <td className="px-4 py-2 text-slate-700">Water</td>
+                    <td className="px-4 py-2 text-slate-700">Jupiter</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                One slow planet colours every sign&apos;s reading right now. Saturn is in sidereal Pisces from 29 March 2025 to 3 June 2027, so Sade Sati runs for Aquarius, Pisces and Aries Moon signs, and dhaiya runs for Sagittarius and Leo Moon signs. The sign notes below say where each sign stands.
+              </p>
+            </div>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Today&apos;s Rashifal — All 12 Signs
-            </h2>
-            <p className="mb-6">
-              All twelve signs sit on this one page, so there is no need to open a new page for each sign. Read your own sign first — the love line, then the day line — and the tool above gives you today&apos;s actual lines to go with it. Each card below explains what that sign&apos;s daily reading usually points at and what to watch for, and the reading itself changes every day, so the card stays useful while the line stays fresh. The signs run in the usual order, starting with Mesh, and you can jump to any sign from the buttons above. For the full story of each sign — dates, element, and{' '}
-              <a
-                href="/love-compatibility-by-zodiac-sign/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/love-compatibility-by-zodiac-sign/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                best matches
-              </a>
-              {' '}— open the{' '}
-              <a
-                href="/zodiac-signs/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/zodiac-signs/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                zodiac signs
-              </a>{' '}
-              page.
-            </p>
-
+            {/* Sign notes */}
             <div className="space-y-6">
-              {/* 1. Mesh */}
-              <div id="aries" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+                <h3 id="mesh-aries" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mb-2 flex items-center gap-2">
                   <span className="text-2xl">♈</span>
-                  <span>1. Mesh (Aries) — March 21 to April 19</span>
+                  <span>Mesh (Aries)</span>
                 </h3>
-                <p>
-                  Aries charges at the day headfirst, and its daily line usually rewards that directness — saying what you feel plainly, and listening the same way, is where the sign does its best work in love. When the reading points at energy, spend it on the thing you have been putting off, and keep one promise from yesterday.
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Mars rules Mesh, a fire sign. Its daily reading looks at courage, new starts and quick decisions. Saturn stands in the 12th house from Mesh, so this is the first phase of Sade Sati, when expenses and rest need more attention than new launches.
                 </p>
               </div>
 
-              {/* 2. Vrishabh */}
-              <div id="taurus" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+                <h3 id="vrishabh-taurus" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mb-2 flex items-center gap-2">
                   <span className="text-2xl">♉</span>
-                  <span>2. Vrishabh (Taurus) — April 20 to May 20</span>
+                  <span>Vrishabh (Taurus)</span>
                 </h3>
-                <p>
-                  Taurus moves slowly and means it, so the sign&apos;s daily line is usually about comfort, money, and the steady things rather than sudden moves. In love, patience is the theme — a quiet partner needs time, not pressure, and a slow, kind word lands better than a grand gesture.
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Venus rules Vrishabh, an earth sign. Its daily reading looks at money, comfort and steady routines, and at what is worth keeping. Saturn stands in the 11th house from Vrishabh, the house of gains, so steady effort through friends and networks carries extra weight.
                 </p>
               </div>
 
-              {/* 3. Mithun */}
-              <div id="gemini" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+                <h3 id="mithun-gemini" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mb-2 flex items-center gap-2">
                   <span className="text-2xl">♊</span>
-                  <span>3. Mithun (Gemini) — May 21 to June 20</span>
+                  <span>Mithun (Gemini)</span>
                 </h3>
-                <p>
-                  Gemini runs on talk, and its daily line often turns on a single conversation — a message sent in the morning, or one that has been avoided for days. In love, honesty in small things does the heavy lifting: say the small truth now and the big one gets easier later.
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Mercury rules Mithun, an air sign. Its daily reading looks at messages, learning and short trips, and at what needs a clear answer. With the Moon moving fast, a Mithun reading can turn on a single conversation, so the morning note is worth reading before the day fills up.
                 </p>
               </div>
 
-              {/* 4. Kark */}
-              <div id="cancer" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+                <h3 id="kark-cancer" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mb-2 flex items-center gap-2">
                   <span className="text-2xl">♋</span>
-                  <span>4. Kark (Cancer) — June 21 to July 22</span>
+                  <span>Kark (Cancer)</span>
                 </h3>
-                <p>
-                  Cancer guards home and closeness above everything, so the sign&apos;s daily line usually points inward — rest, family, and the people who feel safe. In love, a quiet evening together beats a busy one, and looking after yourself first is not laziness; on a Cancer day it is the useful thing.
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  The Moon rules Kark, a water sign. Its daily reading looks at home, family and mood, and at where to draw a kind line. Jupiter is moving through Kark in 2026, so growth, learning and confidence run through the sign&apos;s readings this year.
                 </p>
               </div>
 
-              {/* 5. Singh */}
-              <div id="leo" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+                <h3 id="simha-leo" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mb-2 flex items-center gap-2">
                   <span className="text-2xl">♌</span>
-                  <span>5. Singh (Leo) — July 23 to August 22</span>
+                  <span>Simha (Leo)</span>
                 </h3>
-                <p>
-                  Leo loves warmth and being seen, and its daily line usually plays on pride — praise given out loud, and praise accepted without deflecting it. In love, generosity is the move: the sign is at its best when it celebrates its partner instead of competing with them.
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  The Sun rules Simha, a fire sign. Its daily reading looks at recognition, authority and being seen, and at where pride helps or gets in the way. Saturn stands in the 8th house from Simha, so this is a dhaiya period, when shared money and deep study need patience.
                 </p>
               </div>
 
-              {/* 6. Kanya */}
-              <div id="virgo" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+                <h3 id="kanya-virgo" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mb-2 flex items-center gap-2">
                   <span className="text-2xl">♍</span>
-                  <span>6. Kanya (Virgo) — August 23 to September 22</span>
+                  <span>Kanya (Virgo)</span>
                 </h3>
-                <p>
-                  Virgo notices the detail everyone else walks past, so the sign&apos;s daily line is usually practical — a small fix now that saves a bigger problem later. In love, care shows up as doing: one useful thing for your partner says more than a long message.
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Mercury rules Kanya, an earth sign. Its daily reading looks at work, health and detail, and at the small fix that unblocks the day. Kanya readings lean practical: finish the pending task, check the numbers twice, and keep the routine simple.
                 </p>
               </div>
 
-              {/* 7. Tula */}
-              <div id="libra" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+                <h3 id="tula-libra" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mb-2 flex items-center gap-2">
                   <span className="text-2xl">♎</span>
-                  <span>7. Tula (Libra) — September 23 to October 22</span>
+                  <span>Tula (Libra)</span>
                 </h3>
-                <p>
-                  Libra weighs everything, and the daily line for this sign usually turns on balance — something that feels unfair is better raised gently today than stored up for later. The love line is the part most Libra readers open first, which is why tula love rashifal is asked for so often, and a shared decision made together holds better than one made alone.
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Venus rules Tula, an air sign. Its daily reading looks at partnerships, balance and fair dealing, and at the conversation that sets the day. Tula is the sign most readers check for love, and a tula love rashifal is simply the love part of Tula&apos;s daily reading.
                 </p>
               </div>
 
-              {/* 8. Vrishchik */}
-              <div id="scorpio" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+                <h3 id="vrishchik-scorpio" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mb-2 flex items-center gap-2">
                   <span className="text-2xl">♏</span>
-                  <span>8. Vrishchik (Scorpio) — October 23 to November 21</span>
+                  <span>Vrishchik (Scorpio)</span>
                 </h3>
-                <p>
-                  Scorpio feels things deeply and keeps them close, so the sign&apos;s daily line usually points at a private conversation rather than a public gesture. Trust your first reading of a person — on a Scorpio day it is usually right — and keep one thing to yourself until you are sure of it.
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Mars rules Vrishchik, a water sign. Its daily reading looks at shared money, change and research, and at what is better kept private. Vrishchik readings often point to the deep work of the day: the account to fix, the study to finish, the talk to have behind closed doors.
                 </p>
               </div>
 
-              {/* 9. Dhanu */}
-              <div id="sagittarius" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+                <h3 id="dhanu-sagittarius" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mb-2 flex items-center gap-2">
                   <span className="text-2xl">♐</span>
-                  <span>9. Dhanu (Sagittarius) — November 22 to December 21</span>
+                  <span>Dhanu (Sagittarius)</span>
                 </h3>
-                <p>
-                  Sagittarius needs room and honesty in equal measure, and its daily line usually pairs the two — a joke at the right moment softens a hard truth, and a straight answer now saves a misunderstanding later. Even a short trip clears the head, and a new idea is worth writing down before it fades.
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Jupiter rules Dhanu, a fire sign. Its daily reading looks at learning, travel and teachers, and at the bigger picture behind a small decision. Saturn stands in the 4th house from Dhanu, so this is a dhaiya period, when home, property and steady routine ask for attention.
                 </p>
               </div>
 
-              {/* 10. Makar */}
-              <div id="capricorn" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+                <h3 id="makar-capricorn" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mb-2 flex items-center gap-2">
                   <span className="text-2xl">♑</span>
-                  <span>10. Makar (Capricorn) — December 22 to January 19</span>
+                  <span>Makar (Capricorn)</span>
                 </h3>
-                <p>
-                  Capricorn builds slowly and remembers promises, so the sign&apos;s daily line is usually about steady work rather than bursts of effort. In love, reliability is the whole message — show up when you said you would, and that is enough.
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Saturn rules Makar, an earth sign. Its daily reading looks at career, discipline and long plans, and at the slow work that pays later. Saturn has moved on from the signs around Makar, so its Sade Sati is over, and Saturn now stands in the 3rd house, a traditionally favourable place.
                 </p>
               </div>
 
-              {/* 11. Kumbh */}
-              <div id="aquarius" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+                <h3 id="kumbh-aquarius" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mb-2 flex items-center gap-2">
                   <span className="text-2xl">♒</span>
-                  <span>11. Kumbh (Aquarius) — January 20 to February 18</span>
+                  <span>Kumbh (Aquarius)</span>
                 </h3>
-                <p>
-                  Aquarius thinks sideways, so the sign&apos;s daily line often starts with a strange idea that deserves a hearing — a friend&apos;s odd suggestion may be the useful one. In love, space is the gift: give your partner room to be themselves and they come closer on their own.
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Saturn rules Kumbh, an air sign. Its daily reading looks at friends, ideas and networks, and at the group effort that moves a plan forward. Saturn is in the 2nd house from Kumbh, so this is the last phase of Sade Sati, when money, family and careful speech matter most.
                 </p>
               </div>
 
-              {/* 12. Meen */}
-              <div id="pisces" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+                <h3 id="meen-pisces" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display mb-2 flex items-center gap-2">
                   <span className="text-2xl">♓</span>
-                  <span>12. Meen (Pisces) — February 19 to March 20</span>
+                  <span>Meen (Pisces)</span>
                 </h3>
-                <p>
-                  Pisces leads with kindness, and the sign&apos;s daily line usually turns on a small act of care — a message, a remembered detail — that means more than a big plan. Trust your feelings, but check the facts once before acting on them.
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Jupiter rules Meen, a water sign. Its daily reading looks at rest, compassion and sleep, and at what to let go of. Saturn sits on Meen itself, so this is the peak phase of Sade Sati, a weighty period when structure, rest and honest priorities help most.
                 </p>
               </div>
             </div>
-
-            <p className="mt-4">
-              The list above covers every sign, A to Z, but the tool offers one more way in: by name. The first letter of your name points to a rashi through the old Janmakshar method, and that rashi gives your{' '}
-              <a
-                href="/zodiac-signs/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/zodiac-signs/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                zodiac signs
-              </a>{' '}
-              reading — a little less exact than the date-of-birth check, so confirm it with your birth date when you can. If you have never worked out your sign at all, start with the birth date; it is the surest of the three ways in.
-            </p>
           </section>
 
-          <figure className="my-8">
+          {/* Section: How the daily rashifal is calculated */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <Compass className="w-3.5 h-3.5 text-rose-600" />
+                <span>The Method</span>
+              </div>
+              <h2 id="how-rashifal-calculated" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                How the daily rashifal is calculated
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The daily reading starts with the Moon, and that is how rashifal today is worked out. The Moon circles the zodiac in 27.3 days and changes sign about every 2.25 days, so it is the fastest body in the chart and the one that sets the tone of the day. The astrologer finds which sign the Moon is in, then counts that sign from your rashi as the 1st house. That count is the Chandra gochar, and it gives the day its theme.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Each house has a settled theme in the tradition. The Moon is read as supportive in the 1st, 3rd, 6th, 7th, 10th and 11th houses from your rashi, and more testing in the 4th, 8th and 12th. The 2nd, 5th and 9th are mixed and depend on the other planets. When the Moon stands in the 8th house from your rashi, the day is called Chandrashtama, and tradition puts off new work and big decisions on it.
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                <caption className="sr-only">The Moon&apos;s house from your rashi and the traditional theme for the day</caption>
+                <thead>
+                  <tr className="bg-slate-900 text-white">
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Moon&apos;s house from your rashi</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Traditional theme for the day</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">1st</td>
+                    <td className="px-4 py-2 text-slate-700">Focus on self, energy, new starts</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">2nd</td>
+                    <td className="px-4 py-2 text-slate-700">Money, family talk, food, speech</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">3rd</td>
+                    <td className="px-4 py-2 text-slate-700">Courage, short travel, siblings, communication</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">4th</td>
+                    <td className="px-4 py-2 text-slate-700">Home, mother, comfort; mood can feel heavy</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">5th</td>
+                    <td className="px-4 py-2 text-slate-700">Creativity, children, romance, study</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">6th</td>
+                    <td className="px-4 py-2 text-slate-700">Competition, health routines, clearing debts or tasks</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">7th</td>
+                    <td className="px-4 py-2 text-slate-700">Partnerships, spouse, meetings, contracts</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">8th</td>
+                    <td className="px-4 py-2 text-slate-700">Chandrashtama: caution, avoid risky decisions</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">9th</td>
+                    <td className="px-4 py-2 text-slate-700">Luck, elders, teachers, dharma, long journeys</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">10th</td>
+                    <td className="px-4 py-2 text-slate-700">Career, reputation, visibility at work</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">11th</td>
+                    <td className="px-4 py-2 text-slate-700">Gains, friends, networks, wishes fulfilled</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">12th</td>
+                    <td className="px-4 py-2 text-slate-700">Expenses, rest, sleep, spiritual retreat</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Horoscope predictions change every day because the Moon keeps moving: a new house count each morning means a new theme, even when the slower planets stay put. The day&apos;s panchang adds four more layers: the tithi, the lunar day; the nakshatra, the Moon&apos;s star; the yoga, the Sun-Moon angle; and the karana. There are 27 nakshatras, each 13 degrees 20 minutes wide, and the Moon spends about one day in each. The same panchang that fixes the rashifal also lists the tithi for fasts and the dates of upcoming festivals.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The slower planets set the background. The Sun spends roughly a month in each sign, so it shapes the month, while Jupiter, Saturn and Rahu-Ketu take months or years to move, so they shape the year.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The nine planets today, the Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu and Ketu, are the raw material of the reading, and their positions are worked out from an ephemeris in the sidereal zodiac. The tropical and sidereal zodiacs differ by about 24 degrees, which is why two sites can show different signs for the same day. That gap comes from the precession of the equinoxes.
+              </p>
+            </div>
+          </section>
+
+          {/* Section: Rashifal by date of birth */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <Calendar className="w-3.5 h-3.5 text-rose-600" />
+                <span>By Date of Birth</span>
+              </div>
+              <h2 id="rashifal-by-date-of-birth" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Rashifal by date of birth
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Rashifal today by date of birth starts with your Moon sign, and your Moon sign comes from your birth chart. You need the birth date, the birth time and the place of birth, because the Moon can change sign during the day you were born. The Moon stays in one sign for about 54 hours, so the date alone is usually enough, and the time only decides the matter on the day the Moon changes sign.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                A rashifal as per date of birth is the same reading as any daily rashifal, and a daily horoscope by date of birth is the same idea in English, with the Moon sign fixed by your birth details instead of guessed from a date range. A today horoscope by date of birth works the same way, and a rashifal according to date of birth is simply the same phrase in different words. If you have no birth time at all, read the rashifal for both signs on either side of the change and see which fits your life better. Readers also search for date of birth se rashifal, the same idea in Hindi.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                There is a second way to find your rashi, by name. In many Indian families a baby&apos;s name is picked from syllables linked to the birth nakshatra, and each part of a nakshatra belongs to a rashi, so the first syllable of your name points to your naam rashi.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                This helps when you have no birth details at all, but it is only as accurate as the way your name was chosen. If your name was not picked by nakshatra, your naam rashi may not be your real Moon sign. A{' '}
+                <a
+                  href="/birth-chart-calculator/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/birth-chart-calculator/');
+                  }}
+                  className="text-rose-600 hover:underline font-semibold"
+                >
+                  birth chart calculator
+                </a>{' '}
+                gives your Moon sign from your birth details, and that is the surer route.
+              </p>
+            </div>
+          </section>
+
+          <figure>
             <img
               src={rashifalTodayMorningTeaImage}
               alt="Reading the morning rashifal with a cup of tea by the window"
@@ -634,195 +843,200 @@ export const RashifalTodayPage: React.FC<Props> = ({ onNavigate }) => {
               className="w-full rounded-2xl object-cover"
             />
             <figcaption className="mt-2 text-center text-xs text-slate-500">
-              A quiet minute with tea and the morning reading — love line first, then the day.
+              A quiet minute with tea and the morning reading. Love line first, then the day.
             </figcaption>
           </figure>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Love Rashifal Today
-            </h2>
-            <p>
-              Love comes first on this page because this is a love site, and the result card puts the love line at the top for exactly that reason. The love line is the first thing you see when you open love rashifal today — one short line about love for your sign, then the rest of the day underneath it. That love line is the part of the reading worth reading twice: once in the morning, and once before you act on it.
-            </p>
-            <p className="mt-3">
-              Hindi readers usually ask for it by name — aaj ka rashifal love — and the tool answers in either language, love first, then the day. If one day feels too narrow, the weekly love rashifal looks at the whole week instead: the same signs, a slower rhythm, and a better sense of whether a pattern is building or just one day&apos;s mood.
-            </p>
-            <p className="mt-3">
-              In Hindi, love is prem, so the love reading often travels under that word — and dainik, meaning daily, marks the readings that refresh every morning rather than once a week. On Valentine&apos;s Day the same love line is the one to read, and if you want a number instead of a line, the{' '}
-              <a
-                href="/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                love calculator
-              </a>{' '}
-              on the home page scores two names for you. The love line itself never pretends to be more than it is: one short read on love for your sign today, to take as a nudge, not a verdict.
-            </p>
-            <p className="mt-3">
-              What the love line actually gives you is one thing to carry into the day: a good moment to talk, a warning to wait, or a small thing to do for the person you love. Read it in the morning, hold it lightly, and let the rest of the day — the work line, the mood line, the lucky number — fill in around it. If the question is when the marriage itself will happen, see our{' '}
-              <a
-              href="/when-will-i-get-married/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/when-will-i-get-married/');
-              }}
-              className="text-rose-600 hover:underline font-semibold"
-              >
-              When Will I Get Married
-              </a>
-              {' '}page.
-            </p>
+          {/* Section: Love rashifal today */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <Heart className="w-3.5 h-3.5 text-rose-600" />
+                <span>Love</span>
+              </div>
+              <h2 id="love-rashifal-today" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Love rashifal today
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Aaj ka love rashifal is the love part of the daily reading: how the day looks for couples, for singles and for talks that matter. It is read from the 5th house for romance and the 7th house for partnership, and from Venus, the planet of love and comfort. A good day in this part of the reading means conversations go smoothly and small gestures land well, while a cautious day means slow down and say less.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The same reading covers the week as well. A weekly love rashifal follows the Moon through about three sign changes in seven days, so it reads as three daily moods rather than one steady week. For the daily love note itself, the{' '}
+                <a
+                  href="/love-horoscope/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/love-horoscope/');
+                  }}
+                  className="text-rose-600 hover:underline font-semibold"
+                >
+                  love horoscope
+                </a>{' '}
+                on this site gives the love reading for each sign.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                A tula love rashifal is a common search, because Libra is the sign of partnership itself. The advice stays the same whatever the sign: read the note, take the nudge, and leave the big decisions for a calm day.
+              </p>
+            </div>
           </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Rashifal by Date of Birth
-            </h2>
-            <p>
-              Your birth date is the surest way into your reading, and the tool is built around it: enter the date and it works out the Moon&apos;s sign for that day, which gives your rashi, which gives today&apos;s rashifal. That is rashifal by date of birth in practice — not a form to fill in for its own sake, but the shortest route to the right sign. The English name for the same finding is a daily horoscope by date of birth, and the tool covers it in the same step, since the rashi comes from the same date either way. Enter the date and the tool works out your rashifal as per date of birth — the Moon&apos;s sign on the day you were born, read as today&apos;s line. Also explore our{' '}
-              <a
-                href="/love-calculator-by-date-of-birth/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/love-calculator-by-date-of-birth/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                love calculator by date of birth
-              </a>{' '}
-              tool.
-            </p>
-            <p className="mt-3">
-              The date alone is usually enough, because the Moon stays in one sign for about two and a half days — only the exact degree is approximate without the time. Adding the birth time sharpens the reading, and the full chart with houses and planets needs it, which is why the{' '}
-              <a
-                href="/birth-chart-calculator/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/birth-chart-calculator/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                birth chart calculator
-              </a>{' '}
-              and{' '}
-              <a
-                href="/kundali/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/kundali/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                kundali
-              </a>{' '}
-              page ask for it. For today&apos;s rashifal, though, the date on its own does the job.
-            </p>
-            <p className="mt-3">
-              Someone born today gets a reading from today&apos;s Moon sign, exactly like anyone else — the tool takes the birth date, works out the rashi, and shows the line. A birthday reading is the same shape as any other day&apos;s: love first, then the day, then the lucky number. There is nothing special to do for it, and nothing special to fear from it either — a birthday rashifal is a nudge for the year ahead, not a verdict on it.
-            </p>
-            <p className="mt-3">
-              The signs and their dates are the same everywhere in the world; only the time zone changes, and the tool works from your date, not your place. A longer, more detailed reading is still the same daily line with more written around it — the useful part stays the love line and the day line, and the extra words only help if they say something new about your sign.
-            </p>
+          {/* Section: Rashifal today in Hindi */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <Flame className="w-3.5 h-3.5 text-rose-600" />
+                <span>Hindi</span>
+              </div>
+              <h2 id="rashifal-today-in-hindi" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Rashifal today in Hindi
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Aaj ka rashifal hindi is the same daily reading in Hindi, and most Indian astrology sites publish both versions side by side. Readers type aj ka rashifal when they want the quick Hindi spelling, and aaj ka rashifal hindi when they want the full Hindi page. The Hindi names of the signs are Mesh, Vrishabh, Mithun, Kark, Simha, Kanya, Tula, Vrishchik, Dhanu, Makar, Kumbh and Meen.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Hindi is the reason these pages draw such large readership. Hindi was the mother tongue of 43.63 percent of Indians, about 528 million people, in Census 2011, and 57.11 percent spoke Hindi as a first, second or third language. A Hindi rashifal page therefore reaches readers who never search in English, and the English and Hindi readings say the same thing.
+              </p>
+            </div>
           </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Rashifal Today in Hindi
-            </h2>
-            <p>
-              Hindi readers reach this page in Hindi, and the reading they want is rashifal today in hindi — today&apos;s line, in their own language. Most of them ask for it as aaj ka rashifal — sometimes typed as aj ka rashifal — the everyday phrase for today&apos;s reading. The tool answers all of them the same way: enter the birth date, and the line appears in English here, with the Hindi phrases on this page showing what to ask for.
-            </p>
-            <p className="mt-3">
-              A lot of Hindi searches are not statements but questions — aaj ka rashifal kya hoga, what will today&apos;s rashifal be — and the tool is built to answer exactly that kind of ask. You do not need the right wording or the formal phrase: a birth date is enough, and the reading it returns is the answer to the question, in plain lines you can read in under a minute.
-            </p>
-            <p className="mt-3">
-              Dainik means daily, and the daily reading is the one that refreshes every morning — yesterday&apos;s line never stands in for today&apos;s. Behind most Hindi searches sits one plain question: how will today go? The reading answers it in three short parts — the love line, the day line, and the lucky number — and the honest answer is always a shape for the day, never a promise about it.
-            </p>
-            <p className="mt-3">
-              Ank means number, and the lucky number is a traditional part of the reading: the tool shows it beside today&apos;s rashifal, as a small extra to carry through the day. It is not a lottery pick, and this site never gives lottery numbers — if numbers themselves interest you, our{' '}
-              <a
-                href="/numerology-calculator/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/numerology-calculator/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                numerology calculator
-              </a>{' '}
-              or{' '}
-              <a
-                href="/numerology/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/numerology/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                numerology
-              </a>{' '}
-              section goes deeper into what your numbers say. The reading itself stays live in the only sense that matters: it is always today&apos;s, and tomorrow brings a new one.
-            </p>
-            <p className="mt-3">
-              The love half works in Hindi as well: readers ask for aaj ka love rashifal, and the tool gives the love line first, in Hindi words, with the rest of the day after it. The name check and the birthday check both work in Hindi the same way they work in English — if the name is what you have, test it on our{' '}
-              <a
-                href="/name-compatibility/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/name-compatibility/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                name compatibility
-              </a>{' '}
-              page, where two names are read together. This page stays in English throughout, and the Hindi phrases on it are there so Hindi readers can find the reading they asked for.
-            </p>
-            <p className="mt-3">
-              Kal ka rashifal is tomorrow&apos;s reading, and it arrives when the day changes — never before. The tool on this page always shows today, so there is no need to check twice in one day, and no way to read tomorrow&apos;s line early. Come back in the morning and the new line will be waiting.
-            </p>
+          {/* Section: Daily, weekly, monthly and yearly rashifal */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <Clock className="w-3.5 h-3.5 text-rose-600" />
+                <span>Daily, Weekly, Yearly</span>
+              </div>
+              <h2 id="daily-weekly-yearly" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Daily, weekly, monthly and yearly rashifal
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                A daily rashifal follows the Moon, so it changes every day. A weekly rashifal follows the Moon through about three signs, a monthly rashifal follows the Sun through one sign, and a yearly rashifal follows the slow planets, Jupiter, Saturn and Rahu-Ketu. The longer the span, the broader the reading, and the daily one is the only one that speaks to today.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Old yearly archives stay online long after their year ends. The love rashifal 2022 and love rashifal 2023 pages still appear in search, but they describe past years, so only the daily reading applies to today. If a page shows a year in its title, check that the year is the current one before you read it as today&apos;s guidance.
+              </p>
+            </div>
           </section>
 
-          <section>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mt-8 mb-4">
-              Daily Horoscope — App, Accuracy and How to Read It
-            </h2>
-            <p>
-              A daily horoscope app puts the reading on your phone, and plenty of readers keep one — but this page needs no install at all. Enter your date of birth in the tool above and today&apos;s rashifal appears in the browser, free, in under a minute. If you already have an app you like, keep it; the reading here is the same day&apos;s line either way, and the tool is the faster way to reach it.
-            </p>
-            <p className="mt-3">
-              Are daily horoscopes accurate? It is the question most readers ask after their first reading, and the honest answer starts with what a daily reading is: one line for a whole sign, not a personal prediction. Some days it fits well and some days it fits less, so take the useful part and leave the rest — and never make a big decision on one day&apos;s line alone. The reading describes the day&apos;s shape; it does not fix your fate. For the deeper question of how two people fit together over years rather than a day, compare charts on our{' '}
-              <a
-                href="/kundali-matching/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/kundali-matching/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                kundali matching
-              </a>{' '}
-              page or check Tamil compatibility with our{' '}
-              <a
-                href="/porutham/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/porutham/');
-                }}
-                className="text-rose-600 hover:underline font-semibold"
-              >
-                thirumana porutham
-              </a>{' '}
-              guide.
-            </p>
-            <p className="mt-3">
-              Read the love line first, then the day line, then the lucky number — in that order, every morning, and the whole thing takes less than a minute. A couple can read the love line together, and a relationship reading is the same love line seen from two sides at once. Keep it light when it is light: a horoscope can be fun without being taken literally, and the best use of one is a nudge toward the conversation you have been putting off.
-            </p>
+          {/* Section: Today's lucky number and lucky colour */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <Sparkles className="w-3.5 h-3.5 text-rose-600" />
+                <span>Lucky Number &amp; Colour</span>
+              </div>
+              <h2 id="lucky-number-colour" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                Today&apos;s lucky number and lucky colour
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Every sign has a lucky number and a lucky colour, and both come from its ruling planet, not from the sign itself. The numbers are planetary: Sun 1, Moon 2, Jupiter 3, Rahu 4, Mercury 5, Venus 6, Ketu 7, Saturn 8, Mars 9. A sign inherits the number of its ruler, so two signs that share a ruler share a number.
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                <caption className="sr-only">Each planet, its lucky number, traditional colours and weekday</caption>
+                <thead>
+                  <tr className="bg-slate-900 text-white">
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Planet</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Number</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Traditional colours</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Weekday</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Sun</td>
+                    <td className="px-4 py-2 text-slate-700">1</td>
+                    <td className="px-4 py-2 text-slate-700">Orange, gold</td>
+                    <td className="px-4 py-2 text-slate-700">Sunday</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Moon</td>
+                    <td className="px-4 py-2 text-slate-700">2</td>
+                    <td className="px-4 py-2 text-slate-700">White, silver</td>
+                    <td className="px-4 py-2 text-slate-700">Monday</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Mars</td>
+                    <td className="px-4 py-2 text-slate-700">9</td>
+                    <td className="px-4 py-2 text-slate-700">Red</td>
+                    <td className="px-4 py-2 text-slate-700">Tuesday</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Mercury</td>
+                    <td className="px-4 py-2 text-slate-700">5</td>
+                    <td className="px-4 py-2 text-slate-700">Green</td>
+                    <td className="px-4 py-2 text-slate-700">Wednesday</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Jupiter</td>
+                    <td className="px-4 py-2 text-slate-700">3</td>
+                    <td className="px-4 py-2 text-slate-700">Yellow</td>
+                    <td className="px-4 py-2 text-slate-700">Thursday</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Venus</td>
+                    <td className="px-4 py-2 text-slate-700">6</td>
+                    <td className="px-4 py-2 text-slate-700">White, pink</td>
+                    <td className="px-4 py-2 text-slate-700">Friday</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 text-slate-700">Saturn</td>
+                    <td className="px-4 py-2 text-slate-700">8</td>
+                    <td className="px-4 py-2 text-slate-700">Blue, black</td>
+                    <td className="px-4 py-2 text-slate-700">Saturday</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Rahu is 4 and Ketu is 7 in this system, but neither number appears as a sign&apos;s lucky number, because Rahu and Ketu rule no sign. The colours track the same planetary links: Mars is red, Mercury is green, Jupiter is yellow, Saturn is black and dark blue, and the Moon is white and silver. These are traditional associations, not causes, and the tradition itself does not claim that a colour brings a result.
+              </p>
+            </div>
           </section>
-        </article>
+
+          {/* Section: How accurate is rashifal */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+                <Compass className="w-3.5 h-3.5 text-rose-600" />
+                <span>Accuracy</span>
+              </div>
+              <h2 id="how-accurate-is-rashifal" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+                How accurate is rashifal
+              </h2>
+            </div>
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                A 12-sign rashifal is written for roughly one twelfth of the population, so it shows broad trends, not a personal reading. Your lagna, your running dasha and the rest of your chart decide how much of a sign reading applies to you, and a birth chart is where that gets answered. A daily note is best read as a nudge: slow down, speak gently, finish pending work, or call an elder.
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                The sharpest test of astrology ran in 1985. In Carlson&apos;s double-blind test published in Nature, astrologers matched natal charts to the correct personality profile in 40 of 116 trials, 34 percent, against 33 percent by chance, after predicting at least 50 percent. A 2009 reanalysis by Ertel found a small, marginally significant advantage in the same data, at p = .054, and said it did not establish astrology empirically. One study cannot settle the question, but it sets the honest limit: a sign reading is guidance, not a forecast.
+              </p>
+            </div>
+          </section>
+
+          {/* Closing */}
+          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-3xl space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Rashifal today is a short morning habit: find your Moon sign, read its note, and carry the nudge into the day. The method is old, the sky is new each morning, and the reading is only as good as the chart behind it. Explore more daily astrology tools on Calculate Love, from the birth chart calculator to the love horoscope, and read the note as guidance, not as a verdict.
+              </p>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Disclaimer: this reading is general guidance based on the traditional Vedic method, and it is not medical, legal or financial advice.
+              </p>
+            </div>
+          </section>
+        </div>
 
         {/* FAQs */}
         <div className="mt-16">

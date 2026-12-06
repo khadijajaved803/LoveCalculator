@@ -2,19 +2,20 @@ import React from 'react';
 import { SEOHead } from '../components/SEOHead';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { RelatedTools } from '../components/RelatedTools';
-import { FAQSection, FAQItem } from '../components/FAQSection';
+import { RelatedArticles } from '../components/RelatedArticles';
+import { FAQSection } from '../components/FAQSection';
 import { PoruthamTool } from '../components/PoruthamTool';
 import poruthamWeddingImage from '../assets/images/porutham-matching-wedding.webp';
 import poruthamChartsImage from '../assets/images/porutham-matching-charts.webp';
 import {
   Sparkles,
-  Heart,
-  ShieldCheck,
-  CheckCircle2,
   Calendar,
   Layers,
-  ArrowRight,
-  HelpCircle,
+  BookOpen,
+  ShieldCheck,
+  Moon,
+  Heart,
+  Lightbulb,
 } from 'lucide-react';
 
 interface Props {
@@ -22,51 +23,46 @@ interface Props {
 }
 
 export const PoruthamPage: React.FC<Props> = ({ onNavigate }) => {
-  const faqs: FAQItem[] = [
+  const faqs = [
     {
       question: 'What is thirumana porutham?',
       answer:
-        'Thirumana porutham is Tamil marriage matching: the comparison of two jathagams (birth charts) on 10 poruthams — Dina, Gana, Mahendra, Sthree Deergha, Yoni, Rasi, Rasi Adhipathi, Vasya, Rajju and Vedha — before a wedding. "Thirumanam" means marriage and "porutham" means matching. Enter both partners\' dates of birth in the tool above and you get the 10-porutham table and the verdict in one report.',
+        'Thirumana porutham is the Tamil method for matching a bride and groom before the wedding, built on the two birth stars and the two Moon signs. Ten checks are scored one by one, and the total tells the family how the pair fits together.',
     },
     {
-      question: 'How many poruthams are there?',
+      question: 'How many poruthams should match for marriage?',
       answer:
-        'There are 10 poruthams in thirumana porutham: Dina, Gana, Mahendra, Sthree Deergha, Yoni, Rasi, Rasi Adhipathi, Vasya, Rajju and Vedha. The table in the "10 Poruthams" section above lists all 10 with what each one checks. A "10 porutham matching table" is that same list, written out from the two charts.',
+        'Six out of ten is the usual minimum, and both Rajju and Vedha need to agree. Seven or more counts as strong, and eight or more as excellent. Even then, the number is only a starting point, and the astrologer reads the whole chart before deciding.',
     },
     {
-      question: 'Which porutham is most important for marriage?',
+      question: 'Can I marry without Rajju porutham?',
       answer:
-        'Rajju Porutham and Vedha Porutham are the most important — both must pass. After those, Dina, Gana, Mahendra and Sthree Deergha are read most carefully. A match with 9 or 10 poruthams and both must-pass poruthams clear is considered excellent; 7 or 8 with Rajju and Vedha clear is considered good.',
+        'Most families will not proceed when Rajju fails, because Rajju is read for the longevity of the marriage. An experienced astrologer may find mitigating factors in the charts, and some same-rajju pairs count as partly present, but this is not a decision to make from a calculator alone.',
     },
     {
-      question: 'Can I check porutham by date of birth only?',
+      question: 'What is the difference between thirumana porutham and kundali matching?',
       answer:
-        'Yes. Choose the "by date of birth" mode. The tool finds each person\'s birth star and rasi from the date of birth and runs the full 10-porutham table. Birth time improves the chart, but the porutham matching itself is calculated from the date of birth (star), so the match still works without it.',
+        'Thirumana porutham is the South Indian system of ten equal checks, while kundali matching is the North Indian Ashtakoota system of eight kootas scored out of 36 points. They share several checks, including Gana, Yoni and Nadi, but they count them differently.',
     },
     {
-      question: 'Can I check porutham by name only?',
+      question: 'Can I check porutham without the birth time?',
       answer:
-        'Yes. Peyar porutham uses the birth star found from the first letter of each name, so it needs nothing but the two names. It is a good quick check; confirm it with the full matching by date of birth when you can.',
+        'Yes, but only partly. The birth date alone gives the birth star on most days, so a star-only natchathira porutham is possible. The full jathagam porutham needs the birth time and place, because the lagna and the planet positions depend on them.',
     },
     {
-      question: 'What is rasi porutham?',
+      question: 'Is name porutham enough for marriage?',
       answer:
-        'Rasi porutham is the moon-sign porutham: whether the bride\'s rasi and the groom\'s rasi get along. It is one of the 10 poruthams, and it is always read together with rasi adhipathi porutham, which checks whether the lords of the two rasis are friends.',
+        'No. Peyar porutham uses the name only, and a name can be changed. It is a first look, not a marriage check. A marriage decision needs the birth-based porutham and the dosham and dasa review.',
     },
     {
-      question: 'What is gana porutham?',
+      question: 'What is Chevvai dosham?',
       answer:
-        'Gana porutham is the temperament porutham: it compares the ganas (Deva, Manushya or Rakshasa) of the two birth stars. Gana porutham meaning in tamil is exactly this — the porutham of the couple\'s natures. Same-gana pairings are considered good; a Deva star with a Rakshasa star is traditionally considered a mismatch.',
+        'It is the Mars dosha, present when Mars sits in the 2nd, 4th, 7th, 8th or 12th house. When both charts carry it, the dosham cancels out. When only one chart carries it, the astrologer judges how strong it is alongside the other poruthams.',
     },
     {
-      question: 'What if porutham does not match?',
+      question: 'Does a low porutham score mean we should not marry?',
       answer:
-        'Read the table, not just the count. If Rajju or Vedha fails, the traditional advice is not to proceed with that match. If another porutham fails but Rajju and Vedha pass, families often take a second opinion from an astrologer — a single failed porutham among the other eight does not automatically cancel a match, and that is a decision for the couple and their families.',
-    },
-    {
-      question: 'Is thirumana porutham free?',
-      answer:
-        'Yes. The tool on this page is free — no sign-up, no app, no payment. The full 10-porutham table, the count out of 10 and the verdict are all free, online, in Tamil or English.',
+        'Not on its own. A low count with Rajju and Vedha agreeing is often workable, and a high count with Rajju dosha still needs care. The score is a starting point, and the astrologer reads the seventh house, dosham and dasa before giving a final word.',
     },
   ];
 
@@ -76,6 +72,8 @@ export const PoruthamPage: React.FC<Props> = ({ onNavigate }) => {
       {
         '@type': 'WebApplication',
         'name': 'Thirumana Porutham',
+        'url': 'https://calculatelove.online/porutham/',
+        'description': 'Thirumana porutham is the Tamil marriage matching of 10 poruthams by date of birth, rasi and nakshatra.',
         'applicationCategory': 'LifestyleApplication',
         'operatingSystem': 'Web browser',
         'offers': {
@@ -88,465 +86,804 @@ export const PoruthamPage: React.FC<Props> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="bg-slate-50 min-h-screen py-6 sm:py-10">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
       <SEOHead
-        title="Thirumana Porutham | Free Tamil Marriage Matching"
-        description="Check thirumana porutham free online — Tamil marriage matching by date of birth and star, with all 10 poruthams, in Tamil."
+        title="Thirumana Porutham in Tamil: 10 Porutham for Marriage Online"
+        description="Thirumana porutham is the Tamil marriage matching of 10 poruthams by date of birth, rasi and nakshatra."
         canonicalPath="/porutham/"
         schemaJson={schemaJson}
       />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <Breadcrumbs
-          items={[
-            { label: 'Home', href: '/' },
-            { label: 'Astrology', href: '/astrology/' },
-            { label: 'Thirumana Porutham', href: '/porutham/' },
-          ]}
-          onNavigate={onNavigate}
-        />
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Astrology', href: '/astrology/' },
+          { label: 'Porutham', href: '/porutham/' },
+        ]}
+        onNavigate={onNavigate}
+      />
 
-        {/* ─── Hero Section with Interactive Calculator Tool ─── */}
-        <section className="mb-14">
-          <PoruthamTool />
-        </section>
+      {/* Header Section */}
+      <div className="text-center max-w-3xl mx-auto mb-10">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold mb-3 border border-amber-200">
+          <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+          <span>Tamil Marriage Astrology</span>
+        </div>
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight font-display mb-3 text-balance">
+          Thirumana Porutham: The 10 Tamil Marriage Matches Explained
+        </h1>
+        <p className="text-sm sm:text-base text-slate-600 leading-relaxed text-balance">
+          Before a Tamil wedding is fixed, most families check one thing first: whether the two horoscopes agree. That check is thirumana porutham, and it has guided Tamil marriages for centuries. It compares the bride and groom birth stars and Moon signs across ten separate points, and it gives a clear count out of ten. This guide explains each of the ten poruthams, the rules behind them, how many should match, and what to do when they do not.
+        </p>
+        <p className="text-sm sm:text-base text-slate-600 leading-relaxed text-balance mt-3">
+          Thirumana porutham is the Tamil marriage matching system that compares the birth star and Moon sign of the bride and the groom across ten checks called poruthams. Each check either agrees or does not, and the total out of ten tells the family how well the two horoscopes fit.
+        </p>
+      </div>
 
-        {/* ─── Comprehensive Guide Copy ─── */}
-        <article className="prose prose-slate max-w-none bg-white p-6 sm:p-10 rounded-3xl shadow-xs border border-slate-100">
-          <div className="flex items-center gap-2 text-amber-700 font-bold text-xs uppercase tracking-wider mb-2">
-            <Sparkles className="w-4 h-4 text-amber-600" />
-            <span>Tamil Marriage Astrology &amp; Jathagam Matching</span>
+      {/* Calculator Tool */}
+      <div className="w-full mb-16">
+        <PoruthamTool />
+      </div>
+
+      {/* Quick answer: below the calculator so the tool sits above the fold */}
+      <blockquote className="mb-12 rounded-r-2xl border-l-4 border-amber-500 bg-amber-50/70 px-5 py-4 text-left">
+        <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+          Use the free porutham calculator above: enter the two birth details and it returns all ten poruthams at once, with the count out of ten and the Rajju and Vedha verdicts. Read{' '}
+          <a href="#how-porutham-is-calculated" className="text-amber-700 hover:underline font-semibold">
+            how porutham is calculated
+          </a>{' '}
+          to see the six steps behind the count, and what the tool can and cannot tell you.
+        </p>
+      </blockquote>
+
+      {/* Article Sections */}
+      <div className="mt-12 space-y-12">
+        {/* Section 1: The 10 poruthams at a glance */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
+              <Layers className="w-3.5 h-3.5 text-amber-600" />
+              <span>The Heart of the System</span>
+            </div>
+            <h2 id="ten-poruthams" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              The 10 poruthams at a glance
+            </h2>
           </div>
-
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-display tracking-tight mb-4">
-            Thirumana Porutham
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium">
-            Check thirumana porutham free online. Compare two jathagams for marriage and get your porutham result — by date of birth, by birth star, or by name.
-          </p>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Before a Tamil wedding is fixed, most families run a porutham matching check on the two birth charts — the bride's and the groom's — and read the answer before they read anything else. The tool above runs a porutham online check in seconds: it takes the two stars, runs all 10 poruthams, and shows you which ones match and which do not, with the verdict written plainly. There is nothing to install and nothing to pay for — the whole thing runs on this page, in your browser, and it gives you the same full table an astrologer would work out by hand. Alongside our{' '}
-            <a
-              href="/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/');
-              }}
-              className="text-amber-700 font-semibold hover:underline"
-            >
-              love calculator
-            </a>, it is the quickest way to see whether a match is worth taking further, and because it works as a thirumana porutham calculator, you do not need a separate app for it.
-          </p>
-
-          <hr className="my-8 border-slate-100" />
-
-          {/* ─── Section: What Is Thirumana Porutham? ─── */}
-          <h2 className="text-2xl font-bold text-slate-900 font-display mt-8 mb-4">
-            What Is Thirumana Porutham?
-          </h2>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            In Tamil{' '}
-            <a
-              href="/astrology/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/astrology/');
-              }}
-              className="text-amber-700 font-semibold hover:underline"
-            >
-              astrology
-            </a>, the moon's place at birth carries the most weight in a marriage reading. Your birth star and your moon sign — the natchathiram and the rasi — are read first, and the match is judged porutham by porutham, not from names or sun signs alone. That is why the report on this page looks the way it does: ten separate checks, each one scored on its own, so you can see exactly where two charts agree. The practice comes out of Tamil jothidam, the Tamil astrological tradition, and it has been the first step before fixing a wedding for generations.
-          </p>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Most people who come to this page ask for the report in Tamil words. Ask for it as thirumana porutham in tamil and you will get the birth-chart matching explained in Tamil, star by star — the jathagam is the birth chart, and the poruthams are read off it, one by one. Families planning a wedding look for a porutham for marriage tamil check before they fix a date, and the tool gives them the ten poruthams in Tamil words. Spelling changes from family to family, and nobody's chart changes with it: the stars are the same whichever way the word is written.
-          </p>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Families have used this matching for generations before fixing a marriage, and today most people run the check online first. It does not decide your marriage for you — it is a traditional guide, and the final decision is always yours. What it gives you is a clear, structured answer: how many of the 10 poruthams match, which ones they are, and whether the two must-pass poruthams — Rajju and Vedha — are clear. The fullest version of the check uses name, date of birth and birth star together, because that gives the tool the complete charts, and that is the default mode of the tool above. For an accurate thirumana porutham in tamil reading, look for all 10 poruthams checked from the correct stars — not a shortcut that checks two or three — which is why the tool shows the full table of 10 every time.
-          </p>
-
-          <figure className="my-8">
-            <img
-              src={poruthamWeddingImage}
-              alt="Bride and groom seated under jasmine garlands with brass lamps at a traditional South Indian wedding"
-              width="1200"
-              height="800"
-              loading="lazy"
-              className="w-full rounded-2xl object-cover"
-            />
-            <figcaption className="mt-2 text-center text-xs text-slate-500">
-              Porutham matching is read before a Tamil wedding is fixed, so families can see whether the two charts agree.
-            </figcaption>
-          </figure>
-
-          {/* ─── Section: Porutham by Date of Birth ─── */}
-          <h2 className="text-2xl font-bold text-slate-900 font-display mt-10 mb-4">
-            Porutham by Date of Birth
-          </h2>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Of the three ways to run the match, the date of birth is the one most families choose. A marriage porutham by date of birth needs only the two dates, and it is the most accurate of the three, because the date fixes the birth star — the nakshatra — exactly, and the star is what the matching is calculated from. Most families choose thirumana porutham by date of birth for the same reason: two dates are usually all anyone has to hand. Add the birth time and the chart gets more precise, because the time fixes the ascendant, but the matching itself works from the dates alone.
-          </p>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Run a thirumana porutham in tamil by date of birth check and the tool finds each person's star and rasi from the date, then runs the 10-porutham table. For a jathaka porutham by date of birth, the tool needs the two dates and nothing else — the stars come from the dates, and the matching follows from the stars. A jathaka porutham for marriage takes the two dates and runs the ten poruthams from them. If you only have the dates, use them: a marriage porutham online check still gives you the full 10-porutham result from the dates alone.
-          </p>
-
-          {/* ─── Section: Porutham by Star ─── */}
-          <h2 className="text-2xl font-bold text-slate-900 font-display mt-10 mb-4">
-            Porutham by Star: Natchathira Porutham and Nakshatra Porutham
-          </h2>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            If you already know both birth stars, you can skip the date of birth entirely. Pick the two stars in the tool and it runs natchathira porutham from them — the star check, and the heart of the whole thing, because five of the ten poruthams are calculated from the stars alone. The star check also goes by its Sanskrit name, nakshatra porutham: pick the two stars and the tool runs the matching from them. When both birth stars are already known, star porutham is the quickest route — no dates needed — and a natchathira porutham for marriage needs nothing more than those two stars. A marriage porutham by star is the fastest way to get the ten-row table when the stars are already known.
-          </p>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            The star decides most of the result — Dina, Gana, Yoni, Rajju and Vedha are all calculated from the two stars — but the moon sign has its own say. A rasi porutham for marriage reads the two moon signs against each other, and it is always read together with the lords of those signs, which is the next porutham in the table. Together, the star and the moon sign make up the two halves of the matching: the stars give you the poruthams, the rasi tells you whether the moon signs get along. If your stars match well, most of the score follows, and you can run a rasi porutham online check from the dates in seconds — the tool finds the rasis for you.
-          </p>
-
-          {/* ─── Section: Porutham by Name ─── */}
-          <h2 className="text-2xl font-bold text-slate-900 font-display mt-10 mb-4">
-            Porutham by Name: Peyar Porutham
-          </h2>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            When all you have is two names, the name check is the place to start. Peyar porutham takes the first letter of each name, finds the birth star that letter points to, and runs the matching from those stars. That is why so many people start here: no dates, no charts, just two names typed in. When the birth dates are not to hand, a name porutham is the right first step, and in Tamil the name check is asked for as peyar porutham in tamil. For a wedding match, thirumana peyar porutham asks for the two names and nothing else — the first letters give the stars, and the stars give the poruthams. You may also hear the name check called peru porutham, after the Tamil word peru for name.
-          </p>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Use the name check when you do not know the birth dates, or when you want a quick first look before doing the full matching by date of birth. With names alone the tool can compare stars, not the full planetary positions, so a name-only check is a good starting point — not the whole answer. If the name match looks good, confirm it with the full matching by date of birth when you can. A name porutham for marriage takes two names and returns the ten-row table, so it works as a first check before the full date-of-birth matching. Jodi porutham looks at the pair rather than the individuals — jodi means pair — so the check reads the bride and groom together, as one match. In Sanskrit words, the wedding match is called vivaha porutham, and it runs on the same ten poruthams.
-          </p>
-
-          {/* ─── Section: The 10 Poruthams ─── */}
-          <h2 className="text-2xl font-bold text-slate-900 font-display mt-10 mb-4">
-            The 10 Poruthams: The Full Matching Table
-          </h2>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            A full matching tests 10 poruthams. Below is the 10 porutham matching table families ask for before a wedding — all ten, in the traditional order, with what each one looks at and whether it must match. Read in Tamil, the list is the 10 porutham for marriage in tamil, and an astrologer writing the two charts out by hand would call the result a jathagam kattam porutham in tamil — the matching read off the two jathagam charts. The table below is also the thirumana porutham chart in tamil families ask for: the same ten, with their meanings alongside.
-          </p>
-
-          <div className="overflow-x-auto my-6">
-            <table className="w-full text-left text-xs sm:text-sm border border-slate-200 rounded-xl overflow-hidden">
-              <thead className="bg-slate-100 text-slate-800 font-semibold">
-                <tr>
-                  <th className="p-3 text-center">#</th>
-                  <th className="p-3">Porutham</th>
-                  <th className="p-3">What it checks</th>
-                  <th className="p-3 text-center">Must match?</th>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The ten poruthams are the heart of the system. Seven of them use only the two birth stars. Three of them also need the two Moon signs.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Counts always run from the bride star to the groom star, so the two sides are not interchangeable. Swap the two stars and the count changes, so porutham is not symmetric. Here is what each one checks.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">The ten poruthams, what each one checks, and whether it is read from the birth stars or the Moon signs</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Porutham</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">What it checks</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Read from</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
-                <tr><td className="p-3 text-center font-bold">1</td><td className="p-3 font-semibold">Dina Porutham</td><td className="p-3">Day-to-day well-being and longevity</td><td className="p-3 text-center text-slate-600">Yes, preferred</td></tr>
-                <tr><td className="p-3 text-center font-bold">2</td><td className="p-3 font-semibold">Gana Porutham</td><td className="p-3">Temperament and nature</td><td className="p-3 text-center text-slate-600">Yes, preferred</td></tr>
-                <tr><td className="p-3 text-center font-bold">3</td><td className="p-3 font-semibold">Mahendra Porutham</td><td className="p-3">Progeny and long married life</td><td className="p-3 text-center text-slate-600">Yes, preferred</td></tr>
-                <tr><td className="p-3 text-center font-bold">4</td><td className="p-3 font-semibold">Sthree Deergha Porutham</td><td className="p-3">The wife's well-being and long life</td><td className="p-3 text-center text-slate-600">Yes, preferred</td></tr>
-                <tr><td className="p-3 text-center font-bold">5</td><td className="p-3 font-semibold">Yoni Porutham</td><td className="p-3">Physical compatibility</td><td className="p-3 text-center text-slate-600">Yes, preferred</td></tr>
-                <tr><td className="p-3 text-center font-bold">6</td><td className="p-3 font-semibold">Rasi Porutham</td><td className="p-3">Moon-sign compatibility</td><td className="p-3 text-center text-slate-600">Yes, preferred</td></tr>
-                <tr><td className="p-3 text-center font-bold">7</td><td className="p-3 font-semibold">Rasi Adhipathi Porutham</td><td className="p-3">Friendship of the moon-sign lords</td><td className="p-3 text-center text-slate-600">Yes, preferred</td></tr>
-                <tr><td className="p-3 text-center font-bold">8</td><td className="p-3 font-semibold">Vasya Porutham</td><td className="p-3">Mutual attraction and influence</td><td className="p-3 text-center text-slate-600">Yes, preferred</td></tr>
-                <tr className="bg-rose-50/70 font-semibold"><td className="p-3 text-center font-bold text-rose-700">9</td><td className="p-3 text-rose-900 font-bold">Rajju Porutham</td><td className="p-3 text-rose-800">Longevity of the marriage itself</td><td className="p-3 text-center text-rose-700 font-bold">Must pass</td></tr>
-                <tr className="bg-rose-50/70 font-semibold"><td className="p-3 text-center font-bold text-rose-700">10</td><td className="p-3 text-rose-900 font-bold">Vedha Porutham</td><td className="p-3 text-rose-800">Obstructions between the stars</td><td className="p-3 text-center text-rose-700 font-bold">Must pass</td></tr>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Dina</td>
+                  <td className="px-4 py-2 text-slate-700">Day-to-day health and harmony</td>
+                  <td className="px-4 py-2 text-slate-700">Birth stars</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Gana</td>
+                  <td className="px-4 py-2 text-slate-700">Temperament</td>
+                  <td className="px-4 py-2 text-slate-700">Birth stars</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Mahendra</td>
+                  <td className="px-4 py-2 text-slate-700">Children and family growth</td>
+                  <td className="px-4 py-2 text-slate-700">Birth stars</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Stree Deergha</td>
+                  <td className="px-4 py-2 text-slate-700">The bride long life and standing</td>
+                  <td className="px-4 py-2 text-slate-700">Birth stars</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Yoni</td>
+                  <td className="px-4 py-2 text-slate-700">Physical compatibility</td>
+                  <td className="px-4 py-2 text-slate-700">Birth stars</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Rasi</td>
+                  <td className="px-4 py-2 text-slate-700">Family harmony</td>
+                  <td className="px-4 py-2 text-slate-700">Moon signs</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Rasi Adhipathi</td>
+                  <td className="px-4 py-2 text-slate-700">Friendship of the sign lords</td>
+                  <td className="px-4 py-2 text-slate-700">Moon signs</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Vasya</td>
+                  <td className="px-4 py-2 text-slate-700">Mutual attraction</td>
+                  <td className="px-4 py-2 text-slate-700">Moon signs</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Rajju</td>
+                  <td className="px-4 py-2 text-slate-700">Longevity of the marriage</td>
+                  <td className="px-4 py-2 text-slate-700">Birth stars</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Vedha</td>
+                  <td className="px-4 py-2 text-slate-700">Freedom from mutual affliction</td>
+                  <td className="px-4 py-2 text-slate-700">Birth stars</td>
+                </tr>
               </tbody>
             </table>
           </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The order above is the order a Tamil panchangam prints them. You will also see the same ten called jathagam porutham, and in Kerala they go by the name jathaka porutham. The names change by region, but the ten checks stay the same.
+            </p>
+          </div>
+        </section>
 
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            The tool above shows your result for each of the 10, so you can see exactly where the match is strong and where it is weak — not just a single count. Rajju and Vedha matter more than the count, which is why the tool flags them separately. A check that only counts matches and hides the table is doing half the job: read the rows, especially the two must-pass ones, before you read the number at the top.
-          </p>
+        {/* Section 2: How porutham is calculated */}
+        <section className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-lg space-y-6">
+          <div className="max-w-3xl">
+            <span className="text-xs uppercase tracking-widest text-indigo-300 font-semibold block mb-2">
+              Step by Step
+            </span>
+            <h2 id="how-porutham-is-calculated" className="text-xl sm:text-2xl md:text-3xl font-extrabold font-display">
+              How porutham is calculated
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+              A porutham check follows six steps. The birth time matters as much as the birth date, because the Moon moves into a new star roughly every day and the lagna changes about every two hours.
+            </p>
+          </div>
 
-          <h3 className="text-xl font-bold text-slate-900 font-display mt-8 mb-3">
-            1. Dina Porutham
-          </h3>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Dina porutham looks at day-to-day well-being: whether the stars promise a healthy, steady married life. The stars are counted from the bride's star to the groom's, and certain counts are read as good for daily life together. If this one does not match, the traditional reading is that everyday life together will face more friction — so families treat it as an important porutham, even though it is not one of the two must-pass ones.
-          </p>
+          <ol className="max-w-3xl list-decimal space-y-3 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <li>Collect the birth date, time and place for the bride and the groom.</li>
+            <li>Build the jathagam, the full horoscope, for each person.</li>
+            <li>Find the birth star (nakshatra) and the Moon sign (rasi) for each person.</li>
+            <li>Read the planet positions in each chart.</li>
+            <li>Score the ten poruthams one by one from the two stars and the two signs.</li>
+            <li>Review the full horoscope, including the seventh house, dosham and dasa, before deciding.</li>
+          </ol>
 
-          <h3 className="text-xl font-bold text-slate-900 font-display mt-8 mb-3">
-            2. Gana Porutham
-          </h3>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Gana porutham looks at temperament: whether the two natures get along. Every birth star belongs to one of three ganas — Deva, Manushya or Rakshasa — and the check compares them. A Deva star with a Deva star, or Manushya with Manushya, is read as a good match of natures; a Rakshasa star with a Deva star is traditionally read as a mismatch. If you have ever looked up the gana porutham meaning in tamil, what you were really asking is whether two natures will get along day after day — and that is exactly what this porutham answers. Temperament is what a couple lives with every day, so families weigh this one heavily even though it is not a must-pass porutham on its own.
-          </p>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              The first five steps give the count out of ten. The sixth step is what turns a count into a decision, because the ten poruthams alone do not cover dosham or dasa. An accurate porutham needs the correct birth time, so a wrong time can put the Moon in the wrong star and change the whole result. The full chart comes from a{' '}
+              <a
+                href="/birth-chart-calculator/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/birth-chart-calculator/');
+                }}
+                className="text-rose-300 hover:underline font-semibold"
+              >
+                birth chart calculator
+              </a>
+              , which works out the star, sign and lagna from the birth details.
+            </p>
+          </div>
+        </section>
 
-          <h3 className="text-xl font-bold text-slate-900 font-display mt-8 mb-3">
-            3. Mahendra Porutham
-          </h3>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Mahendra porutham looks at progeny and a long married life. It is counted from the stars — the groom's star counted from the bride's — and a match here is traditionally read as a sign of children and a lasting marriage. Families who pay attention to this one are asking about the future of the family, not just the couple, which is why it sits near the top of the list when the table is read.
-          </p>
+        {/* Section 3: The 10 poruthams, one by one */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+              <BookOpen className="w-3.5 h-3.5 text-indigo-600" />
+              <span>One by One</span>
+            </div>
+            <h2 id="ten-poruthams-explained" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              The 10 poruthams, one by one
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Each porutham looks at one part of married life. The sections below give the rule for each one, what it is read for, and where the sources disagree.
+            </p>
+          </div>
 
-          <h3 className="text-xl font-bold text-slate-900 font-display mt-8 mb-3">
-            4. Sthree Deergha Porutham
-          </h3>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Sthree deergha porutham looks at the wife's well-being and long life. It is counted from the groom's star counted from the bride's, and a match here is traditionally read as a sign of the wife's health and longevity. If this one does not match, families take it seriously — it is one of the poruthams read carefully even when the overall count is high. You may also see it written as stree deergha porutham.
-          </p>
+          <div className="max-w-3xl space-y-4">
+            <h3 id="dina-porutham" className="text-lg sm:text-xl font-bold text-slate-900 font-display mt-8 mb-3">
+              Dina porutham
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Dina porutham, also called Dinam, is the first of the ten. It counts from the bride star to the groom star, counting the bride star as 1, and it is read for day-to-day health and harmony. Divide the count by 9 and look at the remainder. A remainder of 2, 4, 6, 8 or 0 agrees, while a remainder of 1, 3, 5 or 7 does not.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The remainders come from the nine tara cycle. Counting from any star, the next stars are named Janma, Sampath, Vipath, Kshema, Prathyak, Sadhana, Naidhana, Mitra and Parama Mitra, then the cycle starts again. The good remainders are the tara names Sampat, Kshema, Sadhana, Mitra and Parama Mitra.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The same star, a count of 1, is not counted as a match. Families look at same-star matches separately, because some same-star pairs are accepted and others are not.
+            </p>
+          </div>
 
-          <h3 className="text-xl font-bold text-slate-900 font-display mt-8 mb-3">
-            5. Yoni Porutham
-          </h3>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Yoni porutham looks at physical compatibility. Every birth star has an animal symbol — its yoni — and the check compares the two animals: friendly animals match, hostile ones do not. It is the porutham of closeness and physical harmony between the couple, and it is one of the five the tool calculates from the stars alone.
-          </p>
+          <div className="max-w-3xl space-y-4">
+            <h3 id="gana-porutham" className="text-lg sm:text-xl font-bold text-slate-900 font-display mt-8 mb-3">
+              Gana porutham
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Gana porutham is the temperament match. The gana porutham meaning in Tamil is the temperament match: each of the 27 nakshatras belongs to one of three ganas, Deva (gentle), Manushya (human, balanced) or Rakshasa (fierce, intense), with nine stars in each gana.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">The three ganas and the nine nakshatras in each one</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Gana</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Nakshatras</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Deva</td>
+                  <td className="px-4 py-2 text-slate-700">Ashwini, Mrigashira, Punarvasu, Pushya, Hasta, Swati, Anuradha, Shravana, Revati</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Manushya</td>
+                  <td className="px-4 py-2 text-slate-700">Bharani, Rohini, Ardra, Purva Phalguni, Uttara Phalguni, Purva Ashadha, Uttara Ashadha, Purva Bhadrapada, Uttara Bhadrapada</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Rakshasa</td>
+                  <td className="px-4 py-2 text-slate-700">Krittika, Ashlesha, Magha, Chitra, Vishakha, Jyeshtha, Mula, Dhanishta, Shatabhisha</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The same gana is the best pairing. Deva with Manushya is generally accepted. A pairing that includes Rakshasa with another gana is treated with caution, and Deva with Rakshasa is the hardest pairing of all.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Rakshasa does not mean a bad person; it describes an independent, intense temperament. Two people of the same gana tend to want the same things from daily life, which is why this check sits near the top of the list.
+            </p>
+          </div>
 
-          <h3 className="text-xl font-bold text-slate-900 font-display mt-8 mb-3">
-            6. Rasi Porutham
-          </h3>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Rasi porutham looks at moon-sign compatibility: whether the bride's rasi and the groom's rasi get along. The two moon signs are counted from each other, and certain counts are traditionally read as unfavourable — unless the lords of the two rasis are friends, which is where the next porutham comes in. Asked for in Tamil, the moon-sign check is rasi porutham in tamil. For a wedding, a rasi porutham for marriage in tamil check reads the two moon signs against each other and marks the result in the table.
-          </p>
+          <div className="max-w-3xl space-y-4">
+            <h3 id="mahendra-porutham" className="text-lg sm:text-xl font-bold text-slate-900 font-display mt-8 mb-3">
+              Mahendra porutham
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Mahendra porutham, also called Mahendram, is read for children and the growth of the family. It is met when the groom star is 4th, 7th, 10th, 13th, 16th, 19th, 22nd or 25th counted from the bride star. The positions fall every three stars, which is why they form a regular pattern.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Tradition links this porutham to progeny and to the long-term prosperity of the household. When Mahendra agrees, the family reads it as a good sign for children and for the family line continuing. When it does not agree, it is one of the poruthams families weigh against the others, not a single reason to stop. The count uses the same bride-to-groom number as Dina, so the two checks are linked.
+            </p>
+          </div>
 
-          <h3 className="text-xl font-bold text-slate-900 font-display mt-8 mb-3">
-            7. Rasi Adhipathi Porutham
-          </h3>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Rasi adhipathi porutham looks at the friendship of the lords of the two moon signs. If the lord of the bride's rasi and the lord of the groom's rasi are friends, the rasi match is read as good even when the raw rasi count is not ideal. It is the porutham that rescues a weak rasi match, which is why it is always read together with rasi porutham, never alone.
-          </p>
+          <div className="max-w-3xl space-y-4">
+            <h3 id="stree-deergha-porutham" className="text-lg sm:text-xl font-bold text-slate-900 font-display mt-8 mb-3">
+              Stree Deergha porutham
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Stree Deergha porutham, also called Stree Deergham, is read for the bride long life, her well-being and her standing in the husband house. It uses the same bride-to-groom star count as Dina and Mahendra. The groom star more than 13 stars away from the bride star is the full match.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Sources disagree on the exact threshold, and that disagreement is worth knowing. Most Tamil sources use more than 13. Some calculators grade counts from 8 to 13 as half a match, and count 17 and above as the best.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The Kerala text Prasna Marga, in chapter 21 verse 26, uses more than 15. If your family astrologer uses the Prasna Marga figure, a count of 14 would not pass for them even though it passes on most online calculators. Ask which threshold the astrologer uses before you read the result.
+            </p>
+          </div>
 
-          <h3 className="text-xl font-bold text-slate-900 font-display mt-8 mb-3">
-            8. Vasya Porutham
-          </h3>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Vasya porutham looks at mutual attraction and influence: whether each partner naturally draws the other. The stars are read for whether the couple will influence each other kindly and stay drawn to each other, and a match here is traditionally read as a sign of a close, affectionate marriage.
-          </p>
+          <div className="max-w-3xl space-y-4">
+            <h3 id="yoni-porutham" className="text-lg sm:text-xl font-bold text-slate-900 font-display mt-8 mb-3">
+              Yoni porutham
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Yoni porutham is the physical compatibility check. Each nakshatra carries an animal, called its yoni. Ashwini is the horse, Bharani is the elephant and Krittika is the goat.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              When the two animals are friendly, Yoni agrees. When they are natural enemies, it does not.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The enemy pairs are well known: horse and buffalo, elephant and lion, goat and monkey, serpent and mongoose. A horse star with a buffalo star is the classic example of a Yoni mismatch. The same animal on both sides is also accepted. This porutham is read for physical ease and closeness between the couple, and it is one of the more private checks in the list.
+            </p>
+          </div>
 
-          <h3 className="text-xl font-bold text-slate-900 font-display mt-8 mb-3">
-            9. Rajju Porutham
-          </h3>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Rajju porutham looks at the longevity of the marriage itself — and it is one of the two must-pass poruthams. The check looks at five rajju knots, from the feet to the head, to see whether the couple's stars fall in the same knot. If both stars fall in the same rajju, the porutham fails, and the traditional reading is that the marriage itself will not last. That is why some families run a rajju porutham calculator on its own first, before the other nine — a failed Rajju ends the discussion, whatever the count of the other nine. The tool above includes Rajju as row 9 of the same table, flagged as must-pass: a match that fails rajju porutham is not recommended, whatever the other nine say.
-          </p>
+          <div className="max-w-3xl space-y-4">
+            <h3 id="rasi-porutham" className="text-lg sm:text-xl font-bold text-slate-900 font-display mt-8 mb-3">
+              Rasi porutham
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Rasi porutham compares the two Moon signs. It is read for family harmony and for how the two families get on. Signs of the same element tend to agree: fire signs with fire signs, earth with earth, air with air and water with water. Mesha and Simha are both fire signs, so they sit well together.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The distance between the signs also matters. A count beyond the sixth sign, or both partners in the same sign, is generally favourable. The sixth and eighth sign relationship, called shashtashtaka, is traditionally avoided, and many astrologers are also cautious about the second and twelfth sign relationship. Rasi porutham is the first of the three checks that need the Moon signs rather than the stars alone.
+            </p>
+          </div>
 
-          <h3 className="text-xl font-bold text-slate-900 font-display mt-8 mb-3">
-            10. Vedha Porutham
-          </h3>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Vedha porutham looks for obstructions between the stars — and it is the other must-pass porutham. Certain star pairs are said to obstruct each other, and if the couple's stars are one of those pairs, the porutham fails. A few obstructing pairs have traditional exceptions, but the rule families follow is simple: vedha porutham must pass.
-          </p>
+          <div className="max-w-3xl space-y-4">
+            <h3 id="rasi-adhipathi-porutham" className="text-lg sm:text-xl font-bold text-slate-900 font-display mt-8 mb-3">
+              Rasi Adhipathi porutham
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Rasi Adhipathi porutham, also called Rasyadhipathi, compares the ruling planets of the two Moon signs. Each rasi has a lord: Mesha is ruled by Mars, known in Tamil as Sevvai, and Rishaba is ruled by Venus, known as Sukran. When the two lords are friendly planets, this porutham agrees.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              This check is read for the natural affection and give-and-take between the couple. A friendly pair of lords suggests the two people will meet each other halfway without being forced. An unfriendly pair does not end the match, but it is one more factor the astrologer weighs. The sign lords come from the standard planetary rulerships, so they are the same in every almanac.
+            </p>
+          </div>
 
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed mt-4">
-            Two related checks people ask about are not among the 10 poruthams, and the tool says so plainly. If you came here looking for the nadi porutham meaning in tamil, it belongs to the North Indian system: Nadi is one of the 8 kootas in{' '}
-            <a
-              href="/kundali-matching/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/kundali-matching/');
-              }}
-              className="text-amber-700 font-semibold hover:underline"
-            >
-              kundali matching
-            </a>{' '}
-            (36 gunas), not one of the 10 Tamil poruthams — see our Kundali Matching page for the Nadi koota. Lagna is the ascendant, fixed by the birth time, and it is used in the full jathagam reading rather than in the 10-porutham table — so a question about lagna porutham in tamil is really a question about the full chart, not about the ten poruthams. Both are real checks; neither belongs in the table above.
-          </p>
+          <div className="max-w-3xl space-y-4">
+            <h3 id="vasya-porutham" className="text-lg sm:text-xl font-bold text-slate-900 font-display mt-8 mb-3">
+              Vasya porutham
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Vasya porutham, also called Vasyam, is the attraction check. Vasya means attraction and influence: does one Moon sign naturally draw the other, and does each partner feel pulled toward the other. It is read for mutual attraction and for the feeling that the two people belong together.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Unlike Rasi, which looks at the distance between the signs, Vasya looks at a fixed table of which signs attract which. Some signs attract each other strongly, some weakly, and some not at all. A good Vasya is often the porutham families point to when a couple simply feels right together even before the charts are compared. It is a small check, but it carries weight because attraction is hard to build later.
+            </p>
+          </div>
 
-          <figure className="my-8">
+          <div className="max-w-3xl space-y-4">
+            <h3 id="rajju-porutham" className="text-lg sm:text-xl font-bold text-slate-900 font-display mt-8 mb-3">
+              Rajju porutham
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Rajju porutham is the most important of the ten, and the one families treat as a gate. The 27 nakshatras are divided into five groups named after parts of the body. If the bride and groom stars fall in the same group, Rajju does not agree, and many families will not proceed.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">The five rajju groups, the body part each one is named for, and the stars in each group</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Rajju</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Body part</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Stars</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Pada</td>
+                  <td className="px-4 py-2 text-slate-700">Feet</td>
+                  <td className="px-4 py-2 text-slate-700">Ashwini, Ashlesha, Magha, Jyeshtha, Moola, Revati</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Kati</td>
+                  <td className="px-4 py-2 text-slate-700">Waist</td>
+                  <td className="px-4 py-2 text-slate-700">Bharani, Pushya, Purva Phalguni, Anuradha, Purva Ashadha, Uttara Bhadrapada</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Nabhi</td>
+                  <td className="px-4 py-2 text-slate-700">Navel</td>
+                  <td className="px-4 py-2 text-slate-700">Krittika, Punarvasu, Uttara Phalguni, Vishakha, Uttara Ashadha, Purva Bhadrapada</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Kantha</td>
+                  <td className="px-4 py-2 text-slate-700">Neck</td>
+                  <td className="px-4 py-2 text-slate-700">Rohini, Ardra, Hasta, Swati, Shravana, Shatabhisha</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Siro</td>
+                  <td className="px-4 py-2 text-slate-700">Head</td>
+                  <td className="px-4 py-2 text-slate-700">Mrigashira, Chitra, Dhanishta</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Four groups hold six stars each. Siro, the head group, holds only three: Mrigashira, Chitra and Dhanishta. The groups follow a pattern: read the stars in order from Ashwini and the rajju climbs from the feet to the head and comes back down, like a rope. That pattern is how astrologers remember which star belongs where.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              There is one nuance most short guides skip. Within each rajju, the stars split into ascending (aroha) and descending (avaroha). A same-rajju pair with one ascending and one descending star counts as partly present, called mathimam, rather than a full failure.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A same-rajju pair with the same direction, or both stars in Siro, counts as absent. So a Rajju result is not always a simple yes or no, and an astrologer will look at the direction before giving a verdict.
+            </p>
+          </div>
+
+          <div className="max-w-3xl space-y-4">
+            <h3 id="vedha-porutham" className="text-lg sm:text-xl font-bold text-slate-900 font-display mt-8 mb-3">
+              Vedha porutham
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Vedha porutham, also called Vedhai, is the other gate. Vedha means obstruction. Thirteen pairs of birth stars are traditionally said to obstruct each other, and if the bride and groom stars form one of them, Vedha does not agree. The pairs are mutual, so it makes no difference which partner holds which star.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">The thirteen Vedha pairs of birth stars that obstruct each other</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Pair</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Stars</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">1</td>
+                  <td className="px-4 py-2 text-slate-700">Ashwini and Jyeshtha</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">2</td>
+                  <td className="px-4 py-2 text-slate-700">Bharani and Anuradha</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">3</td>
+                  <td className="px-4 py-2 text-slate-700">Krittika and Vishakha</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">4</td>
+                  <td className="px-4 py-2 text-slate-700">Rohini and Swati</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">5</td>
+                  <td className="px-4 py-2 text-slate-700">Ardra and Shravana</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">6</td>
+                  <td className="px-4 py-2 text-slate-700">Punarvasu and Uttara Ashadha</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">7</td>
+                  <td className="px-4 py-2 text-slate-700">Pushya and Purva Ashadha</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">8</td>
+                  <td className="px-4 py-2 text-slate-700">Ashlesha and Mula</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">9</td>
+                  <td className="px-4 py-2 text-slate-700">Magha and Revati</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">10</td>
+                  <td className="px-4 py-2 text-slate-700">Purva Phalguni and Uttara Bhadrapada</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">11</td>
+                  <td className="px-4 py-2 text-slate-700">Uttara Phalguni and Purva Bhadrapada</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">12</td>
+                  <td className="px-4 py-2 text-slate-700">Hasta and Shatabhisha</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">13</td>
+                  <td className="px-4 py-2 text-slate-700">Mrigashira and Dhanishta</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The list above is the one B. V. Raman prints in Muhurtha or Electional Astrology (1948), pages 89 and 90. In his list, Chitra has no partner, so Chitra obstructs none. The older Kalaprakasika (1917), page 76, gives a different table: twelve pairs and one set of three, with Mrigashira, Chitra and Dhanishta as a triad.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              So the two standard tables disagree on Chitra. If one partner is born under Chitra, ask which table your astrologer follows before you accept a Vedha verdict. Vedha is read for freedom from mutual affliction, and a Vedha pair is treated as a reason not to proceed unless an experienced astrologer finds a clear exception.
+            </p>
+          </div>
+          <div className="rounded-2xl overflow-hidden border border-slate-200">
             <img
               src={poruthamChartsImage}
               alt="Two circular horoscope charts side by side, framed by marigold flowers, showing how two birth charts are compared in porutham matching"
-              width="1200"
-              height="800"
+              width={1200}
+              height={800}
               loading="lazy"
-              className="w-full rounded-2xl object-cover"
+              className="w-full h-auto"
             />
-            <figcaption className="mt-2 text-center text-xs text-slate-500">
-              Two birth charts, read porutham by porutham — the stars decide five of the ten, the moon signs decide the rest.
-            </figcaption>
-          </figure>
+            <p className="mt-2 text-center text-xs text-slate-500 px-4 pb-3">
+              Two birth charts, read porutham by porutham. The stars decide five of the ten, the moon signs decide the rest.
+            </p>
+          </div>
+        </section>
 
-          {/* ─── Section: Which Poruthams Matter Most? ─── */}
-          <h2 className="text-2xl font-bold text-slate-900 font-display mt-10 mb-4">
-            Which Poruthams Matter Most?
-          </h2>
+        {/* Section 4: How many poruthams should match */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
+              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+              <span>The Count out of Ten</span>
+            </div>
+            <h2 id="how-many-poruthams" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              How many poruthams should match
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Thirumana porutham gives a count out of ten, and the count is read in bands. Most families look for at least 6 of 10, with Rajju and Vedha both agreeing. A score of 7 or more is a strong match. The bands below are the ones Tamil sources use most often.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">Score bands out of ten and how each one is read</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Score out of 10</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Reading</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">6</td>
+                  <td className="px-4 py-2 text-slate-700">Medium, can marry with preparation</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">7</td>
+                  <td className="px-4 py-2 text-slate-700">Good, marry without doubt</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">8</td>
+                  <td className="px-4 py-2 text-slate-700">Very good, a happy married life</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">9</td>
+                  <td className="px-4 py-2 text-slate-700">Excellent, the best in every way</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-mono text-slate-700">10</td>
+                  <td className="px-4 py-2 text-slate-700">Perfect, called Sami nilai</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Some calculators give half marks for acceptable poruthams, so you may see scores like 6.5. On that scale, 7 or more with Rajju and Vedha clear is uthamam (good), 5 to 6.5 is madhyamam (average), and below 5 is low.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The number alone is not the whole story. A score of 10 with Rajju dosha still needs care, while a score of 6 with a very strong seventh house can turn out well. The full horoscope review is what turns the count into a decision.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Only about 4 percent of all star-pada pairs reach 8 or more, when you count over all 11,664 ordered nakshatra-pada combinations. About 59 percent reach 6 or more, and about 22 percent reach 7 or more. A high score is genuinely rare, which is why families treat 8 and above as a strong result rather than an everyday one.
+            </p>
+          </div>
+          <div className="rounded-2xl overflow-hidden border border-slate-200">
+            <img
+              src={poruthamWeddingImage}
+              alt="Bride and groom seated under jasmine garlands with brass lamps at a traditional South Indian wedding"
+              width={1200}
+              height={800}
+              loading="lazy"
+              className="w-full h-auto"
+            />
+            <p className="mt-2 text-center text-xs text-slate-500 px-4 pb-3">
+              Porutham matching is read before a Tamil wedding is fixed, so families can see whether the two charts agree.
+            </p>
+          </div>
+        </section>
 
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Not all 10 poruthams carry the same weight. When families ask which is the important porutham for marriage, the honest answer is that two of them are must-pass, four are read carefully, and four support the verdict — and the table above shows you which is which.
-          </p>
+        {/* Section 5: Ten poruthams or twelve */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+              <Layers className="w-3.5 h-3.5 text-indigo-600" />
+              <span>Ten or Twelve</span>
+            </div>
+            <h2 id="ten-or-twelve-poruthams" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Ten poruthams or twelve
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Some lists give twelve poruthams instead of ten. The extra two are Nadi and one more. Nadi divides the 27 nakshatras into three groups of nine: Adi, Madhya and Antya.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Nadi is read for health and for the health of the children, and the same nadi on both sides is avoided. The twelfth porutham is Varna in most published lists and Virutcham in Tamil tradition. Virutcham is the tree of the nakshatra, read for family growth and prosperity.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The twelve-count version uses the same minimum: at least 6 of 12, with 8 or more counted as excellent. Rajju, Nadi and Dina are the three that astrologers weigh separately in the twelve-count version, along with whether Chevvai dosham is equal on both sides. The ten-count version is the older and more common one in Tamil Nadu, and the twelve-count version is more common in Kerala. Either way, the ten core checks are the same.
+            </p>
+          </div>
+        </section>
 
-          <ul className="text-sm text-slate-700 space-y-2 my-4">
-            <li>
-              <strong>Must pass, no exceptions in practice:</strong> Rajju Porutham and Vedha Porutham. If either fails, the match is not recommended — the count of the other eight does not rescue it.
-            </li>
-            <li>
-              <strong>Read carefully:</strong> Dina, Gana, Mahendra and Sthree Deergha. A mismatch here is taken seriously, and families often look for a second opinion or a remedy before proceeding.
-            </li>
-            <li>
-              <strong>Support the verdict:</strong> Yoni, Rasi, Rasi Adhipathi and Vasya. These shape how happy and close the marriage will be, and a strong showing here can balance a weak count elsewhere — but only when Rajju and Vedha pass.
-            </li>
+        {/* Section 6: Dosham and dasa beyond the ten */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+              <ShieldCheck className="w-3.5 h-3.5 text-rose-600" />
+              <span>Beyond the Ten</span>
+            </div>
+            <h2 id="dosham-and-dasa" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Dosham and dasa beyond the ten
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The ten poruthams do not cover everything. Four things sit outside them, and an astrologer checks all four before giving a final opinion. Chevvai dosham, also called Mangal dosha, is the first.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Mars in houses 2, 4, 7, 8 or 12 of the chart counts as Chevvai dosham. If both partners have it, it cancels, a rule called dosha nivrithi. If only one has it, the astrologer weighs its strength against the other poruthams.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Rahu-Ketu dosham is the second. Papasamyam is the third: it asks whether the malefic planet positions match between the two charts, so that neither chart is much heavier than the other. Dasa sandhi is the fourth: both partners mahadasha changing around the same time after the marriage.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              That period is avoided because it brings change to both people at once. These four are why a porutham calculator result is a starting point, not a final verdict.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 7: Porutham vs North Indian guna milan */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+              <Moon className="w-3.5 h-3.5 text-indigo-600" />
+              <span>South vs North</span>
+            </div>
+            <h2 id="porutham-vs-guna-milan" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Thirumana porutham vs North Indian guna milan
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Thirumana porutham is the South Indian system, and North India uses a different one called guna milan or Ashtakoota. Both compare the two Moons, but they count differently. The table below sets out the main differences.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">How porutham and North Indian guna milan differ</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Feature</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Thirumana porutham</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">North Indian guna milan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Number of checks</td>
+                  <td className="px-4 py-2 text-slate-700">10 equal checks</td>
+                  <td className="px-4 py-2 text-slate-700">8 kootas, 36 points</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Read from</td>
+                  <td className="px-4 py-2 text-slate-700">Birth stars and Moon signs</td>
+                  <td className="px-4 py-2 text-slate-700">Moon sign and nakshatra</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Scoring</td>
+                  <td className="px-4 py-2 text-slate-700">Each check passes or fails</td>
+                  <td className="px-4 py-2 text-slate-700">Weighted points per koota</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Usual minimum</td>
+                  <td className="px-4 py-2 text-slate-700">6 of 10, Rajju and Vedha must agree</td>
+                  <td className="px-4 py-2 text-slate-700">18 of 36</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Source text</td>
+                  <td className="px-4 py-2 text-slate-700">Prasna Marga, chapter 21</td>
+                  <td className="px-4 py-2 text-slate-700">Brihat Parashara Hora Shastra</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Region</td>
+                  <td className="px-4 py-2 text-slate-700">Tamil Nadu, Kerala, Karnataka, Andhra</td>
+                  <td className="px-4 py-2 text-slate-700">North India</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The overlap is real: Dina matches the Tara koota, Gana matches the Gana koota, Yoni matches the Yoni koota and Nadi matches the Nadi koota. The difference is the counting. Porutham gives each check one equal vote, while guna milan weights the kootas, so Gana alone is worth 6 of the 36 points and Nadi is worth 8.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The Kerala text Prasna Marga names only five main poruthams, Rasi, Rasi Adhipathi, Vasya, Mahendra and Yoni, not all ten. For the North Indian side, see{' '}
+              <a
+                href="/kundali-matching/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/kundali-matching/');
+                }}
+                className="text-amber-700 hover:underline font-semibold"
+              >
+                kundali matching
+              </a>
+              , which explains the eight kootas and the 36-point scale.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 8: Porutham by date of birth, by name, and online */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
+              <Calendar className="w-3.5 h-3.5 text-amber-600" />
+              <span>Three Ways to Check</span>
+            </div>
+            <h2 id="porutham-by-date-of-birth" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Porutham by date of birth, by name, and online
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              There are three ways people check porutham, and they are not equal. The first is natchathira porutham, which uses only the two birth stars. It is a quick first screen: most of the ten poruthams use the stars, so a star-only check gives a good early answer. But it is not enough on its own, because Rasi, Rasi Adhipathi and Vasya need the Moon signs, and dosham and dasa need the full chart.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The second way is the full jathagam porutham, which uses the birth date, time and place for both people. This is the porutham for marriage Tamil families have checked for generations. It gives the star, the sign, the lagna and the planet positions, and it is the only way to check dosham and dasa properly. Many people search for thirumana porutham in tamil by date of birth, and that search is really asking for this full version, done in Tamil.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The third way is peyar porutham, also called name porutham. It uses the first letter of the name, or the numerology of the name, to suggest a general fit. It is for fun and a first look only, and it is never enough for a marriage decision.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A name can be changed, but the birth time and the birth star cannot. So a good name porutham means little on its own, and a poor one means even less. Jodi porutham is another name for the same star check, jodi meaning the pair, and it is the same ten poruthams under a shorter name.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The online route is the fastest of the three. A thirumana porutham calculator online takes the two birth details and returns all ten poruthams at once, usually free and without a login. Tamil jathagam porutham sites and online jathagam porutham tools both work the same way.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              In Kerala the same ten checks are called jathaka porutham, and Malayalam free calculators list them under that name. You will also see the word spelled jathaga porutham and jadhaga porutham in search results, and all three spellings point to the same check. Use the online result as a first screen, then take the full charts to an astrologer for the dosham and dasa review.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 9: Benefits and limits of porutham */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+              <Heart className="w-3.5 h-3.5 text-rose-600" />
+              <span>Benefits and Limits</span>
+            </div>
+            <h2 id="benefits-and-limits" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Benefits and limits of porutham
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Porutham gives a family a shared language for a big decision. The ten checks turn a vague feeling about a match into ten clear answers, and the count out of ten is easy to compare across proposals. It also surfaces problems early: a Rajju or Vedha failure is caught before the wedding, not after it.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The limits are just as real. Porutham reads only the Moon star and sign, so it says nothing about character, values or how the two people treat each other. A good count does not guarantee a good marriage, and a low count does not doom one. The check is a starting point for a conversation, not a verdict on two people.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 10: Common mistakes */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
+              <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
+              <span>Common Mistakes</span>
+            </div>
+            <h2 id="common-mistakes" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Common mistakes
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Families make the same few mistakes when they read a porutham result. Avoiding them matters more than getting a high score.
+            </p>
+          </div>
+          <ul className="max-w-3xl list-disc space-y-2 pl-5 text-sm text-slate-600 leading-relaxed">
+            <li>Trusting only the ten poruthams and skipping dosham, dasa and the seventh house.</li>
+            <li>Trusting only the online score and never showing the full charts to an astrologer.</li>
+            <li>Rejecting a match on a low count without checking whether Rajju and Vedha agree.</li>
+            <li>Changing the birth time or the birth details to make the porutham pass.</li>
+            <li>Relying on one astrologer opinion alone, without a second reading for a big decision.</li>
+            <li>Treating name porutham as a marriage check, when it is only a first look.</li>
           </ul>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              If the match is for a love marriage, the families still check porutham in most Tamil households, but the conversation is different: the couple is already chosen, so the check becomes a way to spot problems early rather than a way to pick a partner. The{' '}
+              <a
+                href="/love-or-arranged-marriage-calculator/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/love-or-arranged-marriage-calculator/');
+                }}
+                className="text-amber-700 hover:underline font-semibold"
+              >
+                love or arranged marriage
+              </a>{' '}
+              calculator can help you think through that choice, and the porutham result sits alongside it rather than above it.
+            </p>
+          </div>
+        </section>
+      </div>
 
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            As a rough guide, a match with 9 or 10 poruthams and both must-pass poruthams clear is considered excellent; 7 or 8 with Rajju and Vedha clear is considered good; 6 or fewer, or any failure of Rajju or Vedha, is traditionally not recommended. The count is a guide, not a verdict on its own — always read it together with the Rajju and Vedha rows, which is exactly what the tool above shows.
-          </p>
-
-          {/* ─── Section: How to Check Porutham Online ─── */}
-          <h2 className="text-2xl font-bold text-slate-900 font-display mt-10 mb-4">
-            How to Check Porutham Online
-          </h2>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            A jathagam porutham online check takes three steps, and the tool above does all three. This is how to check porutham — porutham parka, as it is said in Tamil ("parka" means to check or see):
-          </p>
-
-          <ol className="text-sm text-slate-700 space-y-2 my-4 list-decimal pl-5">
-            <li>
-              <strong>Enter both dates of birth</strong> — or both birth stars, if you know them, or both names for a peyar porutham check. The tool finds each person's star and rasi from whatever you give it.
-            </li>
-            <li>
-              <strong>Run the 10-porutham table</strong> — the tool compares the two stars porutham by porutham and marks each one matched or not matched.
-            </li>
-            <li>
-              <strong>Read the verdict together</strong> — the count out of 10, plus the Rajju and Vedha flags. Do not read the count alone.
-            </li>
-          </ol>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            A porutham check online is free here — there is no paid version and no app to buy. What you get is a free jathaka porutham: the whole table, no sign-up, no download. Families looking for a thirumana porutham in tamil language online free check will find it here, in Tamil terms. The tool above is also the thirumana porutham online check families use before fixing a date, and a thirumana porutham tamil online free check costs nothing to run. What makes the best thirumana porutham online check is the full table of 10, shown with the two must-pass rows flagged — which is what the tool above does.
-          </p>
-
-          {/* ─── Section: Porutham in Tamil, Malayalam and English ─── */}
-          <h2 className="text-2xl font-bold text-slate-900 font-display mt-10 mb-4">
-            Porutham in Tamil, Malayalam and English
-          </h2>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Porutham is asked for in every South Indian language, and the matching does not change with the language — only the words do. In Tamil homes, families ask for a thirumana porutham in tamil reading when they want the report explained in Tamil, with the stars and the ten poruthams named the way Tamil families name them. The tool above gives you that: the same ten-porutham table, with the verdict written in Tamil words, star by star.
-          </p>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            <strong>Malayalam (Kerala).</strong> In Kerala, the matching goes by its Malayalam name, and the same ten poruthams are read the same way — the stars, the rasis and the checks are identical, only the language of the explanation changes. Open the page, enter the two birth details, and the ten-row table appears, explained in Malayalam. The English version on this page covers the same ten checks for families who read in English.
-          </p>
-
-          {/* ─── Section: Is Porutham Free? ─── */}
-          <h2 className="text-2xl font-bold text-slate-900 font-display mt-10 mb-4">
-            Is Porutham Free?
-          </h2>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Yes — the check on this page is free, with the full ten-porutham table and the verdict included. There is no paid version, no sign-up and no app to buy.
-          </p>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            You also do not need a porutham app or any porutham software. A jathaka porutham online check runs in your browser: open the page, enter the two names and dates of birth, and get the 10-porutham table and the verdict immediately. The online check gives you the same 10-porutham result as a manual matching, in seconds.
-          </p>
-
-          {/* ─── Section: Porutham and Other Ways to Check a Match ─── */}
-          <h2 className="text-2xl font-bold text-slate-900 font-display mt-10 mb-4">
-            Porutham and Other Ways to Check a Match
-          </h2>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Thirumana porutham is the Tamil check. Two other checks answer the marriage question in different systems, and they live on this site alongside it.{' '}
-            <a
-              href="/kundali-matching/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/kundali-matching/');
-              }}
-              className="text-amber-700 font-semibold hover:underline"
-            >
-              Kundali matching
-            </a>{' '}
-            is the North Indian check — the marriage question scored on 36 gunas instead of 10 poruthams — and our Kundali Matching page runs it. If you want the North Indian reading of the same couple, run both and compare: a couple can pass the 10 poruthams and still want to see their guna score, and the two systems are traditionally read together in many families.{' '}
-            <a
-              href="/kundali/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/kundali/');
-              }}
-              className="text-amber-700 font-semibold hover:underline"
-            >
-              Kundali
-            </a>{' '}
-            and our{' '}
-            <a
-              href="/birth-chart-calculator/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/birth-chart-calculator/');
-              }}
-              className="text-amber-700 font-semibold hover:underline"
-            >
-              birth chart calculator
-            </a>{' '}
-            — the birth chart behind both checks — are available on this site, and the{' '}
-            <a
-              href="/zodiac-signs/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/zodiac-signs/');
-              }}
-              className="text-amber-700 font-semibold hover:underline"
-            >
-              zodiac signs
-            </a>{' '}
-            page covers the{' '}
-            <a
-              href="/love-compatibility-by-zodiac-sign/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/love-compatibility-by-zodiac-sign/');
-              }}
-              className="text-amber-700 hover:underline font-semibold"
-            >
-              sun-sign reading
-            </a>
-            {' '}of the same match. Numerology reads the marriage question in numbers: our{' '}
-            <a
-              href="/numerology-calculator/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/numerology-calculator/');
-              }}
-              className="text-amber-700 font-semibold hover:underline"
-            >
-              numerology calculator
-            </a>{' '}
-            looks at the partners' numbers instead of their stars. And once the matching is done, the{' '}
-            <a
-              href="/love-language-test/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/love-language-test/');
-              }}
-              className="text-amber-700 font-semibold hover:underline"
-            >
-              love language test
-            </a>{' '}
-            helps the couple understand each other — matching tells you whether the stars agree, and the love languages tell you how the two of you actually talk to each other.
-          </p>
-
-          {/* ─── Section: When Will My Marriage Happen? ─── */}
-          <h2 className="text-2xl font-bold text-slate-900 font-display mt-10 mb-4">
-            When Will My Marriage Happen?
-          </h2>
-
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Thirumana porutham tells you whether a match is compatible, not when the marriage will happen. If you are asking{' '}
-            <a
-              href="/when-will-i-get-married/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/when-will-i-get-married/');
-              }}
-              className="text-amber-700 hover:underline font-semibold"
-            >
-              when my marriage will happen
-            </a>
-            {' '}or when will be my marriage, that is a timing question, answered by marriage prediction from the birth chart. If you want a marriage date prediction, a marriage year prediction or a timing of marriage reading, those belong to a future prediction tool, not to matching. Matching tells you who matches; prediction tells you when.
-          </p>
-        </article>
-
-        {/* ─── FAQs ─── */}
-        <FAQSection faqs={faqs} title="Frequently Asked Questions About Thirumana Porutham" />
-
-        {/* ─── Related Tools ─── */}
+      <div className="mt-12 space-y-10">
         <RelatedTools currentToolId="porutham" onNavigate={onNavigate} />
+        <RelatedArticles onNavigate={onNavigate} preferredSlugs={['love-compatibility-by-date-of-birth', 'how-love-calculator-works']} />
+        <FAQSection faqs={faqs} />
       </div>
     </div>
   );

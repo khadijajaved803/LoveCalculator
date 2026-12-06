@@ -270,10 +270,10 @@ export function findZodiacDetails(
   } else if (mode === 'name') {
     note = 'Sign and Rashi are determined phonetically from the first letter of your name (Avakahada Chakra). Confirm with your date of birth for exact alignment.';
   } else {
-    note = 'Exact Sun sign, Moon sign, and Vedic Rashi computed with Date of Birth and Birth Time.';
+    note = 'Sun sign exact from your date of birth. Moon sign and Vedic Rashi refined by your birth time.';
   }
 
-  const reading = `Your Sun in ${sunSign.name} (${sunSign.dates}) shapes your outward drive, vital energy, and core personality — marked by ${sunSign.element.toLowerCase()} element traits and ${sunSign.rulingPlanet} stewardship. Your Moon in ${moonSign.name} (${moonNakshatra.name} Nakshatra) illuminates your emotional instincts, inner desires, and unspoken feelings. In the Vedic system, your Janma Rashi is ${moonSign.rashiName}, ruled by ${moonNakshatra.rashiLord}.`;
+  const reading = `Your Sun in ${sunSign.name} (${sunSign.dates}) shapes your outward drive, vital energy, and core personality, marked by ${sunSign.element.toLowerCase()} element traits and ${sunSign.rulingPlanet} stewardship. Your Moon in ${moonSign.name} (${moonNakshatra.name} Nakshatra) illuminates your emotional instincts, inner desires, and unspoken feelings. In the Vedic system, your Janma Rashi is ${moonSign.rashiName}, ruled by ${moonNakshatra.rashiLord}.`;
 
   return {
     mode,

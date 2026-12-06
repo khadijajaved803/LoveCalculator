@@ -549,7 +549,7 @@ export const ZodiacCompatibilityTool: React.FC<Props> = ({ onNavigate }) => {
                           : 'bg-white text-slate-700 hover:bg-indigo-50'
                       }`}
                     >
-                      Sun, Moon &amp; rising
+                      Sun &amp; Moon
                     </button>
                   </div>
                 </div>

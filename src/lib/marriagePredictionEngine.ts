@@ -71,11 +71,26 @@ export interface MarriageWorking {
   seventhLord: string;
   venusSign: string;
   jupiterSign: string;
+  /** The mahadasha containing the window antardasha. */
+  mahadashaAtMarriage: string;
   /** The antardasha (sub-period) that sets the marriage window, and its ages. */
   dashaAtMarriage: string;
   dashaStartAge: number;
   dashaEndAge: number;
+  /** Sign transit Jupiter occupies at the peak age. */
+  jupiterTransitSign: string;
+  /** True when transit Jupiter aspects the 7th house at the peak age. */
+  jupiterAspectsSeventh: boolean;
   nakshatra: string;
+}
+
+/** Manglik Dosha read from the Lagna: Mars house + whether it is cancelled. */
+export interface ManglikDosha {
+  isManglik: boolean;
+  /** Mars house from the Lagna (1–12). */
+  house: number;
+  /** True when Mars is in its own sign (Aries/Scorpio) or exalted (Capricorn). */
+  cancelled: boolean;
 }
 
 export interface MarriagePrediction {
@@ -88,6 +103,8 @@ export interface MarriagePrediction {
   marriageWindowLabel: string;
   marriageWindowYears: string;
   peakAge: number;
+  /** Manglik Dosha from the Lagna. */
+  manglik: ManglikDosha;
   loveOrArranged: {
     lean: MarriageLean;
     strength: 'strong' | 'moderate' | 'balanced';
@@ -220,6 +237,14 @@ export function predictMarriage(
   const saturnHouse = houseOf(saturn.rashiNumber);
   const moonHouse = houseOf(moon.rashiNumber);
 
+  // ─── Manglik Dosha from the Lagna: Mars in the 1st, 4th, 7th, 8th or 12th
+  // house. Cancelled when Mars is in its own sign (Aries/Scorpio) or exalted
+  // (Capricorn). Read from the Lagna only; Moon/Venus counts are not checked.
+  const marsHouse = houseOf(mars.rashiNumber);
+  const isManglik = [1, 4, 7, 8, 12].includes(marsHouse);
+  const manglikCancelled =
+    mars.rashiNumber === 1 || mars.rashiNumber === 8 || mars.rashiNumber === 10;
+
   // ─── Love / arranged lean: deterministic scoring from the chart ───
   let loveScore = 0;
   let arrangedScore = 0;
@@ -302,18 +327,21 @@ export function predictMarriage(
   // years inside the dasha already running.
   const earliest = Math.max(18, currentAge);
   let windowPeriod: DashaPeriod | undefined;
+  let windowMahaLord = '';
   outer: for (const maha of timeline) {
     if (maha.endAge <= earliest) continue;
     for (const antara of buildAntardashas(maha)) {
       if (!favourable(antara.lord)) continue;
       if (antara.endAge <= earliest) continue;
       windowPeriod = antara;
+      windowMahaLord = maha.lord;
       break outer;
     }
   }
   if (!windowPeriod) {
     const lastMaha = timeline[timeline.length - 1];
     windowPeriod = buildAntardashas(lastMaha).pop() as DashaPeriod;
+    windowMahaLord = lastMaha.lord;
   }
 
   const rangeStart = Math.max(18, currentAge, Math.floor(windowPeriod.startAge));
@@ -328,11 +356,15 @@ export function predictMarriage(
   // year from its birth sign) aspects the 7th house (5th / 7th / 9th aspect).
   const birthJupiterRashi = jupiter.rashiNumber;
   let peakAge = rangeStart;
+  let peakTransitSign = signName(((birthJupiterRashi - 1 + rangeStart) % 12) + 1);
+  let jupiterAspectsSeventh = false;
   for (let age = rangeStart; age <= rangeEnd; age++) {
     const transitJupiter = ((birthJupiterRashi - 1 + age) % 12) + 1;
     const rel = (seventhRashi - transitJupiter + 12) % 12;
     if (rel === 4 || rel === 6 || rel === 8) {
       peakAge = age;
+      peakTransitSign = signName(transitJupiter);
+      jupiterAspectsSeventh = true;
       break;
     }
   }
@@ -389,6 +421,7 @@ export function predictMarriage(
     marriageWindowLabel,
     marriageWindowYears,
     peakAge,
+    manglik: { isManglik, house: marsHouse, cancelled: manglikCancelled },
     loveOrArranged: { lean, strength, reason: leanReason, reasonHi: leanReasonHi },
     meetingWindowLabel,
     meetingWindowYears,
@@ -401,9 +434,12 @@ export function predictMarriage(
       seventhLord,
       venusSign: signName(venus.rashiNumber),
       jupiterSign: signName(jupiter.rashiNumber),
+      mahadashaAtMarriage: windowMahaLord,
       dashaAtMarriage: windowPeriod.lord,
       dashaStartAge: Math.round(windowPeriod.startAge * 10) / 10,
       dashaEndAge: Math.round(windowPeriod.endAge * 10) / 10,
+      jupiterTransitSign: peakTransitSign,
+      jupiterAspectsSeventh,
       nakshatra: nakshatra.name,
     },
     honestyNote:
