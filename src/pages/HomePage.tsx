@@ -4,7 +4,6 @@ import { calculateLoveScore } from '../lib/calculatorEngine';
 import { ResultCard } from '../components/ResultCard';
 import { EngagementInputs } from '../components/EngagementInputs';
 import { CalculationLoader } from '../components/CalculationLoader';
-import { TOOLS } from '../data/toolsData';
 import { BLOG_POSTS } from '../data/blogData';
 import {
   Heart,
@@ -17,14 +16,11 @@ import {
   Compass,
   Gem,
   CheckCircle2,
-  HelpCircle,
   ChevronDown,
   MessageCircle,
-  Share2,
   Calendar,
   Lock,
   Award,
-  Download,
 } from 'lucide-react';
 import loveCertificateImage from '../assets/images/love_certificate_showcase_1792223212819.webp';
 import homeHowToImage from '../assets/images/home-how-to-calculate-love-percentage.webp';
@@ -189,30 +185,38 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
     },
   ];
 
-  const highVolumeFaqs = [
+  const faqs = [
     {
-      q: 'Kya online Love Calculator ka score accurate hota hai?',
-      a: 'CalculateLove ka Love Calculator algorithm fully deterministic hai—iska matlab agar aap same naam enter karenge toh hamesha same score aayega. Yeh tool phonetic vibrations, letter matching aur bond preferences ka scientific-style entertainment model use karta hai. Asli relationship trust, respect aur open communication se grow karti hai.',
+      q: 'Is the love calculator accurate?',
+      a: 'No. It is not scientifically accurate, and it is built for fun and entertainment only. The score comes from a fixed rule applied to two names, and no rule applied to names can measure feelings, trust or compatibility.',
     },
     {
-      q: 'How does the Love Calculator by Name calculate true love percentage?',
-      a: 'The Love Calculator analyzes symmetrical letter frequency, vowel-to-consonant ratios, and name harmony. By factoring in your couple vibe and age dynamic, this Love Calculator evaluates communication compatibility, emotional warmth, and relationship longevity.',
+      q: 'How is the love percentage calculated by name?',
+      a: 'The two names are sorted alphabetically and run through a djb2-style hash, then mapped to a score from 54% to 98%. The same two names always give the same score, and swapping the order changes nothing.',
     },
     {
-      q: 'Kya is Love Calculator par calculate love karte waqt mera data safe aur private hai?',
-      a: 'Haan, 100% private! Aapka enter kiya hua koi bhi naam, age ya date of birth hamare server par store nahi hota. Saari calculations seedha aapke device browser mein hoti hain.',
+      q: 'Does the order of the names matter?',
+      a: 'No. The engine sorts the names before hashing them, so Priya and Rahul give the same score as Rahul and Priya. Some older calculators do change the score when the order changes, because they use a positional method where order matters by design.',
     },
     {
-      q: 'FLAMES game mein letters kaise cancel hote hain?',
-      a: 'Dono naamo ke common letters 1-on-1 cancel hote hain. Baaki bache hue remaining letters ke total count se F-L-A-M-E-S (Friends, Lovers, Affectionate, Marriage, Enemies, Siblings) sequence mein cyclic elimination hoti hai jab tak ek final letter bache.',
+      q: 'Why do different love calculators give different results?',
+      a: 'Each site uses a different method, a different range and different score bands. Romeo and Juliet score 55% by TRUE LOVE and 98% by LOVES, so the method decides the number, not the names.',
     },
     {
-      q: 'Can I share the generated Love Certificate card on WhatsApp Status?',
-      a: 'Yes! Simply click "WhatsApp Card" or "Download Card PNG" on your result. It instantly downloads a high-resolution 1080×1350 certificate image that fits WhatsApp Status, Instagram Stories, and Facebook posts perfectly.',
+      q: 'Can a love calculator predict my future relationship?',
+      a: 'No. It cannot predict a marriage, a break-up or any future event. It gives a playful number from two names, and the future of a relationship depends on the two people in it.',
     },
     {
-      q: 'Love Marriage ya Arranged Marriage Love Calculator kis basis par result deta hai?',
-      a: 'Yeh tool aapke lifestyle priorities—jaise family involvement, dating autonomy, aur communication openness—ko evaluate karke batata hai ki aapka inclination modern love courtship ki taraf zyada hai ya traditional family-guided alliance ki taraf.',
+      q: 'What does a 100% love score mean?',
+      a: 'On this site it cannot happen: the formula tops out at 98%. On sites that show 100%, it means the top of their scale, which is a strong connection in their own bands, not a guarantee of anything in real life.',
+    },
+    {
+      q: 'Can I use the love calculator for a crush, a friend or a spouse?',
+      a: 'Yes. You can enter any two names, including a crush, a partner, a spouse or a best friend. The tool works the same way for every kind of bond, and the bond type you pick feeds the result.',
+    },
+    {
+      q: 'Is my data safe on this site?',
+      a: 'Yes. The calculation runs in your browser, no names are stored, no cookies are set and no analytics run. The only third-party request is the Google Fonts file that loads the display typeface.',
     },
   ];
 
@@ -221,7 +225,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
     '@graph': [
       {
         '@type': 'FAQPage',
-        'mainEntity': highVolumeFaqs.map((faq) => ({
+        'mainEntity': faqs.map((faq) => ({
           '@type': 'Question',
           'name': faq.q,
           'acceptedAnswer': {
@@ -236,8 +240,8 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
   return (
     <div className="w-full overflow-x-hidden">
       <SEOHead
-        title="Calculate Love - Real Love Calculator by Name"
-        description="Free Love Calculator to calculate love percentage by name. Real love meter, love tester, FLAMES and love quizzes — instant compatibility, no sign-up."
+        title="Love Calculator by Name: Free Test and Score | Calculate Love"
+        description="Love calculator by name: a free love percentage in seconds, the methods, the score bands and the limits."
         canonicalPath="/"
         schemaJson={schemaJson}
       />
@@ -253,11 +257,19 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
         </div>
 
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight font-display mb-4 text-balance">
-          Calculate Love - Real Love Calculator by Name
+          Love Calculator: Free Love Percentage Test by Name
         </h1>
 
-        <p className="text-sm sm:text-base md:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 text-balance">
-          Looking to calculate love and discover your true love percentage? Our deterministic Real Love Calculator works as a love meter and love tester — check your name compatibility, test mutual chemistry with age and couple vibes, play authentic FLAMES, and download high-resolution shareable cards.
+        <p className="text-sm sm:text-base md:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-4 sm:mb-5 text-balance">
+          A love calculator takes two names and returns a love percentage in seconds. It is the simplest compatibility check on the internet: type your name, type the name of your crush or partner, and a number appears. That number is a game, not a measurement, and this page explains what it means, how it is worked out, and what else on this site can tell you about a match.
+        </p>
+
+        <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8">
+          Use the calculator at the top of this page, then follow the{' '}
+          <a href="#how-to-use" className="text-rose-600 hover:underline font-semibold">
+            3 steps to calculate love
+          </a>{' '}
+          below to get your score and read what it means.
         </p>
 
         {/* Action Buttons - 3 horizontal buttons on tablet/desktop, stacked on small mobile */}
@@ -594,8 +606,31 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* NEW SEO Section: How to Calculate Love Percentage */}
-      <section className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
+      {/* Article Section: What Is a Love Calculator? */}
+      <section id="what-is-a-love-calculator" className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
+        <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
+          <div className="max-w-3xl">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-display mb-4">
+              What Is a Love Calculator?
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              A love calculator is an online tool that turns two names into a compatibility percentage. It asks for your name and the name of the person you are curious about, runs a fixed rule over the letters, and shows a score, usually between 0% and 100%. People use it on a crush, a partner, a spouse or a friend, and the result takes seconds to appear.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              The idea is older than the modern web. The first love calculator was created in November 1996 by Thijs Kinkhorst and Matthijs Sypkens Smit, first in JavaScript and later in Perl, and its domain, lovecalculator.com, was registered on 15 February 1998. What began as a small web toy became a habit: people now check a name pair before a first date, on Valentine&apos;s Day, or just for fun with friends.
+            </p>
+            <h3 className="text-base sm:text-lg font-bold text-slate-900 font-display mt-6 mb-3">
+              Love calculator, love meter or love tester: the same tool
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              People search for this tool under different names, and that is all it comes down to: the same idea with different words. A love calculator gives a quick compatibility number, a love meter shows the same number as a gauge or dial, and a love tester frames the same check as putting a crush to the test. Whichever term you use, you land on the same calculation here.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Article Section: How to Use the Love Calculator in 3 Steps */}
+      <section id="how-to-use" className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
         <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <div>
@@ -603,10 +638,10 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
                 Step-by-Step Guide
               </span>
               <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-display mb-4">
-                How to Calculate Love Percentage in 3 Simple Steps
+                How to Use the Love Calculator in 3 Steps
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                If you have ever wondered how to do love percentage maths — on paper or online — here is the simple version. This love percentage calculator by name works in three steps, and you can calculate love percentage by name in under a minute, with no sign-up and no download. Our relationship calculator does the same sum in seconds, and the steps below show exactly what happens behind the score.
+                The tool on this page needs no sign-up and no download. It works on a phone, a tablet or a computer, and it gives the result at once.
               </p>
               <div className="space-y-3 mb-6">
                 <div className="flex gap-3">
@@ -614,9 +649,9 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
                     01
                   </div>
                   <div>
-                    <h3 className="text-xs sm:text-sm font-bold text-slate-900">Enter both names</h3>
+                    <h3 className="text-xs sm:text-sm font-bold text-slate-900">Enter your name</h3>
                     <p className="text-xs text-slate-500 leading-relaxed">
-                      Type both names into the love calculator name boxes above to find your true love name match. This is a name love calculator at heart: the sound, letters and rhythm of the two names decide the base score, so spell them the way you actually say them.
+                      Type your first name in the first box. A full name works too, and the result changes with the exact spelling you type.
                     </p>
                   </div>
                 </div>
@@ -625,9 +660,9 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
                     02
                   </div>
                   <div>
-                    <h3 className="text-xs sm:text-sm font-bold text-slate-900">Add age and vibe</h3>
+                    <h3 className="text-xs sm:text-sm font-bold text-slate-900">Enter the other person&apos;s name</h3>
                     <p className="text-xs text-slate-500 leading-relaxed">
-                      Age and couple vibe fine-tune the result. Two people at the same stage of life, with a shared vibe, read differently from a brand-new crush — that is why the same names can score differently when the details change.
+                      Type the name of your crush, partner, spouse or friend in the second box. You can also add the two ages, pick a bond type such as crush, dating, friends, engaged or married, and choose a vibe such as chai and late night talks.
                     </p>
                   </div>
                 </div>
@@ -636,15 +671,15 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
                     03
                   </div>
                   <div>
-                    <h3 className="text-xs sm:text-sm font-bold text-slate-900">Read your love score</h3>
+                    <h3 className="text-xs sm:text-sm font-bold text-slate-900">Tap Calculate and read the result</h3>
                     <p className="text-xs text-slate-500 leading-relaxed">
-                      You get a love score from 0 to 100, a short reading of what it means, and a certificate card to share. Think of it as a love estimator: it estimates chemistry from names and details, the way a forecast estimates rain. Use this love score calculator as a fun check, not a verdict — the percentage of love between you and your partner is a starting point for a conversation, not a final answer. That is the whole name love test: three steps, one number, and a card to share.
+                      The score appears with a short reading and four breakdown bars for communication, emotional harmony, passion and longevity. You can share the result card or download it as a free love certificate.
                     </p>
                   </div>
                 </div>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                Prefer the old-school way? Our paper guide shows how to calculate love percentage with names using only a pen — count the letters, cancel the common ones, and add the pairs until one number is left. That is the classic love test paper game, and it is also how to find love percentage when you have no phone in hand.
+                That is the whole process. The rest of this page explains what the number means and where it comes from.
               </p>
               <div className="flex flex-wrap gap-3">
                 <a
@@ -655,7 +690,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
                   }}
                   className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs inline-flex items-center gap-2 min-h-[40px]"
                 >
-                  <span>Try the Love Calculator</span>
+                  <span>Try the Calculator</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
                 <a
@@ -675,7 +710,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
             <div>
               <img
                 src={homeHowToImage}
-                alt="How to calculate love percentage in three steps with the CalculateLove love calculator"
+                alt="How to calculate love percentage in three steps with CalculateLove"
                 className="w-full h-auto rounded-2xl border border-slate-200 shadow-sm"
                 loading="lazy"
               />
@@ -687,19 +722,45 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* NEW SEO Section: Love Meter & Love Tester */}
-      <section className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
+      {/* Article Section: How This Love Calculator Works */}
+      <section id="how-it-works" className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
+        <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
+          <div className="max-w-3xl">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-display mb-4">
+              How This Love Calculator Works
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              Love calculator scores on this site come from a seeded hash, not from a random draw. The engine sorts the two names alphabetically, so the order you type them in makes no difference, then runs them through a djb2-style hash. The hash is turned into a score with a simple formula: 54 plus the hash remainder out of 45. That is why every score lands between 54% and 98%.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              Running the engine on the two names alone gives Aarav and Diya 81% and Rahul and Priya 68%, and swapping the order of the names changes nothing. Even the same name twice gets a score: Rahul and Rahul gives 91%. The tool scores any two names you type, which is the first sign that the number is a game and not a reading of two real people.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              The extra inputs change the result in two different ways. The bond type and the vibe feed the hash as a salt, so picking a different bond or vibe gives a different score for the same two names. The two ages do not enter the hash at all, but ages within 3 years of each other add up to 2 points, capped at 98%, and the small bonus is decided by age alone.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              The result card also shows four progress bars, the core pillars of the reading: communication, emotional harmony, passion and longevity. They are not four separate measurements. All four are derived from the same hash, so they move together with the main score. Treat them as a fuller picture of one number, not as four independent readings.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              The new features on this page are the four breakdown bars and the free love certificate card.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Article Section: What Your Love Percentage Means */}
+      <section id="what-your-score-means" className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
         <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <div>
               <img
                 src={homeLoveMeterImage}
-                alt="Love meter showing a love score from 0 to 100 on the CalculateLove love tester"
+                alt="Love meter showing a love score on the CalculateLove love tester"
                 className="w-full h-auto rounded-2xl border border-slate-200 shadow-sm"
                 loading="lazy"
               />
               <p className="text-center text-[11px] text-slate-500 mt-2 font-medium italic">
-                Your love meter score, from 0 to 100
+                Your love percentage, with the score bands explained below
               </p>
             </div>
 
@@ -708,490 +769,393 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
                 Love Meter &amp; Tester
               </span>
               <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-display mb-4">
-                Love Meter: How Our Love Tester Reads Your Score
+                What Your Love Percentage Means
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                A love meter — love metre in British spelling — is the 0 to 100 scale behind the percentage. When people search for a love tester, a love checker or a real love test, they are all looking for the same thing: a quick, honest number for how two people match. You can take the love test online in under a minute, and our love test calculator gives you that number. Here is what the number actually means.
-              </p>
-              <div className="space-y-3 mb-6">
-                <div className="p-3 bg-white rounded-xl border border-rose-100 shadow-2xs">
-                  <div className="font-bold text-rose-600 flex justify-between">
-                    <span>90 – 100</span>
-                    <span>Rab Ne Bana Di Jodi</span>
-                  </div>
-                  <p className="text-slate-600 mt-1 text-xs">The names line up on almost every dimension — communication, warmth, passion and longevity all read high.</p>
-                </div>
-                <div className="p-3 bg-white rounded-xl border border-rose-100 shadow-2xs">
-                  <div className="font-bold text-pink-600 flex justify-between">
-                    <span>78 – 89</span>
-                    <span>Deep Connection &amp; Sukoon</span>
-                  </div>
-                  <p className="text-slate-600 mt-1 text-xs">Strong, steady chemistry with room to grow closer.</p>
-                </div>
-                <div className="p-3 bg-white rounded-xl border border-rose-100 shadow-2xs">
-                  <div className="font-bold text-amber-600 flex justify-between">
-                    <span>65 – 77</span>
-                    <span>Masaledaar Chemistry</span>
-                  </div>
-                  <p className="text-slate-600 mt-1 text-xs">Plenty of spark and playful energy; the bond deepens with time together.</p>
-                </div>
-                <div className="p-3 bg-white rounded-xl border border-rose-100 shadow-2xs">
-                  <div className="font-bold text-slate-600 flex justify-between">
-                    <span>Below 65</span>
-                    <span>Growing Bond</span>
-                  </div>
-                  <p className="text-slate-600 mt-1 text-xs">A new or still-forming connection. The score is a starting point, not a limit.</p>
-                </div>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                If you were looking for a true love calculator, you are in the right place — the meter on this page is the calculator. Check your love meter by name with the tool at the top of this page, and remember: the meter reads relationship compatibility, not fate. Two people with a 70 can build something wonderful, and two people with a 95 still have to do the work.
-              </p>
-              <a
-                href="/love-calculator/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/love-calculator/');
-                }}
-                className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs inline-flex items-center gap-2 min-h-[40px]"
-              >
-                <span>Take the Love Meter Test</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* NEW SEO Section: Love Quizzes, 36 Questions & Five Love Languages */}
-      <section className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
-        <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
-          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
-            Quizzes, Questions &amp; Languages
-          </span>
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-display mb-3">
-            Love Quizzes, the 36 Questions, and the Five Love Languages
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6 max-w-3xl">
-            Not every question about love has a percentage. Sometimes you want a quiz, sometimes you want the right questions to ask, and sometimes you want to understand how your partner actually feels loved. Here is how each of those works on this site.
-          </p>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
-            <div className="p-5 rounded-2xl bg-rose-50/40 border border-rose-100 flex flex-col justify-between">
-              <div>
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900 mb-2">Love quizzes and test questions</h3>
-                <p className="text-xs text-slate-600 leading-relaxed mb-3">
-                  A love quiz is a set of questions with a scored answer. Our crush calculator works like a short love test quiz, and relationship quizzes like these are the fastest way to learn something real about a match. Good love test questions ask about real behaviour — how you argue, how you apologise, what you do on a bad day — not just favourite colours. In short, quizzes are for testing love with questions, while the calculator tests it with names. That is relationship testing at its simplest: questions, not guesses.
-                </p>
-                <p className="text-xs text-slate-600 leading-relaxed mb-3">
-                  The most famous set is the Dr Arthur Aron 36 questions — the 36 questions to fall in love, first published in the New York Times. What are the 36 questions to fall in love? They are 36 questions that lead to love by getting two people to share something personal, in three rounds that get gradually deeper. People call them the 36 love questions for short. We don&apos;t have a 36-question tool on this site, but the questions themselves are worth trying on a long walk: they are questions to ask your boyfriend to test his love, or your girlfriend, or a friend you are getting to know.
-                </p>
-                <p className="text-xs text-slate-600 leading-relaxed mb-3">
-                  If you are searching for a does my boyfriend love me quiz, start with the crush calculator instead — it measures the same chemistry honestly, and no quiz can answer that question for you.
-                </p>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  And if you want something lighter, FLAMES is the love game most of us grew up playing on the back page of a notebook — the classic love calculator game, now with the maths done for you. It doubles as a love tester game for friends, crushes and couples.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-3 mt-4">
-                <a
-                  href="/crush-calculator/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/crush-calculator/');
-                  }}
-                  className="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs flex items-center gap-1.5 min-h-[38px] border border-rose-200"
-                >
-                  <Heart className="w-3.5 h-3.5 text-rose-600" />
-                  <span>Crush Calculator</span>
-                </a>
-                <a
-                  href="/flames-calculator/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/flames-calculator/');
-                  }}
-                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center gap-1.5 min-h-[38px]"
-                >
-                  <Flame className="w-3.5 h-3.5 text-amber-500" />
-                  <span>Play FLAMES</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-purple-50/40 border border-purple-100 flex flex-col justify-between">
-              <div>
-                <img
-                  src={homeFiveLanguagesImage}
-                  alt="Five love languages: words of affirmation, quality time, receiving gifts, acts of service and physical touch"
-                  className="w-full h-auto rounded-2xl border border-purple-100 shadow-2xs mb-4"
-                  loading="lazy"
-                />
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900 mb-2">The five love languages</h3>
-                <p className="text-xs text-slate-600 leading-relaxed mb-3">
-                  What are the five languages of love? They are five ways to show love — words of affirmation, quality time, receiving gifts, acts of service and physical touch. The idea is simple: people feel loved in different languages, and most arguments about &ldquo;you don&apos;t love me&rdquo; are really arguments about speaking the wrong one. In practice, the five languages show up as 5 kinds of love — five different ways partners ask to be cared for.
-                </p>
-                <p className="text-xs text-slate-600 leading-relaxed mb-3">
-                  Take the 5 languages of love test to find your own language, or try the 5 languages of love assessment together and compare results.
-                </p>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Numerology readers also look at your love numbers — the numbers that mean love when they come from your birth date. That is why the same idea links to the Life Path calculator.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-3 mt-4">
-                <a
-                  href="/love-language-test/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/love-language-test/');
-                  }}
-                  className="px-4 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-xs flex items-center gap-1.5 min-h-[38px] border border-purple-200"
-                >
-                  <MessageCircle className="w-3.5 h-3.5 text-purple-600" />
-                  <span>Love Language Test</span>
-                </a>
-                <a
-                  href="/life-path-calculator/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/life-path-calculator/');
-                  }}
-                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center gap-1.5 min-h-[38px]"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-slate-600" />
-                  <span>Life Path Calculator</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-amber-50/70 border border-amber-200">
-            <h3 className="text-xs sm:text-sm font-bold text-slate-900 mb-2">Today&apos;s love, every day</h3>
-            <p className="text-xs text-slate-600 leading-relaxed mb-4">
-              Check today&apos;s love reading in the love horoscope — your daily romance horoscope, updated every morning — see your love match by date of birth, or read a love prediction about when you might marry. The DOB tool is also the love percentage calculator by date of birth: same page, same calculation, a different lens on the same two people.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="/love-horoscope/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/love-horoscope/');
-                }}
-                className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center gap-1.5 min-h-[38px]"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-white" />
-                <span>Today&apos;s Love Horoscope</span>
-              </a>
-              <a
-                href="/love-calculator-by-date-of-birth/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/love-calculator-by-date-of-birth/');
-                }}
-                className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-amber-200 text-slate-800 font-bold text-xs flex items-center gap-1.5 min-h-[38px]"
-              >
-                <Calendar className="w-3.5 h-3.5 text-slate-600" />
-                <span>Love Match by Date of Birth</span>
-              </a>
-              <a
-                href="/when-will-i-get-married/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/when-will-i-get-married/');
-                }}
-                className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-amber-200 text-slate-800 font-bold text-xs flex items-center gap-1.5 min-h-[38px]"
-              >
-                <Gem className="w-3.5 h-3.5 text-purple-600" />
-                <span>When Will I Marry?</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SEO Section 1: True Love Percentage by Name (Naam Se Love Match Check Karein) */}
-      <section className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
-        <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-            <div>
-              <span className="inline-block px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold mb-3 border border-rose-100">
-                Trending Search: Calculate Love by Name (Naam Se Match)
-              </span>
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-display mb-4">
-                Calculate Love by Name: True Love Calculator (Naam Se Love Match)
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                Kya aap janna chahte hain ki aapke aur aapke partner ke naam mein kitni compatibility hai? When you calculate love with our deterministic Love Calculator based on phonetic vibration analysis, our tool evaluates letter frequency, vowel structure, and sound rhythm between two names.
-              </p>
-              <ul className="space-y-2 text-xs sm:text-sm text-slate-700 mb-6">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span><strong>Symmetrical Harmony:</strong> Jab aap calculate love karte hain, Person A + Person B ka result hamesha identical hota hai chahe kisi ka bhi naam pehle daalein.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span><strong>Dimensional Breakdown:</strong> Communication, emotional warmth, passion, aur long-term companionship ka alag percentage.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span><strong>Instant Certificate Card:</strong> Direct WhatsApp & Facebook photo card share karne ki suvidha.</span>
-                </li>
-              </ul>
-              <a
-                href="/love-calculator/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/love-calculator/');
-                }}
-                className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs inline-flex items-center gap-2 min-h-[40px]"
-              >
-                <span>Calculate Love by Name Now</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-
-            <div className="bg-gradient-to-br from-rose-50 to-pink-50 p-6 rounded-2xl border border-rose-200">
-              <h3 className="font-bold text-slate-900 text-sm mb-3">Understanding the Compatibility Scale</h3>
-              <div className="space-y-3 text-xs">
-                <div className="p-3 bg-white rounded-xl border border-rose-100 shadow-2xs">
-                  <div className="font-bold text-rose-600 flex justify-between">
-                    <span>90% – 100%</span>
-                    <span>Rab Ne Bana Di Jodi</span>
-                  </div>
-                  <p className="text-slate-600 mt-1">Natural chemistry, deep mutual laughter, and comfort in silence.</p>
-                </div>
-                <div className="p-3 bg-white rounded-xl border border-rose-100 shadow-2xs">
-                  <div className="font-bold text-pink-600 flex justify-between">
-                    <span>78% – 89%</span>
-                    <span>Deep Connection &amp; Sukoon</span>
-                  </div>
-                  <p className="text-slate-600 mt-1">Mutual respect, protective affection, and uplifting support.</p>
-                </div>
-                <div className="p-3 bg-white rounded-xl border border-rose-100 shadow-2xs">
-                  <div className="font-bold text-amber-600 flex justify-between">
-                    <span>65% – 77%</span>
-                    <span>Masaledaar Chemistry</span>
-                  </div>
-                  <p className="text-slate-600 mt-1">Playful banter, complementary styles, and exciting discoveries.</p>
-                </div>
-                <div className="p-3 bg-white rounded-xl border border-rose-100 shadow-2xs">
-                  <div className="font-bold text-slate-600 flex justify-between">
-                    <span>Below 65%</span>
-                    <span>Growing Bond</span>
-                  </div>
-                  <p className="text-slate-600 mt-1">A new or still-forming connection — the score is a starting point, not a limit.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Showcase: Official Love Compatibility Certificate Card */}
-      <section className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
-        <div className="rounded-3xl overflow-hidden border border-rose-200/90 bg-gradient-to-br from-rose-50/50 via-white to-pink-50/40 shadow-xl p-6 sm:p-8 md:p-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Certificate Image Frame */}
-            <div className="lg:col-span-5 relative group">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-amber-200/80 bg-slate-950">
-                <img
-                  src={loveCertificateImage}
-                  alt="Official Love Compatibility Certificate Card generated by CalculateLove Love Calculator"
-                  className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                />
-                <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-amber-500/90 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow-lg flex items-center gap-1.5 backdrop-blur-xs">
-                  <Award className="w-3.5 h-3.5" />
-                  <span>HD Certificate</span>
-                </div>
-              </div>
-              <p className="text-center text-[11px] text-slate-500 mt-2 font-medium italic">
-                Sample preview of your customized Love Compatibility Certificate
-              </p>
-            </div>
-
-            {/* Content & SEO Copy */}
-            <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-100/80 text-rose-800 text-xs font-bold border border-rose-200">
-                <Sparkles className="w-3.5 h-3.5 text-rose-600" />
-                <span>Free WhatsApp Status & Instagram Story Card</span>
-              </div>
-
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display tracking-tight text-balance">
-                Get Your Official Love Compatibility Certificate Card (Free Download)
-              </h2>
-
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Jab aap is tool se calculate love karte hain, hamara <strong>Love Calculator</strong> aapko ek authentic, high-resolution <strong>Love Compatibility Certificate Card</strong> generate karke deta hai. Isme aap dono ke naam, overall compatibility percentage, dimensional ratings (Communication, Care, Passion, Longevity), aur cosmic seal stamp shaamil hota hai.
+                The score is a band, not a grade. Each band describes a flavour of connection, and no band is a verdict on a real relationship.
               </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white/80 border border-rose-100 shadow-2xs">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <div className="text-xs">
-                    <strong className="text-slate-900 block font-semibold">Custom Couple Calligraphy</strong>
-                    <span className="text-slate-500 text-[11px]">Dono partners ke naam elegant font aur vintage gold border ke saath print hote hain.</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white/80 border border-rose-100 shadow-2xs">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <div className="text-xs">
-                    <strong className="text-slate-900 block font-semibold">1080×1350 High Resolution</strong>
-                    <span className="text-slate-500 text-[11px]">Direct WhatsApp Status, Instagram Story ya private share ke liye ultra-sharp format.</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white/80 border border-rose-100 shadow-2xs">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <div className="text-xs">
-                    <strong className="text-slate-900 block font-semibold">4-Pillar Score Breakdown</strong>
-                    <span className="text-slate-500 text-[11px]">Communication, Emotional Warmth, Chemistry aur Long-term Harmony ka visual bar.</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white/80 border border-rose-100 shadow-2xs">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <div className="text-xs">
-                    <strong className="text-slate-900 block font-semibold">100% Free & No Watermark</strong>
-                    <span className="text-slate-500 text-[11px]">Bina kisi sign-up ya payment ke instant image card download aur copy link suvidha.</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-2 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    window.scrollTo({ top: 300, behavior: 'smooth' });
-                  }}
-                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-md shadow-rose-600/20 min-h-[44px]"
-                >
-                  <Heart className="w-4 h-4 fill-white" />
-                  <span>Calculate Love & Get Certificate Now</span>
-                </button>
-
-                <a
-                  href="/love-calculator/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/love-calculator/');
-                  }}
-                  className="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm inline-flex items-center gap-2 min-h-[44px]"
-                >
-                  <span>Explore Master Love Calculator</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* SEO Section 2: Real vs. Fake Love Meter (Asli Pyaar Test) */}
-      <section className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
-        <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-slate-900 text-white shadow-xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-rose-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="overflow-x-auto my-6">
+            <table className="w-full max-w-3xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+              <caption className="sr-only">Love score bands and what each one means</caption>
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">Love score</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">What it means</th>
+                  <th scope="col" className="px-4 py-2.5 text-left font-bold">What to do with it</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">90-100%</td>
+                  <td className="px-4 py-2 text-slate-700">Soulmates in the making: a strong, easy bond</td>
+                  <td className="px-4 py-2 text-slate-700">Enjoy it, and keep showing up for each other</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">70-89%</td>
+                  <td className="px-4 py-2 text-slate-700">A strong and promising bond with real chemistry</td>
+                  <td className="px-4 py-2 text-slate-700">Keep talking openly and the bond grows</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">50-69%</td>
+                  <td className="px-4 py-2 text-slate-700">Room to grow: attraction with rough edges</td>
+                  <td className="px-4 py-2 text-slate-700">Put effort into communication and patience</td>
+                </tr>
+                <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                  <td className="px-4 py-2 font-semibold text-slate-900">Below 50%</td>
+                  <td className="px-4 py-2 text-slate-700">A learning experience, not a failure</td>
+                  <td className="px-4 py-2 text-slate-700">Treat it as a nudge to talk, not a reason to quit</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
           <div className="max-w-3xl">
-            <span className="inline-block px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold mb-3 border border-rose-500/30">
-              Real vs Infatuation
-            </span>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold font-display mb-4 text-balance">
-              Calculate Love with Real Love Calculator vs Fake Clickbait Meters
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              The calculator on this page never shows a score below 54%, because its formula starts at 54. Other sites use different ranges: some show 0% to 100%, some stop at 99%. A score of 54% here is the lowest this tool can give, which is worth knowing before you read too much into a low number.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              There is no standard set of score bands. Astroyogi splits the scale at 90-100, 70-89, 50-69 and below 50, while Vedaz splits it at 0-20, 21-40, 41-60, 61-80, 81-99 and 100. Two sites can call the same number by different names, which is another reason to treat the band as a rough label rather than a diagnosis. Decoding your love percentage and the grid stats means reading the band and the breakdown bars together, not taking one number alone.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Article Section: The Methods Behind Love Calculators */}
+      <section id="methods" className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
+        <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
+          <div className="max-w-3xl">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-display mb-4">
+              The Methods Behind Love Calculators
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
-              Bohot si websites par har baar page refresh karne par alag percentage dikhata hai ya user ka data track karti hain. Agar aap accurate aur safe tareeqe se calculate love karna chahte hain, Calculate Love eliminates random number generators with deterministic algorithms that guarantee the same result every single time.
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              Most name tools use one of four methods. They all turn letters into a number, but the rule they use decides the score, so the method matters more than the names.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-              <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-                <ShieldCheck className="w-5 h-5 text-emerald-400 mb-2" />
-                <h3 className="font-bold text-xs text-white mb-1">Zero Logging</h3>
-                <p className="text-[11px] text-slate-400">Browser-executed calculations ensure your details never touch an external server when you calculate love.</p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-                <Sparkles className="w-5 h-5 text-amber-400 mb-2" />
-                <h3 className="font-bold text-xs text-white mb-1">Deterministic Formula</h3>
-                <p className="text-[11px] text-slate-400">Standard character hashing guarantees your score stays consistent whenever you calculate love.</p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-                <Share2 className="w-5 h-5 text-rose-400 mb-2" />
-                <h3 className="font-bold text-xs text-white mb-1">Card Image Sharing</h3>
-                <p className="text-[11px] text-slate-400">Generate 1080×1350 certificate cards with one click for WhatsApp Status and Instagram.</p>
-              </div>
+            <div className="overflow-x-auto my-6">
+              <table className="w-full max-w-3xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                <caption className="sr-only">The four methods name tools use to turn letters into a score</caption>
+                <thead>
+                  <tr className="bg-slate-900 text-white">
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Method</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">How it works</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Score range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">LOVES counting</td>
+                    <td className="px-4 py-2 text-slate-700">Count the letters L, O, V, E and S in both names, then add neighbouring digits until two remain</td>
+                    <td className="px-4 py-2 text-slate-700">0-99%</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">TRUE LOVE counting</td>
+                    <td className="px-4 py-2 text-slate-700">Count TRUE for the first digit and LOVE for the second, then put the two digits side by side</td>
+                    <td className="px-4 py-2 text-slate-700">0-99%</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">Sum and modulus</td>
+                    <td className="px-4 py-2 text-slate-700">Turn each letter into a number (a=1 to z=26), add them up, and use modulo to fit 0-100</td>
+                    <td className="px-4 py-2 text-slate-700">0-100%</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">Seeded hash</td>
+                    <td className="px-4 py-2 text-slate-700">Turn the two names into a seed number and feed it to a fixed formula, so the same names always give the same score</td>
+                    <td className="px-4 py-2 text-slate-700">Depends on the formula</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
+
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              The LOVES method is the one most people learn on paper. Aarav and Diya give 33% by LOVES: the counts are 0, 0, 1, 0, 0, which reduce to 0, 1, 1, 0, then 1, 2, 1, then 3, 3. The TRUE LOVE method works differently: Arjun and Meera give 52%, because the TRUE count is 5 and the LOVE count is 2, and the two digits sit side by side.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              Numerology adds another layer. In Pythagorean numerology each letter maps to a number: A, J and S are 1; B, K and T are 2; C, L and U are 3; D, M and V are 4; E, N and W are 5; F, O and X are 6; G, P and Y are 7; H, Q and Z are 8; I and R are 9. Rahul adds to 24 and reduces to 6, while Priya adds to 33, a master number in this system.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              One detail changes hand results. When two neighbouring numbers add to 10 or more, one convention adds the digits, so 12 becomes 3, and another writes both digits, so 12 stays 12. The two conventions give different answers from the same names, which is why two people doing the same sum on paper can disagree.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              This site uses the seeded hash, not LOVES or TRUE LOVE. Those two are hand methods that other sites use, and they are explained here so you can do them on paper, not because this tool runs them.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* SEO Section 3: FLAMES Game Online & School Nostalgia */}
-      <section className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
-        <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-amber-50/70 border border-amber-200/80 shadow-sm">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-            <div>
-              <span className="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-3 border border-amber-200">
-                Nostalgic School Game
-              </span>
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-display mb-4">
-                Calculate Love with Authentic FLAMES Game Online: Classic Love Calculator
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4">
-                School aur college ke dino mein relationship test karne aur calculate love karne ka sabse famous tareeqa—FLAMES! Ab notebook par kaatne ki zaroorat nahi hai. Hamara automated tool 1-on-1 letters cancel karke cyclic countdown ke saath authentic outcome batata hai:
-              </p>
-              <div className="grid grid-cols-2 gap-2 text-xs font-semibold mb-6">
-                <div className="p-2.5 rounded-xl bg-white border border-amber-200">F = Friends (Dosti)</div>
-                <div className="p-2.5 rounded-xl bg-white border border-amber-200">L = Lovers (Pyaar)</div>
-                <div className="p-2.5 rounded-xl bg-white border border-amber-200">A = Affection (Care)</div>
-                <div className="p-2.5 rounded-xl bg-white border border-amber-200">M = Marriage (Shaadi)</div>
-                <div className="p-2.5 rounded-xl bg-white border border-amber-200">E = Enemies (Nok-Jhok)</div>
-                <div className="p-2.5 rounded-xl bg-white border border-amber-200">S = Siblings (Raksha)</div>
-              </div>
+      {/* Article Section: Why Different Calculators Give Different Scores */}
+      <section id="why-scores-differ" className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
+        <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
+          <div className="max-w-3xl">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-display mb-4">
+              Why Different Calculators Give Different Scores
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              The same names can score 55% on one site and 98% on another, and both sites are following their own rules correctly. Romeo and Juliet score 55% by TRUE LOVE but 98% by LOVES: the TRUE count is 5 and the LOVE count is 5, while the LOVES rows run 1, 2, 0, 2, 0, then 3, 2, 2, 2, then 5, 4, 4, then 9, 8. Same names, different method, different score.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              Each site picks its own method, its own range and its own bands. One site maps its hash to 54-98%, another to 0-100%, and a third adds birth dates or zodiac signs to the mix. The scores cannot be compared across sites, because they are not measuring the same thing. They are not measuring anything about the people at all: they are different arithmetic applied to the same letters.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              The LOVES game itself has a quirk worth knowing. Iain Johnston showed in 2016 that it does not always finish: no pairs of top-50 UK first names loop forever, but adding middle names can make the reduction loop without end. A hand method that sometimes never ends is a reminder that these are parlour games with rules, not instruments.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Article Section: Is a Love Calculator Accurate? */}
+      <section id="is-it-accurate" className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
+        <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
+          <div className="max-w-3xl">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-display mb-4">
+              Is a Love Calculator Accurate?
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              No love calculator is accurate in the scientific sense, because there is no validated measure of love for it to be accurate against. The tools are entertainment software that turns names into a number, and every honest one says so. The number can still be fun, and it can start a conversation, but it cannot tell you whether a relationship will last.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              Calculator.net publishes its own examples, and they show the point better than any warning. Its tool gives Joe Biden and Jill Tracy Jacobs 96%, Donald Trump and Melanija Knavs 12%, George W. Bush and Monica Lewinsky 4%, Bill Clinton and Monica Lewinsky 90%, Dog and Duck 22%, and Dog and Dog 96%.
+            </p>
+
+            <div className="overflow-x-auto my-6">
+              <table className="w-full max-w-3xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                <caption className="sr-only">Example scores published by calculator.net</caption>
+                <thead>
+                  <tr className="bg-slate-900 text-white">
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Names</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Score on calculator.net</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">Joe Biden and Jill Tracy Jacobs</td>
+                    <td className="px-4 py-2 text-slate-700">96%</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">Donald Trump and Melanija Knavs</td>
+                    <td className="px-4 py-2 text-slate-700">12%</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">George W. Bush and Monica Lewinsky</td>
+                    <td className="px-4 py-2 text-slate-700">4%</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">Bill Clinton and Monica Lewinsky</td>
+                    <td className="px-4 py-2 text-slate-700">90%</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">Dog and Duck</td>
+                    <td className="px-4 py-2 text-slate-700">22%</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">Dog and Dog</td>
+                    <td className="px-4 py-2 text-slate-700">96%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              A tool that gives two dogs 96% is not reading hearts. It is running letters through a formula, and the formula does not know or care what the names belong to. That is the honest way to read any score, including the one on this page.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Beware the accuracy claims. A site that calls its score 100% accurate, or 99.9% accurate, is not telling the truth, because no test exists that could check such a claim. Real love has no ruler, so no calculator can be graded against one. If a score makes you happy, enjoy it; if it worries you, ignore it and trust what you know about the person instead.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Article Section: What Actually Predicts a Lasting Relationship */}
+      <section id="what-predicts-love" className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
+        <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
+          <div className="max-w-3xl">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-display mb-4">
+              What Actually Predicts a Lasting Relationship
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              A name tool cannot tell you whether a relationship will last, but decades of research can point at what does matter. The strongest findings are about how couples treat each other day to day, not about how their names line up.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              John Gottman and Robert Levenson followed couples for years and found four behaviours, the Four Horsemen, that predicted which couples were still married 14 years later: criticism, contempt, defensiveness and stonewalling. Contempt, the habit of treating a partner as beneath you, was the strongest warning sign of the four.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              Stable couples also keep about five positive interactions for every negative one during conflict, while couples heading for divorce drop near 1:1. The ratio is a habit, not a gift: couples who repair quickly after a fight, who turn toward each other in small moments, and who stay curious about each other keep the balance high.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              The famous 90% figure needs a caveat. Gottman&apos;s early work is often quoted as predicting divorce with over 90% accuracy, but independent researchers argue the original predictions were fitted to the same sample rather than tested on new couples. The behaviours matter; the headline number should be read with care.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              Similarity is weaker than people expect. Joel and colleagues showed in 2017 that a machine-learning model fed more than 100 self-reported traits predicted exactly 0% of speed-dating compatibility. Van Scheppingen and colleagues found in 2019, in a longitudinal sample of 4,464 romantic couples, that personality similarity explained only a small share of relationship well-being.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              Dyrenforth and colleagues found in 2010, across nationally representative samples from Australia, the UK and Germany, that couple similarity explained less than 0.5% of the variance in relationship satisfaction. Eastwick and colleagues found in 2025, across 43 countries and 10,358 people, that matching a partner to stated ideals explained only 2-4% of relationship quality.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              Definitions of love differ across cultures and countries, which is one reason no single test can define it. Love is generally described as a strong affection for another person, whether maternal, romantic or based on admiration, and it is sometimes extended to objects, causes or food.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              Approaching love through a number gets the order backwards. Start with how two people treat each other, and use the score only as a reason to talk.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              The psychology of the spark is a mix of biology and habit. We are drawn to people like us, because similarity feels safe, and also to people unlike us, because difference feels exciting.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              The pattern is consistent: liking the same things helps a little, but how you handle conflict, how you repair after a row, and whether you stay kind under stress matter far more. No calculator measures any of that, which is why the score is a starting point for a conversation rather than a verdict.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Article Section: Love Compatibility by Zodiac Sign */}
+      <section id="zodiac-compatibility" className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
+        <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
+          <div className="max-w-3xl">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-display mb-4">
+              Love Compatibility by Zodiac Sign
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              Zodiac compatibility sorts the twelve signs into four elements, and each element pairs naturally with two others. Fire signs are Aries, Leo and Sagittarius; Earth signs are Taurus, Virgo and Capricorn; Air signs are Gemini, Libra and Aquarius; Water signs are Cancer, Scorpio and Pisces.
+            </p>
+
+            <div className="overflow-x-auto my-6">
+              <table className="w-full max-w-3xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                <caption className="sr-only">The four zodiac elements, their signs and natural pairings</caption>
+                <thead>
+                  <tr className="bg-slate-900 text-white">
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Element</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Signs</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Pairs naturally with</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Style</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">Fire</td>
+                    <td className="px-4 py-2 text-slate-700">Aries, Leo, Sagittarius</td>
+                    <td className="px-4 py-2 text-slate-700">Fire and Air</td>
+                    <td className="px-4 py-2 text-slate-700">Passionate, energetic, adventurous</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">Earth</td>
+                    <td className="px-4 py-2 text-slate-700">Taurus, Virgo, Capricorn</td>
+                    <td className="px-4 py-2 text-slate-700">Earth and Water</td>
+                    <td className="px-4 py-2 text-slate-700">Practical, dependable, loyal</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">Air</td>
+                    <td className="px-4 py-2 text-slate-700">Gemini, Libra, Aquarius</td>
+                    <td className="px-4 py-2 text-slate-700">Air and Fire</td>
+                    <td className="px-4 py-2 text-slate-700">Intellectual, communicative, social</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">Water</td>
+                    <td className="px-4 py-2 text-slate-700">Cancer, Scorpio, Pisces</td>
+                    <td className="px-4 py-2 text-slate-700">Water and Earth</td>
+                    <td className="px-4 py-2 text-slate-700">Emotional, intuitive, caring</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              A calculator by zodiac sign adds the Sun signs to the name result, which gives a second angle on the same pair. It still does not measure a real relationship: the signs are a shared language for talking about personality, not a test of it. For a full sign-by-sign breakdown, see the{' '}
               <a
-                href="/flames-calculator/"
+                href="/love-compatibility-by-zodiac-sign/"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('/flames-calculator/');
+                  onNavigate('/love-compatibility-by-zodiac-sign/');
                 }}
-                className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs inline-flex items-center gap-2 min-h-[40px]"
+                className="text-rose-600 hover:underline font-semibold"
               >
-                <Flame className="w-3.5 h-3.5 fill-white" />
-                <span>Play FLAMES Game Now</span>
-              </a>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white border border-amber-200 shadow-2xs space-y-3">
-              <h3 className="font-bold text-slate-900 text-xs uppercase tracking-wider">How Letters Are Cancelled</h3>
-              <div className="p-3 bg-slate-50 rounded-xl font-mono text-xs text-slate-700 leading-relaxed">
-                1. "Aryan" + "Diya"<br/>
-                2. Cancel common letters: &apos;a&apos;, &apos;y&apos;<br/>
-                3. Remaining letters: r, n, d, i (4 letters)<br/>
-                4. Count 4 through F-L-A-M-E-S repeatedly until 1 letter survives!
-              </div>
-              <p className="text-[11px] text-slate-500">
-                Aapko har step ka complete mathematical breakdown aur visual certificate card milta hai.
-              </p>
-            </div>
+                zodiac sign compatibility
+              </a>{' '}
+              guide, which covers every pairing in detail.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Sun sign matching has a limit worth knowing. The Sun sign is fixed by the date alone on about 29 days out of 30, but the Moon sign is open on 44% of dates without a birth time, and the rising sign always needs a time and a place. A date-only check can place the Sun sign with confidence, but it cannot place the Moon or rising sign, so treat any reading that claims all three from a date alone with doubt.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* SEO Section 4: Kundli Milan vs Name Matching */}
-      <section className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
+      {/* Article Section: Kundli Milan vs the Love Calculator */}
+      <section id="kundli-milan-vs-love-calculator" className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
         <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
           <div className="max-w-3xl">
             <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
-              Tradition & Modern Science
+              Tradition &amp; Modern Science
             </span>
             <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-display mb-4">
-              Calculate Love: Kundli Milan vs. Love Calculator Name Compatibility
+              Kundli Milan vs the Love Calculator
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-              Traditional Indian astrology mein Kundli Milan ke Ashta Kuta (36 Gunas)—jaise Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, aur Nadi—ka evaluation hota hai.
+              Kundli Milan and a name calculator answer different questions. Kundli Milan compares two birth charts before marriage, using the Moon&apos;s position at birth, the Janma Rashi (Moon sign) and the Nakshatra (birth star). A name calculator compares two names through a fixed rule. One is an astrological reading, the other is a game, and they are not interchangeable.
+            </p>
+
+            <div className="overflow-x-auto my-6">
+              <table className="w-full max-w-3xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                <caption className="sr-only">Kundli Milan compared with the name calculator</caption>
+                <thead>
+                  <tr className="bg-slate-900 text-white">
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold"> </th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Kundli Milan</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Love calculator</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">What it needs</td>
+                    <td className="px-4 py-2 text-slate-700">Date, exact time and place of birth for both people</td>
+                    <td className="px-4 py-2 text-slate-700">Two names, optionally ages, bond type and vibe</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">What it measures</td>
+                    <td className="px-4 py-2 text-slate-700">Guna Milan, the 36-point Ashtakoota system</td>
+                    <td className="px-4 py-2 text-slate-700">A hash of the two names</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">Score range</td>
+                    <td className="px-4 py-2 text-slate-700">0-36 gunas</td>
+                    <td className="px-4 py-2 text-slate-700">54-98% on this site</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">Best for</td>
+                    <td className="px-4 py-2 text-slate-700">Marriage matching in the Vedic tradition</td>
+                    <td className="px-4 py-2 text-slate-700">Fun, curiosity and conversation</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-900">What it cannot do</td>
+                    <td className="px-4 py-2 text-slate-700">Give a final answer on a marriage</td>
+                    <td className="px-4 py-2 text-slate-700">Measure real love or predict a future</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              Guna Milan scores eight kootas out of 36: Varna 1, Vashya 2, Tara 3, Yoni 4, Graha Maitri 5, Gana 6, Bhakoot 7 and Nadi 8. Traditionally, below 18 is not advised, 18 to 24 is average and acceptable, 25 to 32 is good, and 33 to 36 is excellent. The system is old, but the tidy 36-point scoresheet is traced to the muhurta tradition, with the best-dated text the Muhurta Chintamani of 1601.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              Guna Milan is a first screen, not a final answer. It uses only the Moon, not the full birth chart, the 7th house or dasha periods, so two charts can share a high guna score and still differ widely in a full reading. Families who take it seriously follow it with a full chart reading, not with a single number.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              A calculator by name and date of birth sits between the two. It takes the birth dates as well as the names, which lets it add a life path number or a Sun sign to the name result. For a fuller look at what birth dates can and cannot tell you, see the guide to{' '}
+              <a
+                href="/blog/love-compatibility-by-date-of-birth/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/blog/love-compatibility-by-date-of-birth/');
+                }}
+                className="text-rose-600 hover:underline font-semibold"
+              >
+                compatibility by birth date
+              </a>
+              .
             </p>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-              Hamara tool numerology aur conversational name harmonics par based ek accessible, fun compatibility check provide karta hai jisse aap aasaani se apna score dekh aur calculate love kar sakte hain. Yeh kisi traditional astrologer ka replacement nahi hai, balki couples ke liye ek safe aur playful reflection tool hai.
+              Indian names deserve a note of their own. In most families a name is chosen through Jyotish, Vedic astrology, with attention to the child&apos;s nakshatra at birth, their rashi, and the vibrational weight of each syllable. A Western alphabet chart misses that entirely, which is why a name tool built for Indian names should say which system it uses instead of pretending all names work the same way.
             </p>
 
             <div className="flex flex-wrap gap-3">
@@ -1247,51 +1211,429 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* SEO Section 5: Why CalculateLove (Clean, Updated) */}
+      {/* Article Section: The Five Love Languages and the 36 Questions */}
+      <section id="love-languages-and-36-questions" className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
+        <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
+          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
+            Conversation, Not Calculation
+          </span>
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-display mb-3">
+            The Five Love Languages and the 36 Questions
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6 max-w-3xl">
+            A percentage tells you nothing about how two people actually show love. Two tools on this site go further: the love language test and the 36 questions. Both are about conversation, not calculation.
+          </p>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+            <div className="p-5 rounded-2xl bg-purple-50/40 border border-purple-100 flex flex-col justify-between">
+              <div>
+                <img
+                  src={homeFiveLanguagesImage}
+                  alt="Five love languages: words of affirmation, quality time, receiving gifts, acts of service and physical touch"
+                  className="w-full h-auto rounded-2xl border border-purple-100 shadow-2xs mb-4"
+                  loading="lazy"
+                />
+                <h3 className="text-xs sm:text-sm font-bold text-slate-900 mb-2">The five love languages</h3>
+                <p className="text-xs text-slate-600 leading-relaxed mb-3">
+                  Gary Chapman set out the five love languages in his 1992 book The Five Love Languages: words of affirmation, quality time, receiving gifts, acts of service and physical touch. The idea is simple: people tend to give love in the way they prefer to receive it, and couples struggle when they speak different languages without knowing it.
+                </p>
+                <ul className="space-y-2 mb-3">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <span className="text-xs text-slate-600 leading-relaxed"><strong>Words of affirmation:</strong> spoken or written appreciation, compliments and encouragement.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <span className="text-xs text-slate-600 leading-relaxed"><strong>Quality time:</strong> undivided attention, a walk without phones, a proper conversation over dinner.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <span className="text-xs text-slate-600 leading-relaxed"><strong>Receiving gifts:</strong> visible tokens of thought, where the meaning matters far more than the price.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <span className="text-xs text-slate-600 leading-relaxed"><strong>Acts of service:</strong> practical help, such as cooking dinner or taking a dreaded job off a partner&apos;s plate without being asked.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <span className="text-xs text-slate-600 leading-relaxed"><strong>Physical touch:</strong> everyday affection, from holding hands to a hug at the door.</span>
+                  </li>
+                </ul>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  The idea is popular, but it is not proven science. Empirical evidence does not strongly support its core claims, and a 2024 review in Current Directions in Psychological Science examined whether each person has one preferred language, whether there are exactly five, and whether matching languages raises satisfaction. Treat the five languages as a useful vocabulary for talking about needs, not as a diagnosis.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3 mt-4">
+                <a
+                  href="/love-language-test/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/love-language-test/');
+                  }}
+                  className="px-4 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-xs flex items-center gap-1.5 min-h-[38px] border border-purple-200"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 text-purple-600" />
+                  <span>Love Language Test</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-rose-50/40 border border-rose-100 flex flex-col justify-between">
+              <div>
+                <h3 className="text-xs sm:text-sm font-bold text-slate-900 mb-2">The 36 questions</h3>
+                <p className="text-xs text-slate-600 leading-relaxed mb-3">
+                  The 36 questions work differently. They come from a 1997 study by Arthur Aron and colleagues at Stony Brook University, published in Personality and Social Psychology Bulletin, volume 23, issue 4, pages 363-377. Pairs of strangers took turns answering three sets of increasingly personal questions over about 45 minutes, then spent four minutes in silent eye contact, and afterwards they reported feeling noticeably closer than pairs who spent the same time on small talk.
+                </p>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  The questions went viral through Mandy Len Catron&apos;s January 2015 New York Times Modern Love essay, To Fall in Love With Anyone, Do This. The headline promised love, but the study measures closeness, not love: its own scale was felt closeness, and one pair in the study reportedly got married, a footnote the authors included with some ruefulness. The questions are a good date-night exercise precisely because they build closeness through gradual, mutual self-disclosure, and that is what they should be used for.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3 mt-4">
+                <a
+                  href="/crush-calculator/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/crush-calculator/');
+                  }}
+                  className="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs flex items-center gap-1.5 min-h-[38px] border border-rose-200"
+                >
+                  <Heart className="w-3.5 h-3.5 text-rose-600" />
+                  <span>Crush Calculator</span>
+                </a>
+                <a
+                  href="/flames-calculator/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/flames-calculator/');
+                  }}
+                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center gap-1.5 min-h-[38px]"
+                >
+                  <Flame className="w-3.5 h-3.5 text-amber-500" />
+                  <span>Play FLAMES</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Article Section: More Tools on This Site */}
+      <section id="more-tools" className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
+        <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
+          <div className="max-w-3xl">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-display mb-4">
+              More Tools on This Site
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              This site holds more than one way to check a match. Each tool looks at the same question from a different angle, and none of them pretends to measure real love.
+            </p>
+
+            <ul className="space-y-2 mb-6">
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span className="text-xs sm:text-sm text-slate-600 leading-relaxed"><strong>FLAMES calculator:</strong> the classic school game. Write both names, strike out the letters they share, count what is left, then count round F, L, A, M, E, S until one letter remains: Friends, Love, Affection, Marriage, Enemies or Siblings.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span className="text-xs sm:text-sm text-slate-600 leading-relaxed"><strong>Crush calculator:</strong> built for one-sided feelings, so the crush&apos;s name counts twice and the result comes with a six-sign quiz.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span className="text-xs sm:text-sm text-slate-600 leading-relaxed"><strong>Name compatibility:</strong> a two-name check with a Pythagorean and Chaldean toggle, for couples who want the numerology angle.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span className="text-xs sm:text-sm text-slate-600 leading-relaxed"><strong>Friendship calculator:</strong> ages and the meeting place feed the score, with bands from Steadfast Companions to Unbreakable Besties.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span className="text-xs sm:text-sm text-slate-600 leading-relaxed"><strong>Love by date of birth:</strong> a life path and Sun sign reading from two birth dates.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span className="text-xs sm:text-sm text-slate-600 leading-relaxed"><strong>Love language test:</strong> a short quiz that finds your leading love language.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span className="text-xs sm:text-sm text-slate-600 leading-relaxed"><strong>Numerology calculator:</strong> Chaldean and Pythagorean charts from a name or a birth date, with a fortune number.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span className="text-xs sm:text-sm text-slate-600 leading-relaxed"><strong>Birth chart calculator:</strong> a Vedic chart from a birth date, time and place, with planets, houses and dasha periods.</span>
+              </li>
+            </ul>
+
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              FLAMES deserves a closer look, because it is the oldest game on this list. It is a paper-and-pencil game popular among school-aged children, and the S is read as Siblings in the classic game and Soulmates in some modern versions. The answer depends only on the count of letters left after striking the shared ones, so two pairs of names with the same count always get the same word, and the answer repeats every 60 counts.
+            </p>
+
+            <div className="grid grid-cols-2 gap-2 text-xs font-semibold mb-6 max-w-xl">
+              <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200">F = Friends (Dosti)</div>
+              <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200">L = Lovers (Pyaar)</div>
+              <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200">A = Affection (Care)</div>
+              <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200">M = Marriage (Shaadi)</div>
+              <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200">E = Enemies (Nok-Jhok)</div>
+              <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200">S = Siblings (Raksha)</div>
+            </div>
+
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+              The{' '}
+              <a
+                href="/name-compatibility/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/name-compatibility/');
+                }}
+                className="text-rose-600 hover:underline font-semibold"
+              >
+                name compatibility
+              </a>{' '}
+              tool is the natural next step after this page: it takes the same two names and reads them through numerology instead of a hash, so you can compare the two answers side by side and see how much the method matters.
+            </p>
+
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="/flames-calculator/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/flames-calculator/');
+                }}
+                className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs inline-flex items-center gap-2 min-h-[40px]"
+              >
+                <Flame className="w-3.5 h-3.5 fill-white" />
+                <span>Play FLAMES Game Now</span>
+              </a>
+              <a
+                href="/name-compatibility/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/name-compatibility/');
+                }}
+                className="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-bold text-xs inline-flex items-center gap-2 min-h-[40px]"
+              >
+                <span>Check Name Compatibility</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Showcase: Official Love Compatibility Certificate Card */}
       <section className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
+        <div className="rounded-3xl overflow-hidden border border-rose-200/90 bg-gradient-to-br from-rose-50/50 via-white to-pink-50/40 shadow-xl p-6 sm:p-8 md:p-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Certificate Image Frame */}
+            <div className="lg:col-span-5 relative group">
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-amber-200/80 bg-slate-950">
+                <img
+                  src={loveCertificateImage}
+                  alt="Official Love Compatibility Certificate Card generated by CalculateLove"
+                  className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+                <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-amber-500/90 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow-lg flex items-center gap-1.5 backdrop-blur-xs">
+                  <Award className="w-3.5 h-3.5" />
+                  <span>HD Certificate</span>
+                </div>
+              </div>
+              <p className="text-center text-[11px] text-slate-500 mt-2 font-medium italic">
+                Sample preview of your customized Love Compatibility Certificate
+              </p>
+            </div>
+
+            {/* Content */}
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-100/80 text-rose-800 text-xs font-bold border border-rose-200">
+                <Sparkles className="w-3.5 h-3.5 text-rose-600" />
+                <span>Free WhatsApp Status &amp; Instagram Story Card</span>
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display tracking-tight text-balance">
+                Get Your Official Love Compatibility Certificate Card (Free Download)
+              </h2>
+
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                When you use the tool on this page, the result card can be shared straight to WhatsApp or downloaded as a free love certificate card. It carries both names, the overall percentage and the four breakdown bars, and it is made for WhatsApp status and Instagram stories, so sharing takes one tap.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white/80 border border-rose-100 shadow-2xs">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <div className="text-xs">
+                    <strong className="text-slate-900 block font-semibold">Both Names and Your Score</strong>
+                    <span className="text-slate-500 text-[11px]">Both partners&apos; names, the overall percentage and the four breakdown bars on one card.</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white/80 border border-rose-100 shadow-2xs">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <div className="text-xs">
+                    <strong className="text-slate-900 block font-semibold">1080×1350 High Resolution</strong>
+                    <span className="text-slate-500 text-[11px]">Sharp enough for WhatsApp Status and Instagram Stories, with no watermark.</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white/80 border border-rose-100 shadow-2xs">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <div className="text-xs">
+                    <strong className="text-slate-900 block font-semibold">4-Pillar Score Breakdown</strong>
+                    <span className="text-slate-500 text-[11px]">Communication, emotional harmony, passion and longevity, shown as four bars from the same score.</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white/80 border border-rose-100 shadow-2xs">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <div className="text-xs">
+                    <strong className="text-slate-900 block font-semibold">100% Free, No Sign-Up</strong>
+                    <span className="text-slate-500 text-[11px]">No account, no payment and no watermark: the card is free to download and share.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    window.scrollTo({ top: 300, behavior: 'smooth' });
+                  }}
+                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-md shadow-rose-600/20 min-h-[44px]"
+                >
+                  <Heart className="w-4 h-4 fill-white" />
+                  <span>Calculate Love &amp; Get Certificate Now</span>
+                </button>
+
+                <a
+                  href="/love-calculator/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/love-calculator/');
+                  }}
+                  className="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm inline-flex items-center gap-2 min-h-[44px]"
+                >
+                  <span>Explore the Full Calculator</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Article Section: Why Use This Love Calculator, and Why India Loves It */}
+      <section id="why-use-it" className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
         <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-white via-rose-50/20 to-white border border-rose-200/80 shadow-md">
           <div className="max-w-3xl">
             <span className="text-[11px] font-bold text-rose-600 uppercase tracking-wider block mb-2">
               Why Calculate Love
             </span>
             <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-display mb-4">
-              Calculate Love with a Better, Faster, and Private Love Calculator
+              Why Use This Love Calculator, and Why India Loves It
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-              Calculate Love replaces slow, ad-choked calculator websites with a clean, mobile-first experience. Whether you want to calculate love for a lighthearted crush score or explore long-term marriage alignment, our platform provides stable, symmetric calculations with friendly relationship reflections.
+              The tool is free, with no sign-up and no hidden charges. It gives an instant result on any device, and the result card can be shared straight to WhatsApp or downloaded as a free love certificate card. There is nothing to install and nothing to pay for, which is the whole point of a five-second game. The top benefits are simple: free, instant, private and shareable.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-              <div className="space-y-1.5 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
-                <div className="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-xs mb-2">
-                  01
-                </div>
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900">Deterministic Results</h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  The exact same names always return the identical percentage, guaranteeing reproducibility and consistency.
-                </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+              <div className="p-3 rounded-2xl bg-white border border-slate-200/80 shadow-2xs text-center">
+                <span className="block text-xs sm:text-sm font-bold text-rose-600 mb-1">Free</span>
+                <span className="block text-[11px] text-slate-500 leading-relaxed">No sign-up and no hidden charges.</span>
               </div>
-
-              <div className="space-y-1.5 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
-                <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs mb-2">
-                  02
-                </div>
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900">Zero Data Harvesting</h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  All algorithms run in your client browser. We never log or sell names, ages, or dates of birth.
-                </p>
+              <div className="p-3 rounded-2xl bg-white border border-slate-200/80 shadow-2xs text-center">
+                <span className="block text-xs sm:text-sm font-bold text-rose-600 mb-1">Instant</span>
+                <span className="block text-[11px] text-slate-500 leading-relaxed">A result in seconds, on any device.</span>
               </div>
-
-              <div className="space-y-1.5 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
-                <div className="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-xs mb-2">
-                  03
-                </div>
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900">Warm Relationship Advice</h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  Thoughtful reflections celebrating Indian couple culture, tea moments, and healthy open conversations.
-                </p>
+              <div className="p-3 rounded-2xl bg-white border border-slate-200/80 shadow-2xs text-center">
+                <span className="block text-xs sm:text-sm font-bold text-rose-600 mb-1">Private</span>
+                <span className="block text-[11px] text-slate-500 leading-relaxed">No account, no history, nothing stored.</span>
+              </div>
+              <div className="p-3 rounded-2xl bg-white border border-slate-200/80 shadow-2xs text-center">
+                <span className="block text-xs sm:text-sm font-bold text-rose-600 mb-1">Shareable</span>
+                <span className="block text-[11px] text-slate-500 leading-relaxed">One tap to WhatsApp or Instagram.</span>
               </div>
             </div>
+
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              Love calculators are popular in India across arranged and love marriages alike, and they are used by college students, working professionals and couples in cities from Delhi NCR and Mumbai to Jaipur. They are a popular icebreaker on WhatsApp groups and college campuses across India. India is full of different cultures, languages and love stories, and people here are curious about relationships whether the marriage was arranged by families or chosen by the couple. The tool fits both worlds: it is quick enough for a student checking a crush and gentle enough for a couple celebrating an anniversary.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              The site is built for Indian users in small ways too. The result card speaks in Hinglish, with a tagline and a tip in the mix of Hindi and English that friends actually use with each other. The love horoscope is available in English and Hindi, and the kundali tools follow the Vedic tradition that families here already trust.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Love calculator trends today run on sharing, and shareability is built in: the result card is made for WhatsApp status and Instagram stories, so the social media flex takes one tap.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Article Section: Real Calculators vs Fake Clickbait Meters */}
+      <section id="real-vs-fake" className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
+        <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-slate-900 text-white shadow-xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-80 h-80 bg-rose-500/10 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="max-w-3xl relative">
+            <span className="inline-block px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold mb-3 border border-rose-500/30">
+              Real vs Infatuation
+            </span>
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold font-display mb-4 text-balance">
+              Real Calculators vs Fake Clickbait Meters
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+              Not every love meter on the internet is honest. Some promise a 100% accurate result, some claim to read your future, and some ask for a phone number or a payment before they show a score. A real calculator does none of those things.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+              <div className="p-4 rounded-xl bg-white/5 border border-white/10">
+                <ShieldCheck className="w-5 h-5 text-emerald-400 mb-2" />
+                <h3 className="font-bold text-xs text-white mb-1">Says It Is for Fun</h3>
+                <p className="text-[11px] text-slate-400">A real calculator says plainly that the result is for fun, and never claims to predict a marriage or a break-up.</p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-white/5 border border-white/10">
+                <Sparkles className="w-5 h-5 text-amber-400 mb-2" />
+                <h3 className="font-bold text-xs text-white mb-1">Shows the Method</h3>
+                <p className="text-[11px] text-slate-400">The method is written on the page, and the range is stated as 54% to 98%.</p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-white/5 border border-white/10">
+                <Lock className="w-5 h-5 text-rose-400 mb-2" />
+                <h3 className="font-bold text-xs text-white mb-1">No Sign-Up Wall</h3>
+                <p className="text-[11px] text-slate-400">The score appears at once, with no phone number, payment or account asked first.</p>
+              </div>
+            </div>
+
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+              A real calculator says plainly that the result is for fun. It shows the score at once, it explains the method in a sentence or two, and it never asks for personal details beyond the two names. It does not claim to predict a marriage, a break-up or a future, and it does not hide the result behind a sign-up wall.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+              A fake meter does the opposite. It leads with a big accuracy claim, it hides the method, and it uses the result to push a paid reading, a lucky charm or a subscription. The accuracy claim is the clearest tell: since no test exists that could check a love score, a 100% accurate claim cannot be true, and a site making it is selling something other than honesty.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              This site keeps the honest side of that line. The method is written on this page, the range is stated as 54% to 98%, and the result card can be downloaded free as a love certificate. If a score ever feels wrong, the page itself tells you why: the number comes from letters, not from the two people behind them.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Article Section: Is Your Score Private? */}
+      <section id="privacy" className="px-4 sm:px-6 max-w-6xl mx-auto mb-16 sm:mb-20">
+        <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
+          <div className="max-w-3xl">
+            <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-2">
+              Your Privacy
+            </span>
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 font-display mb-4">
+              Is Your Score Private?
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              Your names never leave your device. The whole calculation runs in the browser, nothing is sent to a server, and no result is stored anywhere. There is no account, no sign-up and no history of past checks.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              The site runs no analytics, sets no cookies and stores nothing in localStorage. That was checked against the site&apos;s own code: there are no tracking scripts, no advertising scripts and no network calls from the pages. The contact form is a mailto link, so even a message goes straight to an email address rather than through a server.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              One third-party request does exist, and the site&apos;s privacy policy states it plainly. The pages load display fonts from Google Fonts, so a browser requesting a font file may share its IP address and browser details with Google. The site itself receives nothing from that request, and it promises to update its policy first if cookies, analytics or ads are ever added.
+            </p>
           </div>
         </div>
       </section>
@@ -1303,15 +1645,15 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
             Common Inquiries
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-display">
-            Frequently Asked Questions (Aksar Pooche Jaane Wale Sawaal)
+            Frequently Asked Questions
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Clear answers about our Love Calculator, relationship formulas, and privacy.
+            Clear answers about the tool, how it works, and your privacy.
           </p>
         </div>
 
         <div className="space-y-3">
-          {highVolumeFaqs.map((faq, idx) => {
+          {faqs.map((faq, idx) => {
             const isOpen = openFaq === idx;
             return (
               <div
@@ -1338,6 +1680,21 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* Article Section: Conclusion */}
+      <section id="conclusion" className="px-4 sm:px-6 max-w-4xl mx-auto mb-16 sm:mb-20">
+        <div className="p-6 sm:p-8 rounded-3xl bg-rose-50/50 border border-rose-100 text-center">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-display mb-3">
+            Conclusion
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+            A love calculator is a small, honest pleasure: two names in, one number out, and a reason to talk about the relationship behind the names. This page gives you that number in seconds, explains the rule behind it, shows you what the score bands mean, and points you at the tools that go further, from FLAMES and kundali matching to the five love languages and the 36 questions.
+          </p>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Use the score the way it was built to be used. Share it with the person it names, laugh at it together, and then put the phone down and have the conversation that actually matters. The number is a starting point, not a verdict, and the relationship is built in the hours after the calculation, not in the percentage itself.
+          </p>
         </div>
       </section>
 
