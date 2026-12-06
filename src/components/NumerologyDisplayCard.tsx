@@ -243,7 +243,7 @@ export const NumerologyDisplayCard: React.FC<NumerologyDisplayCardProps> = ({
                 <span>Chaldean vs. Pythagorean Name Numbers</span>
               </h3>
               <p className="text-xs text-slate-500 mb-4">
-                Both classical traditions side by side — Chaldean (sound-based 1-8) and Pythagorean (alphabet order 1-9).
+                Both classical traditions side by side: Chaldean (sound-based 1-8) and Pythagorean (alphabet order 1-9).
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -428,7 +428,7 @@ export const NumerologyDisplayCard: React.FC<NumerologyDisplayCardProps> = ({
             {/* Deep Description */}
             <div className="bg-amber-50/50 border border-amber-200/80 p-5 rounded-2xl mb-8">
               <h4 className="text-sm font-bold text-amber-900 mb-2">
-                Vibration Insight: Number {reading.primaryLuckyNumber} — {reading.mainMeaning.title}
+                Vibration Insight: Number {reading.primaryLuckyNumber}, {reading.mainMeaning.title}
               </h4>
               <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                 {reading.mainMeaning.description}

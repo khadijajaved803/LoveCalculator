@@ -204,7 +204,7 @@ export const NumerologyCalculatorTool: React.FC = () => {
               </h2>
 
               <p className="text-xs sm:text-sm text-purple-100 leading-relaxed font-medium">
-                Calculate your numerology number — free, by name and date of birth, Chaldean or Pythagorean.
+                Calculate your numerology number, free, by name and date of birth, Chaldean or Pythagorean.
               </p>
             </div>
           </div>
@@ -345,12 +345,15 @@ export const NumerologyCalculatorTool: React.FC = () => {
                       onChange={(e) => setMobileNumber(e.target.value)}
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-hidden text-sm transition-all"
                     />
+                    <p className="mt-1.5 text-[11px] text-slate-500">
+                      Enter the 10-digit number without the country code (+91) or a leading 0. Only the digits you type are added.
+                    </p>
                   </div>
 
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1.5">
                       <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                      <span>Your Date of Birth (Optional — for harmony check)</span>
+                      <span>Your Date of Birth (Optional, for harmony check)</span>
                     </label>
                     <input
                       type="date"
@@ -377,6 +380,9 @@ export const NumerologyCalculatorTool: React.FC = () => {
                       onChange={(e) => setVehiclePlate(e.target.value)}
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-hidden text-sm uppercase transition-all"
                     />
+                    <p className="mt-1.5 text-[11px] text-slate-500">
+                      Letters are read by their Chaldean values and every digit is added, as shown in the result.
+                    </p>
                   </div>
 
                   <div>

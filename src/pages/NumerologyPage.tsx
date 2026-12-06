@@ -4,8 +4,8 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { RelatedTools } from '../components/RelatedTools';
 import { RelatedArticles } from '../components/RelatedArticles';
 import { FAQSection } from '../components/FAQSection';
-import { Hash, ArrowRight, ShieldCheck, Compass, Sparkles, BookOpen, Layers, CheckCircle2 } from 'lucide-react';
-import numerologyImage from '../assets/images/numerology_sacred_path_1792219943804.webp';
+import { NumerologyCalculatorTool } from '../components/NumerologyCalculatorTool';
+import { Sparkles, Compass, BookOpen, Hash, Layers, Grid3X3, Type, Phone, CalendarHeart, ShieldCheck } from 'lucide-react';
 import numerologyChartImage from '../assets/images/numerology-chart-wheel.webp';
 import numerologyLettersImage from '../assets/images/numerology-letters-to-numbers.webp';
 
@@ -16,140 +16,50 @@ interface Props {
 export const NumerologyPage: React.FC<Props> = ({ onNavigate }) => {
   const faqs = [
     {
-      question: 'How do numbers influence relationship harmony in a Numerology Love Calculator?',
+      question: 'What is my number?',
       answer:
-        'In classical Pythagorean numerology, single-digit root numbers (1 to 9) represent energetic archetypes and behavioral temperaments. For example, numbers in the same triad (such as the creative 3-6-9 triad) share intuitive resonance, mutual communication ease, and complementary emotional pacing.',
+        'Your main number is your life path number, worked out from your full birth date. Add the digits of the day, month and year, reduce each part to one digit, add the three results and reduce again. If you land on 11, 22 or 33, stop there. Your name gives three more numbers: expression from all the letters, soul urge from the vowels and personality from the consonants.',
     },
     {
-      question: 'How does name numerology work for relationship compatibility?',
+      question: 'How do I calculate my number from my birth date?',
       answer:
-        'In name numerology, each letter of your full name is converted into a number from 1 to 9 according to the Pythagorean alphabet system (A=1, B=2, C=3, up to I=9). Summing these digits reveals your Destiny or Expression number, showing how your social communication and outer personality harmonize with your partner’s name vibration.',
+        'Reduce the day, the month and the year separately to single digits, add the three results, and reduce the total once more. For 14 March 1992, the day is 5, the month is 3 and the year is 3, which adds to 11, a master number. If the total is a single digit from 1 to 9, that is your number.',
     },
     {
-      question: 'What is the difference between Pythagorean numerology and Chaldean numerology?',
+      question: 'What does my life path number mean?',
       answer:
-        'Pythagorean numerology assigns numbers sequentially from 1 to 9 across the Latin alphabet and is the global standard for Western and modern name analysis. Chaldean numerology numbers letters from 1 to 8 based on phonetic sound energy, omitting the number 9 from direct letter assignment as a sacred vibration.',
+        'It is read as the broad direction of your life: the strengths you bring, the lessons you keep meeting and the habit most likely to trip you up. A 1 is read as leadership and independence, a 2 as cooperation and sensitivity, a 5 as freedom and change, and a 9 as compassion and service. The full meanings for all nine numbers are in the table above.',
     },
     {
-      question: 'How do I calculate my Life Path Number for relationship compatibility?',
+      question: 'Which system should I use, Pythagorean or Chaldean?',
       answer:
-        'To find your Life Path Number, add every individual digit of your full date of birth (Day + Month + Year) until reduced to a single digit (1-9) or a Master Number (11, 22, 33). For instance, 15 October 1998 reduces as 1+5 + 1+0 + 1+9+9+8 = 6 + 1 + 27 = 34 -> 3+4 = 7.',
+        'Use Pythagorean if you want the system most Western books and calculators use, and Chaldean if you want the system most Indian numerologists use for names. The two give different numbers for the same name, because their letter charts differ. Pick one, note which one you picked, and stay with it for the whole chart.',
     },
     {
-      question: 'What are the Master Numbers in relationship numerology?',
+      question: 'Can I change my name number?',
       answer:
-        'Master Numbers 11, 22, and 33 carry heightened spiritual and energetic potential. In love numerology, partners with Master Numbers possess intense emotional intuition, requiring empathetic communication and grounded everyday routines.',
+        'You can change the number of the name you go by, by adjusting its spelling so the letters add to a different total. That is called name correction. The expression number from your birth name does not change, because it is tied to the name on the birth record, but the name you use every day is read separately.',
     },
     {
-      question: 'Which numerology system does CalculateLove reference?',
+      question: 'Is it real?',
       answer:
-        'We reference the authentic Pythagorean Life Path system for our date-of-birth tools, which reduces solar calendar dates to single root digits for balanced psychological reflections.',
-    },
-  ];
-
-  const numberVibrations = [
-    {
-      num: 1,
-      archetype: 'The Leader',
-      trait: 'Independent, pioneering, visionary',
-      idealMatches: '3, 5, 7',
-      loveStyle: 'Direct, proactive, seeks a partner who respects personal independence and bold ambitions.',
-    },
-    {
-      num: 2,
-      archetype: 'The Diplomat',
-      trait: 'Sensitive, harmonious, peacemaker',
-      idealMatches: '2, 4, 6, 8',
-      loveStyle: 'Gentle, emotionally attentive, thrives in supportive partnerships with deep emotional security.',
-    },
-    {
-      num: 3,
-      archetype: 'The Expressive',
-      trait: 'Artistic, charismatic, spontaneous',
-      idealMatches: '1, 3, 6, 9',
-      loveStyle: 'Playful, joyful banter, brings social energy, humor, and creative romance to everyday dates.',
-    },
-    {
-      num: 4,
-      archetype: 'The Builder',
-      trait: 'Dependable, structured, practical',
-      idealMatches: '2, 4, 7, 8',
-      loveStyle: 'Loyal, protective, builds solid financial foundations and values long-term commitment.',
-    },
-    {
-      num: 5,
-      archetype: 'The Explorer',
-      trait: 'Free-spirited, dynamic, curious',
-      idealMatches: '1, 3, 5, 7',
-      loveStyle: 'Adventurous, loves spontaneous travel, thrives with an open-minded and adaptable partner.',
-    },
-    {
-      num: 6,
-      archetype: 'The Caretaker',
-      trait: 'Loving, supportive, family-centric',
-      idealMatches: '2, 3, 6, 9',
-      loveStyle: 'Nurturing, creates warm family harmony, highly protective, and prioritizes household peace.',
-    },
-    {
-      num: 7,
-      archetype: 'The Seeker',
-      trait: 'Analytical, reflective, intuitive',
-      idealMatches: '1, 4, 5, 7',
-      loveStyle: 'Thoughtful, values intellectual conversations, and needs meaningful quiet time alongside love.',
-    },
-    {
-      num: 8,
-      archetype: 'The Manifestor',
-      trait: 'Ambitious, resilient, goal-driven',
-      idealMatches: '2, 4, 6, 8',
-      loveStyle: 'Generous, visionary, supportive of partner’s career ambitions, and values shared triumphs.',
-    },
-    {
-      num: 9,
-      archetype: 'The Humanitarian',
-      trait: 'Compassionate, generous, wise',
-      idealMatches: '3, 6, 9',
-      loveStyle: 'Selfless, deeply empathetic, connects over shared human values, artistic passions, and ideals.',
-    },
-  ];
-
-  const triads = [
-    {
-      title: 'The Intellectual & Freedom Triad (1 - 5 - 7)',
-      focus: 'Mind, Curiosity & Personal Liberty',
-      desc: 'Driven by visionary ideas and exploration. Partners in this triad give each other healthy breathing space, enjoy deep debates, and never feel trapped.',
-      badge: 'Vision & Autonomy',
-      color: 'border-indigo-200 bg-indigo-50/50 text-indigo-900',
-    },
-    {
-      title: 'The Practical & Manifesting Triad (2 - 4 - 8)',
-      focus: 'Stability, Security & Dependability',
-      desc: 'The bedrock of lasting long-term partnerships. They excel at managing household finances, nurturing family ties, and creating dependable routines.',
-      badge: 'Grounded Stability',
-      color: 'border-emerald-200 bg-emerald-50/50 text-emerald-900',
-    },
-    {
-      title: 'The Creative & Nurturing Triad (3 - 6 - 9)',
-      focus: 'Emotion, Art & Universal Compassion',
-      desc: 'The heart-centered resonance. They bond through humor, artistic pursuits, hospitality, caring for loved ones, and celebrating every small milestone.',
-      badge: 'Warmth & Creativity',
-      color: 'border-rose-200 bg-rose-50/50 text-rose-900',
+        'As a science, no. No controlled study has shown that birth-date or name numbers reveal character or predict events. As a tool for reflection, many people find it useful, because a number gives words to traits they already sense in themselves. Treat the meanings as prompts for thinking, not as facts about you.',
     },
   ];
 
   const schemaJson = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Numerology Love Calculator & Life Path Compatibility Hub',
+    name: 'Numerology: Your Chart, Numbers and Meanings Explained',
     url: 'https://calculatelove.online/numerology/',
-    description: 'Explore numerology love compatibility, Life Path number resonance, Pythagorean name vibration principles, and numerology chart reading on CalculateLove.',
+    description: 'Numerology turns your birth date and name into numbers 1 to 9. Find your chart, meanings and calculator.',
   };
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
       <SEOHead
-        title="Numerology Love Calculator - Name Numerology"
-        description="Explore numerology, your numerology chart, name numerology vibrations, Life Path numbers 1-9, and birth date harmony principles with CalculateLove."
+        title="Numerology: Chart, Numbers and Meanings | Calculate Love"
+        description="Numerology turns your birth date and name into numbers 1 to 9. Find your chart, meanings and calculator."
         canonicalPath="/numerology/"
         schemaJson={schemaJson}
       />
@@ -162,312 +72,625 @@ export const NumerologyPage: React.FC<Props> = ({ onNavigate }) => {
         onNavigate={onNavigate}
       />
 
+      {/* Hero Header */}
       <div className="text-center max-w-2xl mx-auto mb-10">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-bold mb-3 border border-purple-200">
           <Sparkles className="w-3.5 h-3.5 text-purple-600" />
-          <span>Pythagorean Relationship Mathematics</span>
+          <span>Charts, Numbers and Meanings</span>
         </div>
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight font-display mb-3 text-balance">
-          Numerology & Life Path Compatibility Hub
+          Numerology: Your Chart, Numbers and Meanings Explained
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed text-balance">
-          The mathematical language of dates and names. Discover how birth date numbers, numerical archetypes, and harmonic triads align in romantic relationships — and how your numerology chart pulls them together.
+          Your birth date and your name each hide a single number, and numerology is the practice of finding that number and reading what it is said to mean. Add the digits of a date, or the values of the letters in a name, until one digit from 1 to 9 remains, and that digit becomes a short portrait: a leader, a peacemaker, a builder, a seeker. People have used these readings for more than a century to think about character, timing and relationships. This page explains the whole system in plain words: how the numbers are worked out, what each one is said to mean, which charts and systems exist, and where the honest limits lie.
+        </p>
+        <p className="text-sm sm:text-base text-slate-600 leading-relaxed text-balance mt-3">
+          The practice is simple to describe. You reduce a birth date or a name to a single digit from 1 to 9, and each digit carries a set of traits, a ruling planet and a set of friendly numbers. The sums are exact, but the meanings are read, not measured, so treat the whole system as a mirror for reflection rather than a forecast.
         </p>
       </div>
 
-      {/* Featured Banner with SEO-optimized generated artwork */}
-      <div className="rounded-3xl overflow-hidden border border-purple-200 bg-slate-900 text-white shadow-md mb-8 relative">
-        <div className="grid grid-cols-1 md:grid-cols-2 items-center">
-          <div className="p-8 sm:p-10 space-y-4">
-            <span className="text-xs uppercase tracking-widest text-purple-300 font-semibold flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-purple-300" />
-              <span>Sacred Geometry &amp; Vibration</span>
-            </span>
-            <h2 className="text-xl sm:text-2xl font-bold font-display leading-tight">
-              Life Path Numbers: The Sacred Geometry of Love
+      {/* Calculator Tool */}
+      <section className="mb-14">
+        <NumerologyCalculatorTool />
+      </section>
+
+      <div className="space-y-12">
+
+        {/* Section 1 */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 text-purple-800 text-xs font-bold mb-3 border border-purple-200">
+              <Compass className="w-3.5 h-3.5 text-purple-600" />
+              <span>The Basics</span>
+            </div>
+            <h2 id="what-is-numerology" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              What Is Numerology?
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Every date of birth contains a numerical signature. By reducing birthdays to single root digits (1 to 9), numerology reveals emotional temperament, instinctive communication styles, and natural romantic chemistry.
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Numerology reads a person through numbers. A birth date gives the life path number, a name gives the expression, soul urge and personality numbers, and together they form a chart that is read as a portrait of character and direction. The method behind every one of these numbers is the same: add digits, reduce the total to one digit, and read that digit.
             </p>
-            <div className="pt-2">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The reduction is called digit summing. Take any number, add its digits, and if the result still has two digits, add those again. The date 14 March 1992 becomes 1 + 4 + 0 + 3 + 1 + 9 + 9 + 2, which is 29, then 2 + 9, which is 11.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Most schools stop at 11, 22 and 33 instead of reducing further. These are the master numbers, read as heightened versions of 2, 4 and 6, and written as 11/2, 22/4 and 33/6 so the root stays visible.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A name is reduced the same way, but first each letter is given a value from a letter chart. The full birth name gives the expression number, the vowels alone give the soul urge number, and the consonants alone give the personality number. The birth date gives the life path number and the birthday number. Put the date numbers and the name numbers together and you have a chart, and the chart is what a reader interprets.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              People turn to these readings for a few clear reasons. The first is self-understanding: a number gives words to traits a person already senses in themselves. The second is timing: a personal year number is read as the theme of the twelve months ahead. The third is names and numbers in daily life: choosing a spelling, a mobile number or a vehicle number that adds up to a favoured total.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              None of these uses needs the numbers to be scientifically true to feel useful, and that distinction matters, because the readings are symbolic, not measured. Beginners can start learning by working out two numbers: the life path from the birth date and the expression from the name.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The benefits of numerology are real but narrow. A chart can prompt honest reflection, give a couple a shared language for their differences, and make a decision feel considered rather than rushed. What it cannot do is predict a fixed event, diagnose a problem or replace professional advice.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Read it as a prompt for thinking, and it earns its place. Read it as a verdict, and it overreaches.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 2 */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+              <BookOpen className="w-3.5 h-3.5 text-indigo-600" />
+              <span>History</span>
+            </div>
+            <h2 id="history-of-numerology" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              The History of Numerology
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The name on the system is older than the system itself. Pythagoras of Samos, active around the late sixth century BCE, taught that number underlies all things, and his school treated numbers as principles rather than quantities. What survives comes from followers and later commentators, and none of it describes a letter chart or a life path calculation.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The Stanford Encyclopedia of Philosophy states plainly that Pythagoras did not write any books, so the Pythagorean label on the letter chart is branding from the early 1900s. The modern form of numerology is American and just over a century old, and its real authors are named and dated.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The word itself is young. Its etymology is plain: Latin numerus, meaning number, joined to Greek logia, meaning study. It entered English around 1907, and the letter-to-number chart that most calculators use first appeared in print in 1908, in The Philosophy of Numbers by L. Dow Balliett, a music teacher in Atlantic City. Balliett credited the system to Pythagoras throughout, and her books set out the letter values, the vibration of a name and the reduction to single digits.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Her student Juno Jordan studied the material for decades, founded the California Institute of Numerical Research, and published Numerology: The Romance in Your Name in 1965. Jordan&apos;s four core numbers, Life Path, Expression, Soul Urge and Personality, are the ones nearly every modern calculator still produces, in nearly her wording.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A second system arrived through a different author. Cheiro, the stage name of the Irish palmist William John Warner, published Cheiro&apos;s Book of Numbers in 1926 and popularised the Chaldean letter table, which gives letters values 1 to 8 by sound and never assigns 9 to a letter. Cheiro said he had learned it in India, and the table remains the one most Indian numerologists use for names today. The Chaldean claim to ancient Babylon has no archaeological support; the table as it is used now is a modern transmission, and Cheiro is its author in print.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              India has its own strand, called ank jyotish, the astrology of numbers. It reads the day of birth as the mulank, or root number, and the full date as the bhagyank, or destiny number, and it gives each number 1 to 9 one of the nine planets. That strand is the reason Indian readings talk about Sun, Moon and Mars where Western books talk about leadership, sensitivity and drive. The two strands share the same arithmetic and differ in the language they wrap around it.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The older roots are genuine but thinner than the marketing suggests. Babylonian and Egyptian number lore, Greek letter numerals, the Kabbalah and the Chinese Lo Shu square all treated numbers as meaningful, and the Neopythagorean writer Nicomachus of Gerasa wrote about the character of the numbers one to ten around 100 CE. What did not survive from any of them is the modern calculator: a birth date reduced to a life path, a name reduced to an expression number, and a chart read as a portrait. That is a twentieth-century invention, and knowing its age is the first step to reading it honestly.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 3 */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+              <Hash className="w-3.5 h-3.5 text-rose-600" />
+              <span>The Method</span>
+            </div>
+            <h2 id="how-to-calculate-numerology" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              How to Calculate Your Numerology Numbers
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Every number in the system is made the same way: add, then reduce. The life path number comes from the birth date, and the name numbers come from the letters. Here is the life path, step by step.
+            </p>
+            <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-600 leading-relaxed">
+              <li>Write the full birth date as day, month and year.</li>
+              <li>Reduce the month, the day and the year separately, adding the digits of each until one digit remains, and keep 11, 22 or 33 if you land on one.</li>
+              <li>Add the three results together.</li>
+              <li>Reduce the total the same way, stopping at a single digit or at 11, 22 or 33.</li>
+            </ol>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Take 14 March 1992. The day, 14, becomes 1 + 4, which is 5. The month, March, is 3. The year, 1992, becomes 1 + 9 + 9 + 2, which is 21, then 2 + 1, which is 3.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Add the three results, 5 + 3 + 3, and you get 11. That is a master number, so you stop there and read it as 11/2. A {' '}
               <a
                 href="/love-calculator-by-date-of-birth/"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/love-calculator-by-date-of-birth/');
                 }}
-                className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs transition-colors inline-flex items-center gap-2 shadow-sm"
+                className="text-purple-700 hover:underline font-semibold"
               >
-                <span>Calculate Your Life Path Match</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </div>
-          <div className="h-64 md:h-full aspect-4/3 overflow-hidden bg-slate-950 flex items-center justify-center">
-            <img
-              src={numerologyImage}
-              alt="Sacred geometry numerology wheel with glowing golden numbers 1 to 9 and cosmic celestial nebula"
-              className="w-full h-full object-cover opacity-95 transition-transform duration-500 hover:scale-105"
-              loading="lazy"
-              referrerPolicy="no-referrer"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Featured Banner for Name Numerology */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-purple-50 via-indigo-50 to-pink-50 border border-purple-200 shadow-sm mb-12 flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div className="space-y-2 max-w-lg">
-          <div className="inline-flex items-center gap-1.5 text-purple-700 text-xs font-semibold">
-            <Hash className="w-4 h-4 text-purple-600" />
-            <span>Dedicated Name Numerology Calculator</span>
-          </div>
-          <h2 className="text-lg sm:text-xl font-bold text-slate-900 font-display">
-            Calculate Name Numbers (Pythagorean &amp; Chaldean)
-          </h2>
-          <p className="text-xs text-slate-600 leading-relaxed">
-            Convert both partners&apos; names into vibrational destiny numbers (1-9). Discover expression harmony, soul numbers, and download your couple certificate.
-          </p>
-        </div>
-        <a
-          href="/numerology/name-numerology/"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('/numerology/name-numerology/');
-          }}
-          className="w-full sm:w-auto px-5 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 active:scale-[0.99] text-white font-semibold text-xs transition-colors shrink-0 flex items-center justify-center gap-2 shadow-sm"
-        >
-          <span>Try Name Numerology Tool</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </a>
-      </div>
-
-      {/* Hero Action Card */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm mb-12 flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div className="space-y-2 max-w-lg">
-          <div className="inline-flex items-center gap-1.5 text-rose-600 text-xs font-semibold">
-            <Compass className="w-4 h-4" />
-            <span>Interactive Numerology Love Calculator Available</span>
-          </div>
-          <h2 className="text-lg sm:text-xl font-bold text-slate-900 font-display">
-            Test Your Date of Birth Compatibility Now
-          </h2>
-          <p className="text-xs text-slate-600 leading-relaxed">
-            Enter your birthday and your partner&apos;s birthday to compute your Life Path numbers, check mutual elemental harmony, and download your personalized compatibility certificate.
-          </p>
-        </div>
-        <a
-          href="/love-calculator-by-date-of-birth/"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('/love-calculator-by-date-of-birth/');
-          }}
-          className="w-full sm:w-auto px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white font-semibold text-xs transition-colors shrink-0 flex items-center justify-center gap-2 shadow-sm"
-        >
-          <span>Calculate Birth Numbers</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </a>
-      </div>
-
-      {/* How to Find Your Numerology Number */}
-      <section className="mb-14">
-        <div className="mb-6">
-          <span className="text-xs font-bold text-purple-700 uppercase tracking-wider block mb-1">
-            Your Number, Step by Step
-          </span>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-display">
-            How to Find Your Numerology Number
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Most people arrive here with one question: what is my numerology number? The way to find out is three steps — add the digits of your birth date, reduce them to one, and read the result — and the worked example below follows them once, slowly, so you can copy it.
-          </p>
-        </div>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          If you have ever wondered how do i calculate my numerology number, the method is the one in the example below: write the day, month and year out as digits, add them all together, and keep adding until one digit is left. Learning how to calculate numerology takes about five minutes, and that is the whole method behind a numerology birth date calculator — the same steps sit inside our{' '}
-          <a
-            href="/numerology-calculator/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/numerology-calculator/');
-            }}
-            className="text-purple-700 hover:underline font-semibold"
-          >
-            numerology number calculator
-          </a>
-          {' '}which does the adding for you. This is birthday numerology in its simplest form: one date, one root number.
-        </p>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
-          Here is how to calculate numerology number totals, using 26 July 1994 as the example. Add the digits — 2+6+0+7+1+9+9+4 — and you get 38, then 3+8 gives 11. Eleven is one of the master numbers, so it stays as 11 instead of reducing to 2, and the reading starts there. In 26 date of birth numerology, the day alone gives 8 before the month and year are even added, and a birth date 9 numerology reading always starts with completion and endings.
-        </p>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
-          Two-digit results get the same treatment. Number 16 numerology reduces 16 to 7, number 23 numerology reduces 23 to 5, and the numerology number 10 result is 1. Numerology 12 folds 12 to 3, and 20 and 24 fold to 2 and 6 by the same single step. Every compound number folds back to a single digit, except 11, 22 and 33, which are kept as master numbers. The steps above are how to find numerology number results by hand, and the same three steps are how to find your numerology number whenever you meet a new date — add, reduce, read. If you would rather not add at all, the{' '}
-          <a
-            href="/life-path-calculator/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/life-path-calculator/');
-            }}
-            className="text-purple-700 hover:underline font-semibold"
-          >
-            life path calculator
-          </a>
-          {' '}does the same adding in one click. That single digit is what is numerology number readings are built on, and the archetypes below give the short version of the numerology number meanings once you have your digit.
-        </p>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
-          Two numbers come up more than any others. A numerology number 2 reading points to the diplomat: sensitive, patient, and happiest in a close partnership, and the numerology 2 personality reads the same whether the chart belongs to a woman or a man. A numerology number 9 reading points to the humanitarian: compassionate, wise, and drawn to big causes, and the numerology 9 personality is the one people ask about when they want to know how a relationship matures rather than how it starts. That leaves the question everyone eventually asks: according to numerology which number is best? The honest answer is that no single digit wins, so there is no single best numerology number — the best number as per numerology is the one that fits the person and the question, so a forceful 8 can be the right number for a business and the wrong one for a quiet partnership. The most powerful number in numerology is not a fixed digit either — the powerful numbers in numerology are the ones whose strengths match what you are trying to do — and the luckiest number in numerology is usually one that keeps showing up in your own dates and names. The numerology good numbers are the ones that work for you, not a fixed ranking.
-        </p>
-      </section>
-
-      {/* Reading Your Numerology Chart */}
-      <section className="mb-14">
-        <div className="mb-6">
-          <span className="text-xs font-bold text-purple-700 uppercase tracking-wider block mb-1">
-            Charts &amp; Grids
-          </span>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-display">
-            Reading Your Numerology Chart
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            One number tells you one thing. A chart pulls together all of your numerology numbers in one place, so instead of a single digit you see the whole picture: the life path from your birth date, the destiny number from your name, and the smaller numbers that colour how you come across.
-          </p>
-        </div>
-        <figure className="my-8">
-          <img
-            src={numerologyChartImage}
-            alt="Numerology chart with a 3 by 3 grid of glowing gold numbers 1 to 9 on a deep purple background, titled Your Numerology Chart"
-            width="1200"
-            height="800"
-            loading="lazy"
-            className="w-full rounded-2xl object-cover"
-          />
-          <figcaption className="mt-2 text-center text-xs text-slate-500">
-            A numerology chart pulls your numbers together: the grid at the centre, with each digit doing a different job.
-          </figcaption>
-        </figure>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          Your birth-date digits are placed into the numerology grid, a 3 by 3 square at the heart of the chart, and the filled and empty cells show which energies you lean on easily and which you tend to borrow from the people around you. The numerology number chart at the centre of the reading lists each core number with a line about what it governs — life path for direction, destiny for how you work, soul urge for what you want, and personality for how you come across. Some readers lay the same information out as a numerology table instead of a grid, but the content stays the same: five or six numbers, each doing a different job.
-        </p>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
-          A numerology reading starts from this chart, and a numerology analysis is the reader walking through it line by line: where the numbers agree, where they pull in different directions, and which one is loudest right now. A{' '}
-          <a
-            href="/numerology-calculator/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/numerology-calculator/');
-            }}
-            className="text-purple-700 hover:underline font-semibold"
-          >
-            numerology chart calculator
-          </a>
-          {' '}builds the same picture from your birth date in seconds, and the birth date numerology chart it returns is the same one a reader would draw by hand. The same idea stretches to a single day, too — a numerology calendar reduces one date to one digit, and that digit sets the tone people read for the day.
-        </p>
-      </section>
-
-      {/* The 3 Core Harmony Triads */}
-      <section className="mb-14">
-        <div className="mb-6">
-          <span className="text-xs font-bold text-purple-700 uppercase tracking-wider block mb-1">
-            Numerology Resonance System
-          </span>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-display">
-            The Three Compatibility Triads
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Pythagorean numerology groups numbers into three harmonic triads. When partners belong to the same triad, communication feels effortless.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {triads.map((t, idx) => (
-            <div key={idx} className={`p-5 rounded-2xl border ${t.color} flex flex-col justify-between`}>
-              <div>
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/80 text-[10px] font-bold uppercase tracking-wide mb-2.5 shadow-2xs">
-                  {t.badge}
-                </span>
-                <h3 className="text-sm font-bold text-slate-900 mb-1">{t.title}</h3>
-                <p className="text-[11px] font-semibold text-purple-900/80 mb-2">{t.focus}</p>
-                <p className="text-xs text-slate-600 leading-relaxed">{t.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Archetypes Grid with Dating Profiles */}
-      <section className="mb-14">
-        <div className="mb-6">
-          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-1">
-            Numbers 1 Through 9
-          </span>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-display">
-            Life Path Archetypes in Love & Relationships
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Explore the romantic profile, relationship temperament, and ideal matches for each core root number.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-          {numberVibrations.map((n) => (
-            <div
-              key={n.num}
-              className="p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-purple-300 hover:shadow-xs transition-all space-y-2.5 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-slate-100 pb-2 mb-2">
-                  <div className="flex items-center gap-2">
-                    <span className="w-7 h-7 rounded-lg bg-purple-100 text-purple-700 font-bold font-mono flex items-center justify-center text-xs">
-                      {n.num}
-                    </span>
-                    <span className="font-bold text-slate-900 text-sm">{n.archetype}</span>
-                  </div>
-                  <span className="text-[10px] text-purple-600 font-semibold bg-purple-50 px-2 py-0.5 rounded-full">
-                    Ideal: {n.idealMatches}
-                  </span>
-                </div>
-                <p className="text-[11px] font-medium text-slate-500 mb-1.5">{n.trait}</p>
-                <p className="text-xs text-slate-600 leading-relaxed">{n.loveStyle}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* The Alphabet Chart */}
-      <section className="mb-14">
-        <div className="mb-6">
-          <span className="text-xs font-bold text-purple-700 uppercase tracking-wider block mb-1">
-            Letters &amp; Names
-          </span>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-display">
-            The Alphabet Chart: How Letters Become Numbers
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Names work the same way as birth dates, except the raw material is letters. An alphabet numerology chart turns every letter into a digit, and once the letters have numbers, a name can be added up exactly like a date of birth.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-            <h3 className="text-sm font-bold text-slate-900 mb-3">Pythagorean Letter Values (A–Z)</h3>
-            <div className="space-y-2">
-              {['ABCDEFGHI', 'JKLMNOPQR', 'STUVWXYZ'].map((row) => (
-                <div key={row} className="flex flex-wrap gap-1.5">
-                  {row.split('').map((letter, i) => (
-                    <span
-                      key={letter}
-                      className="px-2 py-1 rounded-lg bg-purple-50 border border-purple-100 font-mono font-bold text-purple-800 text-[11px]"
-                    >
-                      {letter} {(i % 9) + 1}
-                    </span>
-                  ))}
-                </div>
-              ))}
-            </div>
-            <p className="text-[11px] text-slate-500 mt-3">
-              Each row cycles 1 to 9. Chaldean values differ — they run 1 to 8, by sound rather than position.
+                birth date calculator
+              </a>{' '}
+              does the same sums in seconds, and the steps above let you check the arithmetic by hand.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The name numbers use the letter chart instead of the date. Give every letter of the full birth name its value, add them all, and reduce the total. For the name Ravi, R is 9, A is 1, V is 4 and I is 9, which adds to 23, then 2 + 3, which is 5. That 5 is the expression number.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Take only the vowels, A and I, which are 1 and 9, and you get 10, then 1, which is the soul urge number. Take only the consonants, R and V, which are 9 and 4, and you get 13, then 4, which is the personality number. A numerology number calculator shows the same working for any name, including the places where two calculators can disagree about the rules.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              That disagreement is worth knowing about. Two calculators can give different life path numbers for the same birth date, because they add the date in a different order. One method reduces the month, day and year separately and then adds them. The other adds all eight digits of the date in a row.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A test that ran both methods over 35,064 days found they disagreed on 12.8 percent of dates, roughly one person in eight, and every disagreement was about a master number: 11 against 2, 22 against 4, or 33 against 6. For 1, 3, 5, 7, 8 and 9 the two methods never differed. So if your number is a master number, check which method the calculator used before you trust the label.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The birthday number is simpler. It is just the day of the month, reduced to one digit. Born on the 14th, your birthday number is 5.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Born on the 29th, it is 2 + 9, which is 11, and most schools keep it as 11. The birthday number is read as a natural talent, a skill that comes easily, while the life path number is read as the broader direction of the life.
             </p>
           </div>
-          <figure className="mx-auto w-full max-w-[300px]">
+        </section>
+
+        {/* Section 4 */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
+              <Grid3X3 className="w-3.5 h-3.5 text-amber-600" />
+              <span>The Chart</span>
+            </div>
+            <h2 id="numerology-chart" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Your Numerology Chart: The Core Numbers
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A full chart is a set of numbers, not a single one. Each number is worked out from a different input, and each is read as a different layer of the person. The table below is the whole set that most calculators produce.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                <caption className="sr-only">The core numbers of a chart, what each is worked out from and what it is read as</caption>
+                <thead>
+                  <tr className="bg-slate-900 text-white">
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Core number</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Worked out from</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">What it is read as</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-800">Life path</td>
+                    <td className="px-4 py-2 text-slate-700">Full date of birth</td>
+                    <td className="px-4 py-2 text-slate-700">The main theme of the life, the road you tend to walk</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-800">Birthday (Mulank)</td>
+                    <td className="px-4 py-2 text-slate-700">Day of the month</td>
+                    <td className="px-4 py-2 text-slate-700">A natural talent you bring with you</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-800">Bhagyank</td>
+                    <td className="px-4 py-2 text-slate-700">Full date of birth</td>
+                    <td className="px-4 py-2 text-slate-700">The direction life pushes you, the destiny number</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-800">Expression (Destiny)</td>
+                    <td className="px-4 py-2 text-slate-700">Every letter of the birth name</td>
+                    <td className="px-4 py-2 text-slate-700">Your abilities and how you tend to use them</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-800">Soul Urge (Heart&apos;s Desire)</td>
+                    <td className="px-4 py-2 text-slate-700">The vowels of the birth name</td>
+                    <td className="px-4 py-2 text-slate-700">What you want deep down, what motivates you</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-800">Personality</td>
+                    <td className="px-4 py-2 text-slate-700">The consonants of the birth name</td>
+                    <td className="px-4 py-2 text-slate-700">How others see you at first</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-800">Maturity</td>
+                    <td className="px-4 py-2 text-slate-700">Life path plus Expression</td>
+                    <td className="px-4 py-2 text-slate-700">What is said to come out more strongly in the second half of life</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-800">Personal Year</td>
+                    <td className="px-4 py-2 text-slate-700">Birth month, birth day and the calendar year</td>
+                    <td className="px-4 py-2 text-slate-700">The theme of the twelve months ahead</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-800">Karmic Debt</td>
+                    <td className="px-4 py-2 text-slate-700">A sum of 13, 14, 16 or 19 before the last reduction</td>
+                    <td className="px-4 py-2 text-slate-700">A lesson the number is said to carry</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The two date numbers have Indian names that most Indian readers use. Mulank, the root number, also called the radical number, is the day of birth reduced to one digit, and it describes your nature. Bhagyank, the destiny number, is the full date reduced to one digit, and it describes the direction of the life.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              In Western books the same two numbers are called the birthday number and the life path number. The arithmetic is identical; only the names change. When a reader compares mulank and bhagyank, they are asking whether your nature and your direction point the same way.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The three name numbers are a matched set. Expression uses every letter, Soul Urge uses only the vowels, and Personality uses only the consonants. That gives a free cross-check on your arithmetic: expression equals soul urge plus personality before reduction.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              If the two sides do not add up, one of the three sums is wrong. A chart calculator builds the whole set at once from a name and a date, and it is worth using one that prints every step, because a single wrong letter value changes all three name numbers.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Two more numbers sit on the edge of the chart. The maturity number is the life path plus the expression number, reduced, and it is said to grow stronger with age, often becoming noticeable after 35 or 40. The karmic debt numbers are 13, 14, 16 and 19, and they appear when a sum passes through one of those totals before the last reduction.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A life path worked out as 16/7, for example, is read as a 7 that carries a 16, and the 16 is described as a lesson about responsibility and rebuilding. These are twentieth-century additions to the system, not ancient ones, and different schools give them different weight.
+            </p>
+          </div>
+          <figure className="max-w-3xl">
+            <img
+              src={numerologyChartImage}
+              alt="A 3 by 3 grid of glowing gold numbers 1 to 9 on a deep purple background"
+              width="1200"
+              height="800"
+              loading="lazy"
+              className="w-full rounded-2xl object-cover"
+            />
+            <figcaption className="mt-2 text-center text-xs text-slate-500">
+              Your numbers together: the grid at the centre, with each digit doing a different job.
+            </figcaption>
+          </figure>
+        </section>
+
+        {/* Section 5 */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+              <Layers className="w-3.5 h-3.5 text-rose-600" />
+              <span>Numbers 1 to 9</span>
+            </div>
+            <h2 id="numerology-number-meanings" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Numerology Numbers 1 to 9: Meanings and Planets
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Every number from 1 to 9 has a core theme, a ruling planet and a set of traits. In Indian readings each number belongs to one of the nine planets, and the planet&apos;s nature becomes the number&apos;s meaning. The table below gives a brief definition of each number, with its planet and its core theme. Each number is also said to carry hidden powers, a set of strengths that show up under pressure.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                <caption className="sr-only">The numbers 1 to 9 with their Indian planet, Western ruler, core theme, strengths and watch-outs</caption>
+                <thead>
+                  <tr className="bg-slate-900 text-white">
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Number</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Planet (Indian)</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Western ruler</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Core theme</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Strengths</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Watch for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">1</td>
+                    <td className="px-4 py-2 text-slate-700">Sun</td>
+                    <td className="px-4 py-2 text-slate-700">Sun</td>
+                    <td className="px-4 py-2 text-slate-700">The Leader</td>
+                    <td className="px-4 py-2 text-slate-700">Independence, initiative, originality</td>
+                    <td className="px-4 py-2 text-slate-700">Impatience, pride, doing everything alone</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">2</td>
+                    <td className="px-4 py-2 text-slate-700">Moon</td>
+                    <td className="px-4 py-2 text-slate-700">Moon</td>
+                    <td className="px-4 py-2 text-slate-700">The Diplomat</td>
+                    <td className="px-4 py-2 text-slate-700">Sensitivity, cooperation, intuition</td>
+                    <td className="px-4 py-2 text-slate-700">Mood swings, needing reassurance</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">3</td>
+                    <td className="px-4 py-2 text-slate-700">Jupiter</td>
+                    <td className="px-4 py-2 text-slate-700">Jupiter</td>
+                    <td className="px-4 py-2 text-slate-700">The Communicator</td>
+                    <td className="px-4 py-2 text-slate-700">Expression, optimism, teaching</td>
+                    <td className="px-4 py-2 text-slate-700">Scattered energy, leaving things half done</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">4</td>
+                    <td className="px-4 py-2 text-slate-700">Rahu</td>
+                    <td className="px-4 py-2 text-slate-700">Uranus</td>
+                    <td className="px-4 py-2 text-slate-700">The Builder</td>
+                    <td className="px-4 py-2 text-slate-700">Hard work, structure, unconventional thinking</td>
+                    <td className="px-4 py-2 text-slate-700">Rigidity, sudden upheaval</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">5</td>
+                    <td className="px-4 py-2 text-slate-700">Mercury</td>
+                    <td className="px-4 py-2 text-slate-700">Mercury</td>
+                    <td className="px-4 py-2 text-slate-700">The Free Spirit</td>
+                    <td className="px-4 py-2 text-slate-700">Adaptability, curiosity, communication</td>
+                    <td className="px-4 py-2 text-slate-700">Restlessness, trouble committing</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">6</td>
+                    <td className="px-4 py-2 text-slate-700">Venus</td>
+                    <td className="px-4 py-2 text-slate-700">Venus</td>
+                    <td className="px-4 py-2 text-slate-700">The Nurturer</td>
+                    <td className="px-4 py-2 text-slate-700">Care, responsibility, family, beauty</td>
+                    <td className="px-4 py-2 text-slate-700">Worry, taking on too much for others</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">7</td>
+                    <td className="px-4 py-2 text-slate-700">Ketu</td>
+                    <td className="px-4 py-2 text-slate-700">Neptune</td>
+                    <td className="px-4 py-2 text-slate-700">The Seeker</td>
+                    <td className="px-4 py-2 text-slate-700">Introspection, research, spirituality</td>
+                    <td className="px-4 py-2 text-slate-700">Withdrawal, overthinking</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">8</td>
+                    <td className="px-4 py-2 text-slate-700">Saturn</td>
+                    <td className="px-4 py-2 text-slate-700">Saturn</td>
+                    <td className="px-4 py-2 text-slate-700">The Powerhouse</td>
+                    <td className="px-4 py-2 text-slate-700">Discipline, ambition, endurance</td>
+                    <td className="px-4 py-2 text-slate-700">Delay, heaviness, workaholism</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">9</td>
+                    <td className="px-4 py-2 text-slate-700">Mars</td>
+                    <td className="px-4 py-2 text-slate-700">Mars</td>
+                    <td className="px-4 py-2 text-slate-700">The Humanitarian</td>
+                    <td className="px-4 py-2 text-slate-700">Energy, courage, compassion, service</td>
+                    <td className="px-4 py-2 text-slate-700">Temper, burnout, giving too much</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Number 1 is the Sun&apos;s number and the first of the nine. It is read as leadership and independence, the urge to start things and stand on your own feet. Number 2 is the Moon&apos;s number and the opposite pole: sensitivity, cooperation and diplomacy, with moods that change quickly and a deep need for emotional security. The two are often read as a pair, because a chart that holds both a 1 and a 2 is said to balance drive with tact.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Number 9 closes the set and is the most written about of the nine. It is ruled by Mars and read as energy, courage and service to others, with compassion as its core and temper as its edge. Searches for a number 9 female reading usually want the same portrait: compassionate, idealistic and drawn to service, with a strong pull toward causes larger than herself. The same number in a life path is read as the humanitarian, in a name as the idealist, and in a personal year as a time for finishing and clearing out.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The planet column is where the schools part company. Western books give 4 to Uranus and 7 to Neptune, the two planets discovered after the classical seven. Indian readers give 4 to Rahu and 7 to Ketu, the two lunar nodes of Jyotish, because their system has nine planets and no room for Uranus or Neptune. The assignment is a modern adaptation, not a rule found in classical Sanskrit texts, and the traits attached to each number come from Jyotish descriptions of the planets: the Sun as soul and authority, the Moon as mind, Mars as strength, Mercury as speech, Jupiter as knowledge, Venus as desire and Saturn as sorrow.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The same nine planets appear in a {' '}
+              <a
+                href="/birth-chart-calculator/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/birth-chart-calculator/');
+                }}
+                className="text-purple-700 hover:underline font-semibold"
+              >
+                birth chart calculator
+              </a>{' '}
+              , which places them from your birth time and place rather than from a digit sum. That is the difference between the two systems: one reads numbers, the other reads positions. A few readers use both, checking whether the number reading and the chart reading point the same way, and treating agreement as reassurance rather than proof.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Some readers also use their birth-date number for stress relief. The idea is simple: each number is said to recharge in its own way, so a 1 is matched to a brisk walk, a 2 to a long bath, a 3 to laughter with friends and a 7 to quiet time alone. That is a light use of the system, closer to a prompt for self-care than to a reading, and it is honest about what it is.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 6 */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold mb-3 border border-indigo-200">
+              <Layers className="w-3.5 h-3.5 text-indigo-600" />
+              <span>The Systems</span>
+            </div>
+            <h2 id="types-of-numerology" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Types of Numerology Systems
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              There is no single official system. Five systems dominate the books and the calculators, and they disagree more than most readers expect. That disagreement is the first thing to understand about numerology: there is no single official system, so any reading should name the system it used.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                <caption className="sr-only">The five main systems, their letter values, main input and where each is used most</caption>
+                <thead>
+                  <tr className="bg-slate-900 text-white">
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">System</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Letter values</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Main input</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Used most in</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-800">Pythagorean</td>
+                    <td className="px-4 py-2 text-slate-700">1 to 9, in alphabet order</td>
+                    <td className="px-4 py-2 text-slate-700">Full birth name and birth date</td>
+                    <td className="px-4 py-2 text-slate-700">Western books and most online calculators</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-800">Chaldean</td>
+                    <td className="px-4 py-2 text-slate-700">1 to 8, by sound, never 9</td>
+                    <td className="px-4 py-2 text-slate-700">The name you go by</td>
+                    <td className="px-4 py-2 text-slate-700">India, for name readings</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-800">Indian (Vedic)</td>
+                    <td className="px-4 py-2 text-slate-700">1 to 9, each ruled by a planet</td>
+                    <td className="px-4 py-2 text-slate-700">Birth date and name</td>
+                    <td className="px-4 py-2 text-slate-700">India, for mulank and bhagyank</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-800">Lo Shu Grid</td>
+                    <td className="px-4 py-2 text-slate-700">No letters, digits on a 3 by 3 square</td>
+                    <td className="px-4 py-2 text-slate-700">Birth date digits</td>
+                    <td className="px-4 py-2 text-slate-700">India and East Asia, for missing numbers</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-semibold text-slate-800">Kabbalah</td>
+                    <td className="px-4 py-2 text-slate-700">1 to 9, by Hebrew letter values</td>
+                    <td className="px-4 py-2 text-slate-700">Full birth name</td>
+                    <td className="px-4 py-2 text-slate-700">Western esoteric and Kabbalistic readings</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The Pythagorean system is the one most Western books teach. It counts the alphabet in rounds of nine, uses the full birth name and the full birth date, and reads the life path, expression, soul urge and personality numbers. The Chaldean system is the main alternative.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              It assigns letters by sound rather than by alphabet order, runs from 1 to 8, never gives a letter the value 9, and reads the compound number, the two-digit total before the final reduction, as carefully as the single digit. It uses the name you go by every day rather than the birth name, and it is the system most Indian numerologists work with for names.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The two tables give the same name different numbers. F is 6 on the Pythagorean chart but 8 on the Chaldean chart. O is 6 Pythagorean but 7 Chaldean.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A name that adds to 5 on one chart can add to 8 on the other, and the reading changes with it. So the first question to ask of any calculator is which chart it used, and a calculator that does not say is hiding half the method. The Chaldean claim to ancient Babylon has no archaeological support; the table reached English readers through Cheiro in 1926, and Indian numerologists have worked from that lineage since.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The Indian system, ank jyotish, is less about letters and more about the date. It reads the mulank from the day of birth and the bhagyank from the full date, gives each number 1 to 9 one of the nine planets, and compares the result with friendly and unfriendly numbers. It is the system behind most of the birth-date readings in India, and it is the reason a 4 is read through Rahu here and through Uranus in a Western book.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The Lo Shu grid works differently again. It is a 3 by 3 magic square from ancient China, laid out as 4, 9, 2 over 3, 5, 7 over 8, 1, 6, in which every row, column and diagonal adds to 15. You plot the digits of your birth date onto the square, and the cells that stay empty are your missing numbers, read as qualities to build consciously rather than as weaknesses.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A full row is called a plane: the top row is the mental plane, the middle row the emotional plane and the bottom row the practical plane. Repeated digits are read as a quality in surplus, and a digit that appears three times or more is read as an excess to manage.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Angel numbers are a newer offshoot. They are repeating sequences noticed in daily life, 111 on a clock, 444 on a receipt, 11:11 at night, read as personal messages. The idea is modern, not classical, and it sits beside the older systems rather than inside them. It is the part of the tradition most often shared on social media, and the least tied to any calculation.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              All five systems are alphanumeric systems, meaning they turn letters into numbers and then read the numbers. That shared step is what makes them one family, and the different letter tables are what make them disagree. When two readings of the same name conflict, the conflict is usually not an error. It is two systems giving two answers.
+            </p>
+          </div>
+        </section>
+
+        {/* Section 7 */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 text-purple-800 text-xs font-bold mb-3 border border-purple-200">
+              <Type className="w-3.5 h-3.5 text-purple-600" />
+              <span>The Alphabet</span>
+            </div>
+            <h2 id="alphabet-numerology" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              The Alphabet in Numerology: A to Z Chart
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Every name reading starts with an alphabet chart. The a to z chart below gives each letter a value, and the two systems use different charts, so the same name adds up differently on each. Learn the chart you are using before you calculate anything.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The Pythagorean chart counts the alphabet in rounds of nine. A is 1, B is 2, and so on up to I, which is 9. Then J starts again at 1, K is 2, and so on through R at 9, with S beginning the third row.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                <caption className="sr-only">Pythagorean letter values, A to Z</caption>
+                <thead>
+                  <tr className="bg-slate-900 text-white">
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Value</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Letters</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">1</td>
+                    <td className="px-4 py-2 text-slate-700">A, J, S</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">2</td>
+                    <td className="px-4 py-2 text-slate-700">B, K, T</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">3</td>
+                    <td className="px-4 py-2 text-slate-700">C, L, U</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">4</td>
+                    <td className="px-4 py-2 text-slate-700">D, M, V</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">5</td>
+                    <td className="px-4 py-2 text-slate-700">E, N, W</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">6</td>
+                    <td className="px-4 py-2 text-slate-700">F, O, X</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">7</td>
+                    <td className="px-4 py-2 text-slate-700">G, P, Y</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">8</td>
+                    <td className="px-4 py-2 text-slate-700">H, Q, Z</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">9</td>
+                    <td className="px-4 py-2 text-slate-700">I, R</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The Chaldean chart groups letters by sound instead of by alphabet order. It runs from 1 to 8, and no letter is given the value 9, because 9 was held to be sacred and complete. That is the defining feature of the system, and it is not a printing error.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                <caption className="sr-only">Chaldean letter values, A to Z</caption>
+                <thead>
+                  <tr className="bg-slate-900 text-white">
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Value</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Letters</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">1</td>
+                    <td className="px-4 py-2 text-slate-700">A, I, J, Q, Y</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">2</td>
+                    <td className="px-4 py-2 text-slate-700">B, K, R</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">3</td>
+                    <td className="px-4 py-2 text-slate-700">C, G, L, S</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">4</td>
+                    <td className="px-4 py-2 text-slate-700">D, M, T</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">5</td>
+                    <td className="px-4 py-2 text-slate-700">E, H, N, X</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">6</td>
+                    <td className="px-4 py-2 text-slate-700">U, V, W</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">7</td>
+                    <td className="px-4 py-2 text-slate-700">O, Z</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">8</td>
+                    <td className="px-4 py-2 text-slate-700">F, P</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">9</td>
+                    <td className="px-4 py-2 text-slate-700">No letter</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              These alphabet numbers are the raw material for every name reading. Take the name Meera on the Pythagorean chart. M is 4, E is 5, E is 5, R is 9 and A is 1, which adds to 24, then 2 + 4, which is 6.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              That 6 is the expression number. On the Chaldean chart the same name is M 4, E 5, E 5, R 2, A 1, which adds to 17, then 1 + 7, which is 8. One name, two answers, and the difference is the chart, not the arithmetic.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The letter Y is the awkward case. On the Pythagorean chart Y is 7, and most schools count it as a consonant unless it sounds like a vowel, as in Lynn or Yvonne, where it is counted as a vowel for the soul urge number. W is sometimes treated the same way. If a calculator does not say how it handles Y and W, its soul urge and personality numbers can differ from another calculator&apos;s for the same name.
+            </p>
+          </div>
+          <figure className="max-w-3xl">
             <img
               src={numerologyLettersImage}
               alt="Alphabet letters A to Z flowing down into glowing gold numbers 1 to 9 on a deep purple background, titled Letters to Numbers"
@@ -480,225 +703,182 @@ export const NumerologyPage: React.FC<Props> = ({ onNavigate }) => {
               Letters flow into numbers: A to Z, then 1 to 9.
             </figcaption>
           </figure>
-        </div>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-4">
-          The standard chart runs A to Z, and the pattern is easy to hold in your head once you see it: A, J and S share the value 1, B, K and T share 2, and so on through the alphabet, cycling 1 to 9. The numerology alphabet chart most readers use is the Pythagorean one in the table above, and the a to z numerology number table covers every letter. The numerology alphabet numbers run 1 to 9 in that chart. The Chaldean version is older and works differently: the numerology letter values run 1 to 8, each letter valued by its sound rather than its position, and 9 is left out of the letter values altogether as a sacred number. The numerology letters are the same A to Z in both systems — only the values change — and the numerology numbers for letters come from the same 1-to-9 cycle as the birth numbers. Each alphabet number in numerology carries the meaning of its digit, so A, J and S all carry the energy of 1. In India, many people first meet the letter chart as abcd numerology, learned by reciting the alphabet with its numbers.
-        </p>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
-          To find a name number, write the name out, swap each letter for its value, and add — that is how to calculate numerology number for name totals, and it follows the same steps as a birth date. A{' '}
-          <a
-            href="/numerology-calculator/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/numerology-calculator/');
-            }}
-            className="text-purple-700 hover:underline font-semibold"
-          >
-            numerology word calculator
-          </a>
-          {' '}does the swapping for you, and the name total numerology result it gives is the destiny or expression number: the number that describes how you come across to other people. The table above doubles as a name number numerology chart: find each letter, take its value, and add. If you would rather not look letters up one by one, a numerology alphabet number calculator does the swapping for you, and the numerology alphabet number chart it returns is the same table as the one above. Reading a name according to numerology is a way of hearing the sounds you answer to every day, and the name as per numerology carries the same meaning whether it is a full legal name or the short form friends use.
-        </p>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
-          Spelling matters, because every letter changes the total. That is why name spelling numerology comes up whenever someone changes a name after marriage, or shortens one for everyday use: the new spelling gives a new total, and the new total shifts the reading. Run the old spelling and the new one through the{' '}
-          <a
-            href="/numerology/name-numerology/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/numerology/name-numerology/');
-            }}
-            className="text-purple-700 hover:underline font-semibold"
-          >
-            name numerology tool
-          </a>
-          {' '}and you get both totals side by side — a name change numerology free check that takes a minute. The name correction as per numerology tradition is the same idea taken further: small spelling changes chosen so the total lands on a number the person wants to carry. None of that changes who someone is; it changes the number the name adds up to, and the reading follows the number. People often ask for the best numerology number for name totals, and the answer is the same as for birth numbers: the best one is the number whose strengths match what the name has to do — a business name wants a different energy from a pen name, which is where business numerology comes in.
-        </p>
-      </section>
+        </section>
 
-      {/* Numerology Compatibility */}
-      <section className="mb-14">
-        <div className="mb-6">
-          <span className="text-xs font-bold text-purple-700 uppercase tracking-wider block mb-1">
-            Compatibility &amp; Matches
-          </span>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-display">
-            Numerology Compatibility: Checking Two Numbers Together
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Two numbers are checked the same way one number is found: reduce each birth date, then read the pair. To check two people, numerology number compatibility is read from their life path numbers, and the first question is whether they sit in the same triad — the numerology friendly numbers are the ones that share a triad, so 1, 5 and 7 get along, 2, 4 and 8 steady each other, and 3, 6 and 9 warm each other up.
-          </p>
-        </div>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          Beyond the triads, some pairs have their own reputation. The pairs below are the ones people ask about most, laid out the way a numerology compatibility chart would lay them out — one pair per row, with what readers usually say about it.
-        </p>
-        <div className="mt-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm divide-y divide-slate-100 overflow-hidden">
-          <div className="p-4 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
-            <span className="font-bold text-slate-900 text-xs sm:w-64 shrink-0">Numerology 3 and 7 compatibility</span>
-            <span className="text-xs text-slate-600 leading-relaxed">The talker and the thinker. 3 brings the words, 7 brings the depth, and the pair works when 7 gets quiet time alone.</span>
+        {/* Section 8 */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3 border border-amber-200">
+              <Phone className="w-3.5 h-3.5 text-amber-600" />
+              <span>Everyday Numbers</span>
+            </div>
+            <h2 id="numerology-names-mobiles-vehicles" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Numerology for Names, Mobiles and Vehicles
+            </h2>
           </div>
-          <div className="p-4 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
-            <span className="font-bold text-slate-900 text-xs sm:w-64 shrink-0">Numerology 3 and 4 compatibility</span>
-            <span className="text-xs text-slate-600 leading-relaxed">The dreamer and the builder. 3 keeps it light, 4 keeps it standing, and the pair works when 3 respects 4&apos;s routines.</span>
-          </div>
-          <div className="p-4 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
-            <span className="font-bold text-slate-900 text-xs sm:w-64 shrink-0">4 and 8 combination in numerology</span>
-            <span className="text-xs text-slate-600 leading-relaxed">Two builders. Steady, ambitious, and at their best when they share a goal — and at their worst when they compete over one.</span>
-          </div>
-          <div className="p-4 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
-            <span className="font-bold text-slate-900 text-xs sm:w-64 shrink-0">7 and 4 numerology compatibility</span>
-            <span className="text-xs text-slate-600 leading-relaxed">The seeker and the builder. 7 asks why, 4 makes it happen, and the pair works on patience from both sides.</span>
-          </div>
-        </div>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-4">
-          A numerology match is not a yes-or-no verdict. Two numbers that clash on paper can still work when both people know where the friction sits, and two numbers that match can still drift when nobody tends the relationship. The calculator gives the reading; the couple does the work. Number 6 comes up most in marriage questions: a numerology number 6 marriage reading looks at how the caretaker&apos;s need for home and harmony shapes the partnership, and a numerology marriage calculator usually starts there before it touches anything else. Check two birth dates together with the{' '}
-          <a
-            href="/love-calculator-by-date-of-birth/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/love-calculator-by-date-of-birth/');
-            }}
-            className="text-purple-700 hover:underline font-semibold"
-          >
-            numerology compatibility calculator
-          </a>
-          , or take the marriage question further with the{' '}
-          <a
-            href="/love-or-arranged-marriage-calculator/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/love-or-arranged-marriage-calculator/');
-            }}
-            className="text-purple-700 hover:underline font-semibold"
-          >
-            love or arranged marriage tool
-          </a>
-          . The{' '}
-          <a
-            href="/blog/love-compatibility-by-date-of-birth/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/blog/love-compatibility-by-date-of-birth/');
-            }}
-            className="text-purple-700 hover:underline font-semibold"
-          >
-            birthday compatibility guide
-          </a>
-          {' '}walks through that calculation in more detail.
-        </p>
-      </section>
-
-      {/* Phone, Vehicle & Business Numbers */}
-      <section className="mb-14">
-        <div className="mb-6">
-          <span className="text-xs font-bold text-purple-700 uppercase tracking-wider block mb-1">
-            Everyday Numbers
-          </span>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-display">
-            Phone Numbers, Vehicle Numbers &amp; Business Names
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Birth dates and names are not the only numbers people check. Mobile numerology applies the same adding-up to a phone number, and vehicle number numerology does the same for a number plate — the idea being that the numbers you carry every day colour the day you have.
-          </p>
-        </div>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          The phone number numerology reading for a mobile follows the same steps as a birth date: add the digits, reduce, and read the result. A numerology mobile number calculator does the adding in one step, and the result is read the same way a{' '}
-          <a
-            href="/life-path-calculator/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/life-path-calculator/');
-            }}
-            className="text-purple-700 hover:underline font-semibold"
-          >
-            life path number
-          </a>
-          {' '}is read. What counts as the best mobile number as per numerology is the digit whose strengths fit the owner — a 5 for someone who travels and talks all day, a 4 for someone who wants steady routine, a 1 for someone building something of their own. The best mobile number according to numerology is never one fixed digit, and no result can promise luck on its own: the number is a nudge, not a guarantee. People ask about mobile no numerology when they pick a new SIM, and the useful answer is to pick the digit that fits the life, not to chase a &apos;lucky&apos; one. Run the digits through a mobile number calculator numerology tool and the digit comes back in seconds; the reading of it is the part that takes a human.
-        </p>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
-          Vehicle number numerology works the same way: the digits on the plate are added and reduced, and the result is read like any other number. Car number numerology looks at a car through the same method, and the reading people want from it is usually about safety and smooth running rather than speed. The honest version of the answer is the same as for a phone: the number is a habit and a reminder, not a shield — a careful driver in a &apos;difficult&apos; number does better than a careless one in a &apos;lucky&apos; number.
-        </p>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
-          Business numerology takes the same adding-up to names that have to work: a shop, a brand, a company. The best numerology number for business name totals is the one that matches what the business does — an 8 for money and scale, a 3 for talk and creativity, a 6 for care and hospitality — and the total is checked before the name goes on the board.
-        </p>
-      </section>
-
-      {/* Master Numbers Explainer */}
-      <section className="mb-14 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-purple-50/60 to-rose-50/40 border border-purple-200 shadow-2xs">
-        <h2 className="text-lg sm:text-xl font-bold text-slate-900 font-display mb-2 flex items-center gap-2">
-          <Layers className="w-5 h-5 text-purple-600" />
-          <span>Understanding Master Numbers (11, 22, 33) in Love</span>
-        </h2>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-          When birthday digits sum up to 11, 22, or 33, they are often preserved as Master Numbers rather than reduced to single digits. These individuals carry heightened intuition and profound relationship devotion:
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div className="p-3.5 rounded-xl bg-white border border-purple-100 shadow-2xs">
-            <span className="font-bold text-purple-700 block mb-1">Master Number 11: The Intuitive</span>
-            <p className="text-slate-600 text-[11px] leading-relaxed">
-              Highly sensitive with psychic empathy. They sense partner moods instantly and crave emotional vulnerability.
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The same digit-sum method is applied to more than birth dates and names. In India it is routinely applied to a name spelling, a mobile number and a vehicle registration, and the reading is always the same move: add, reduce, compare with your own numbers.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A name spelling is the most common use. The idea is that changing a letter changes the total, so a spelling can be adjusted to reach a chosen number. That practice is called name correction, and it is usually done by adding or dropping a letter, or by doubling one, so the name adds to a total the reader prefers.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The birth name is still read for the expression number, because that number is tied to the name on the birth record, but the name used every day is read on the Chaldean chart for its day-to-day effect. A free app does the same sums on your phone, and it is worth using one that shows the letter values, because a single wrong value changes the total.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A mobile number is reduced by adding all ten digits and reducing to one digit. Take 98765 43210. The digits add to 9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 + 0, which is 45, then 4 + 5, which is 9. That 9 is read through Mars: drive, directness and a certain amount of friction.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The reading is then compared with your own numbers, the mulank and the bhagyank, and the question is whether the phone&apos;s number agrees with yours. The country code is left out, because adding +91 changes the total by 10, which shifts the single digit by one, so two sites can disagree just by counting different digits. That is the single biggest source of disagreement between mobile number calculators.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A vehicle number is read the same way, but a registration mixes letters and digits. Indian plates such as MH 12 AB 4521 are converted by giving each letter its Chaldean value and adding it to the digits. M is 4, H is 5, A is 1 and B is 2, which adds to 12. The digits, 1 + 2 + 4 + 5 + 2 + 1, add to 15.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The total is 27, then 2 + 7, which is 9. Some readers look at the last four digits separately, since that part is the one the owner chooses. Others read only the digits and drop the letters. The two approaches give different totals, so again the method matters more than the answer.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A business name is read the same way as a personal name, and the question is usually whether the name number agrees with the owner&apos;s life path number. A business name that adds to 5 is read as movement and contact, which suits a business that lives on calls and travel, while a 6 is read as care and responsibility, which suits a business built on trust. None of this is a measurement. It is a way of choosing a name with intention, and the value is in the choosing, not in the digit.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The honest limit applies to all four uses. A phone number or a number plate has no effect on luck, safety or success, and no total will make or cost you money. A number you already use, that people already reach you on, is worth more than any digit sum. Treat these readings as a way of thinking about a choice you were already making, not as a verdict on it.
             </p>
           </div>
-          <div className="p-3.5 rounded-xl bg-white border border-purple-100 shadow-2xs">
-            <span className="font-bold text-purple-700 block mb-1">Master Number 22: The Master Builder</span>
-            <p className="text-slate-600 text-[11px] leading-relaxed">
-              Turns romantic dreams into reality. They build enduring security, beautiful homes, and reliable partnership routines.
+        </section>
+
+        {/* Section 9 */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3 border border-rose-200">
+              <CalendarHeart className="w-3.5 h-3.5 text-rose-600" />
+              <span>Predictions and Compatibility</span>
+            </div>
+            <h2 id="numerology-predictions-compatibility" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Numerology Predictions, Compatibility and the Best Number
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Most of the numbers in a chart are fixed for life. The personal year is the exception, and that is exactly why people find it useful: it moves, it only applies to twelve months, and the arithmetic takes about ten seconds.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A personal year number is found from the birth month plus the birth day plus the calendar year, reduced to one digit. The birth year is not used. That is what makes it a moving number rather than a fixed one. Take someone born on 6 May, reading the year 2026.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The month, May, is 5. The day, 6, stays 6. The year, 2026, becomes 2 + 0 + 2 + 6, which is 10, then 1. Add the three, 5 + 6 + 1, and you get 12, then 1 + 2, which is 3.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              So 2026 is a personal year 3, traditionally a year for expression and connection. A numbers prediction for the year ahead is usually just the personal year read as a theme, and that is the honest use of numerology predictions: a theme for the year, not a forecast.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The personal year runs in a nine-year cycle, so the same number returns every nine years. Year 1 is read as beginnings, a time for starting projects and planting seeds. Year 5 is read as change, movement and variety. Year 9 is read as completion, a time for ending things to make room for the next 1.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The cycle is continuous, so a 9 year is always followed by a 1. Some practitioners count the personal year from 1 January, since the calendar year is the number being added. Others count it from the birthday, since the cycle belongs to the person rather than to the calendar.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Compatibility is read by comparing two people&apos;s numbers, usually their life path numbers. The Indian tradition gives each number a set of friendly numbers and a set of unfriendly ones.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full max-w-2xl text-sm border border-slate-200 rounded-2xl overflow-hidden">
+                <caption className="sr-only">Friendly and unfriendly numbers for 1, 2 and 9</caption>
+                <thead>
+                  <tr className="bg-slate-900 text-white">
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Number</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Friendly with</th>
+                    <th scope="col" className="px-4 py-2.5 text-left font-bold">Unfriendly with</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">1</td>
+                    <td className="px-4 py-2 text-slate-700">1, 2, 3, 9</td>
+                    <td className="px-4 py-2 text-slate-700">8</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">2</td>
+                    <td className="px-4 py-2 text-slate-700">1, 2, 3, 5</td>
+                    <td className="px-4 py-2 text-slate-700">8, 9</td>
+                  </tr>
+                  <tr className="border-t border-slate-100 odd:bg-white even:bg-slate-50/60">
+                    <td className="px-4 py-2 font-mono font-bold text-slate-800">9</td>
+                    <td className="px-4 py-2 text-slate-700">1, 3, 5, 9</td>
+                    <td className="px-4 py-2 text-slate-700">4, 8</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The reading is a guide to friction and ease, not a verdict on a relationship, and it is usually read alongside the name numbers, because two people can share a life path and still differ in expression. To find both numbers, run a {' '}
+              <a
+                href="/life-path-calculator/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/life-path-calculator/');
+                }}
+                className="text-purple-700 hover:underline font-semibold"
+              >
+                life path calculator
+              </a>{' '}
+              once for each birth date; it does the sums in seconds.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              There is no single best number. According to the tradition, which number is best depends on what you are asking. A 5 is often called the best number for change, travel and variety. A 6 is often called the best for home, family and responsibility.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A 1 is often called the best for starting a business, and an 8 for building wealth slowly. The question to ask is not which number is best in the abstract, but which number fits the thing you are choosing it for. A number that suits a business name may not suit a mobile number, and a number that suits one person may not suit their partner.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Some sites also publish a number of the day, which is the universal day number worked out from the calendar date. It is a light reading, a theme for the day rather than a personal number, and it is the same for everyone who reads it. It is worth knowing it exists, because it is often confused with the personal day number, which is worked out from your own birth month and day plus the calendar date.
             </p>
           </div>
-          <div className="p-3.5 rounded-xl bg-white border border-purple-100 shadow-2xs">
-            <span className="font-bold text-purple-700 block mb-1">Master Number 33: The Master Teacher</span>
-            <p className="text-slate-600 text-[11px] leading-relaxed">
-              Expresses unconditional love and emotional generosity, uplifting their partner and broader community with compassion.
+        </section>
+
+        {/* Section 10 */}
+        <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold mb-3 border border-emerald-200">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              <span>The Honest Answer</span>
+            </div>
+            <h2 id="is-numerology-real" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
+              Is Numerology Real?
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-4">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The short answer is no, not as a science. No controlled study has ever shown that numerology can reveal character or forecast events, and the little research that has tested the claims directly has come up empty. That does not make the practice worthless. It makes the honest use clear: reflection, not prediction.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The direct tests are few, because the claims are hard to pin down, but the ones that exist are consistent. In a 2017 paper, researcher Jeremy Genovese tested whether birth numbers carry real information by looking at Nobel Prize winners, a group defined by rare achievement, from 1901 to 2010. If birth numbers meant anything, the winners should not have been spread across the numbers one to nine by chance alone.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              They were. The distribution matched chance almost exactly, with a chi-square of 4.92 and a p value of 0.77, and there were no differences between the prize categories either. Genovese concluded that the study provides no positive evidence for the practice.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The closest larger test comes from astrology, which makes the same kind of claim about birth dates. In a double-blind experiment published in Nature in 1985, the physicist Shawn Carlson asked professional astrologers to match people&apos;s birth charts to their results on a standard personality inventory. They did no better than chance, even though the astrologers had agreed the design of the test beforehand. The result is often cited because it is the kind of test the field rarely submits to, and it failed.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              There is also an internal problem. The schools contradict each other at the level of basic bookkeeping. One chart values F at 6 while the other values it at 8.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              One method of adding a birth date gives a life path of 11 and another gives 2 for the same date. A method that gives one person two results cannot be measuring something fixed about them.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              So why do readings feel so accurate? Psychology answered that question in 1948. The psychologist Bertram Forer gave 39 students what they believed was a personal sketch based on a test they had taken a week earlier.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Every student received the same sketch, and they rated it as highly accurate. The effect became known as the Forer effect, or the Barnum effect after the showman P. T. Barnum, and it describes the tendency to accept vague, flattering and broadly true descriptions as uniquely about us. Confirmation bias finishes the job: once a reading has landed, we notice the hits and forget the misses.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              None of this means the numbers are useless. Used honestly, they are a vocabulary for thinking about yourself: a way to name a strength, to notice a habit, to ask a better question about a decision. The test is simple.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              If a reading helps you reflect, keep it. If it tells you what will happen, or what you must do, set it aside. A mirror is useful. A verdict is not.
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* Readings, Predictions & Trust */}
-      <section className="mb-14">
-        <div className="mb-6">
-          <span className="text-xs font-bold text-purple-700 uppercase tracking-wider block mb-1">
-            Readings &amp; Trust
-          </span>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-display">
-            Numerology Readings, Predictions &amp; What to Believe
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            In a numerology reading, someone who knows the numbers walks through your chart with you. A numerology report is that walk written down, and a free numerology report from an app is the printed version of it — the same ground, covered at your own pace.
-          </p>
-        </div>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          When people ask for numerology predictions, they usually mean one thing: the personal year. Your birth date plus the current year reduces to a single digit, and that digit is read as the theme of the year — a 1 year for beginnings, a 9 year for endings, and so on. A free numerology prediction online will give you that digit in seconds, and numbers prediction in general works the same way: reduce the date, read the digit, and treat it as a theme rather than a forecast. The honest limit is worth saying plainly: a prediction names a tendency, not an event.
-        </p>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
-          That is also the answer to the two questions people ask before they spend anything: is numerology true, and is numerology real? As a science, no — no study shows that digits shape events. As a mirror, it is real enough to be useful: the numbers give people language for patterns they already feel, and a good reading leaves someone with a clearer sense of what to do next. Anyone who promises exact dates or guaranteed outcomes is selling certainty, not numerology.
-        </p>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
-          There is more than one system, and they disagree politely. The types of numerology most people meet are Pythagorean, Chaldean, and Indian numerology, which reads the chart alongside Vedic astrology — the indian numerology chart is drawn from the same birth date, but the meanings lean on planets rather than letters alone. Readers look up numerology numbers in tamil and numerology meaning in telugu when they want the chart explained in their own language. Astro numerology sits between the two worlds, tying each number to a planet: the astro numerology chart lists the numerology planet numbers one by one, so 1 belongs to the Sun, 2 to the Moon, and so on.
-        </p>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
-          Most people start with a tool rather than a teacher.{' '}
-          <a
-            href="/numerology-calculator/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/numerology-calculator/');
-            }}
-            className="text-purple-700 hover:underline font-semibold"
-          >
-            Free numerology tools
-          </a>
-          , a numerology app and a numerology online calculator will give you the core numbers without charging, and a numerology check that costs nothing is a fair way to see whether the system speaks to you before you pay for anything. A numerology consultation goes further — a real conversation with a numerology expert about the chart, not just a printout — and numerology software is what most working readers use to draw the chart itself. If you want to go deeper, how to learn numerology comes down to three steps: learn the 1-to-9 meanings, practise reducing dates and names until the adding is automatic, and read charts for friends until the patterns feel familiar.
-        </p>
-      </section>
-
-      {/* Methodology note */}
-      <div className="p-6 rounded-2xl bg-white border border-slate-200 text-xs text-slate-600 leading-relaxed mb-12 shadow-2xs">
-        <h3 className="font-bold text-slate-900 mb-1 flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-600" />
-          <span>Transparent Mathematical Methodology</span>
-        </h3>
-        <p>
-          CalculateLove uses standard Pythagorean numerical reduction. Numerology serves as an empowering psychological mirror to understand natural communication temperaments, rather than fatalistic dogma. Real relationship success thrives on everyday kindness, mutual respect, and intentional emotional presence.
-        </p>
+        </section>
       </div>
 
       <RelatedTools currentToolId="numerology" onNavigate={onNavigate} />

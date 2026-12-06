@@ -4,21 +4,8 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { RelatedTools } from '../components/RelatedTools';
 import { RelatedArticles } from '../components/RelatedArticles';
 import { FAQSection } from '../components/FAQSection';
-import { CalculationLoader } from '../components/CalculationLoader';
 import { generateCardImageBlob } from '../lib/cardImageGenerator';
-import {
-  Hash,
-  Sparkles,
-  RotateCcw,
-  BookOpen,
-  ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
-  Download,
-  MessageCircle,
-} from 'lucide-react';
-import nameBirthDateImage from '../assets/images/name-numerology-name-birth-date.webp';
-import luckyNameImage from '../assets/images/name-numerology-lucky-name.webp';
+import { Hash, RotateCcw, Download, MessageCircle } from 'lucide-react';
 
 interface Props {
   onNavigate: (path: string) => void;
@@ -69,7 +56,7 @@ function calculateRootNumber(str: string, map: Record<string, number>): { root: 
 export const NameNumerologyPage: React.FC<Props> = ({ onNavigate }) => {
   const [name1, setName1] = useState('');
   const [name2, setName2] = useState('');
-  const [system, setSystem] = useState<'pythagorean' | 'chaldean'>('pythagorean');
+  const [system, setSystem] = useState<'pythagorean' | 'chaldean'>('chaldean');
   const [result, setResult] = useState<{
     p1: { name: string; root: number; breakdown: { char: string; val: number }[] };
     p2: { name: string; root: number; breakdown: { char: string; val: number }[] };
@@ -175,59 +162,69 @@ export const NameNumerologyPage: React.FC<Props> = ({ onNavigate }) => {
 
   const faqs = [
     {
-      question: 'How does a name numerology calculator work?',
+      question: 'What is a name numerology calculator?',
       answer:
-        'A name numerology calculator translates each letter of a person’s name into a single numeric vibration according to an ancient numeric key (Pythagorean 1-9 or Chaldean 1-8). The numbers are summed recursively to reveal your Expression or Destiny root number.',
+        'It turns the letters of two names into numbers and adds them up to find each name number, and compares the two. The soul number and the personality number come from the same letters, worked out by hand from the vowels and the consonants, and each number describes a different part of the person the name belongs to.',
     },
     {
-      question: 'What is a Chaldean numerology calculator and how is it calculated?',
+      question: 'Which numerology system does this calculator use?',
       answer:
-        'A Chaldean numerology calculator assigns numbers 1 through 8 based on ancient acoustic sound vibrations. Unlike Pythagorean charts, Chaldean calculations do not assign letters to the number 9 because 9 was historically held as sacred. It reveals deep soul desires and subconscious partnership chemistry.',
+        'It runs both, and Chaldean is the default. In the Chaldean chart each letter has a value from 1 to 8 and no letter is given 9. The Pythagorean chart is the other common system, and it gives letters values from 1 to 9 in alphabetical order. Use the toggle above to switch between them.',
     },
     {
-      question: 'How to calculate name number and numerology name value?',
+      question: 'Should I use my full name or the name I use every day?',
       answer:
-        'To calculate your name number, convert each letter of your first and full name to its corresponding digit using the numerology chart above. Sum all the digits together, and continue adding until a single digit (1 to 9) or Master Number (11, 22, 33) is reached.',
+        'Try both. In the Chaldean system the name people actually call you is the one that counts, so the name you use every day matters most. The Pythagorean system works from the full name as it appears on official papers. The two can give different numbers, so note both.',
     },
     {
-      question: 'What is the difference between Pythagorean and Chaldean numerology?',
+      question: 'What is a good name number?',
       answer:
-        'Pythagorean numerology assigns digits 1 through 9 sequentially across the Latin alphabet (A=1, B=2 ... I=9, J=1). Chaldean numerology assigns digits 1 through 8 based on phonetic vibrational frequency, omitting 9 as a sacred spiritual number.',
+        'There is no bad number. The fit is what counts: a name number that matches the life path number is read as a good fit for that person.',
     },
     {
-      question: 'What does my Name Destiny Number reveal about relationship compatibility?',
+      question: 'Can changing the spelling of my name change my life?',
       answer:
-        'Your Name Destiny Number represents your communicative persona, outward energy, and social interaction style. When two partners share harmonious number vibrations or complementary triads, everyday banter and problem-solving feel effortless.',
+        'A spelling change moves the name number, and the tradition reads the new number as a different energy. It is not magic, and it is not a substitute for effort, but many people feel things move more easily once their name and birth numbers support each other.',
     },
     {
-      question: 'Can name numerology be combined with Date of Birth Life Path numbers?',
+      question: 'Is my name number the same as my destiny number?',
       answer:
-        'Yes! Numerologists frequently analyze both. The Date of Birth Life Path represents your foundational life mission and temperament, while your Name Number reflects your active personality and conversational expression.',
+        'Yes. The destiny number is another name for the name number. Both are the total of every letter in a name, and the number that comes from the date of birth is the life path number, which is a different number and cannot be changed by a name change.',
     },
     {
-      question: 'Can you use a name number calculator for business and brand names?',
+      question: 'Is this calculator free?',
       answer:
-        'Yes. Many entrepreneurs use a business name numerology calculator or company name numerology chart to evaluate brand resonance, marketing luck, and commercial vibration before officially registering a business.',
+        'Yes, completely free. Check your own name, a partner\'s name, a child\'s name or a business name as many times as you like, with no sign-up.',
     },
     {
-      question: 'What is the difference between Soul Urge, Personality, and Expression numbers?',
+      question: 'What is namank?',
       answer:
-        'The Expression (Destiny) number comes from all letters in your name. The Soul Urge (Heart’s Desire) comes exclusively from vowels (A, E, I, O, U), revealing inner spiritual yearnings. The Personality number comes from consonants, representing outward impressions.',
+        'Namank is the name for the name number in Indian numerology. It is the single digit you get by adding the Chaldean values of the letters in a name and reducing the total.',
     },
     {
-      question: 'Is this name numerology calculator free to use?',
+      question: 'Can I check a business name here?',
       answer:
-        'Yes. People often look for a numerology name calculator free of charge, and this one is — a numerology name calculator online that runs in your browser with no sign-up and gives the full breakdown: every letter, its value, and the reduced root number for both names.',
+        'Yes. Enter the business name as the first name and a second name to compare it with, and the calculator gives both numbers. For the full reading, compare it with the owner\'s life path number, as the business section above explains.',
+    },
+    {
+      question: 'Do I need a date of birth to use the calculator?',
+      answer:
+        'No. The calculator finds the name number from the names alone, and it has no date of birth field. For the life path comparison, take the life path number from the life path calculator and read the two numbers side by side; that shows whether the name number supports the birth numbers.',
+    },
+    {
+      question: 'Can name numerology check compatibility between two people?',
+      answer:
+        'Yes, in a limited way. Comparing two name numbers shows whether the two names pull in the same direction, and comparing the life path numbers shows the deeper fit. For a fuller check, use a name compatibility reading, which compares both.',
     },
   ];
 
   const schemaJson = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: 'Name Numerology Calculator – Pythagorean & Chaldean Name Numbers',
+    name: 'Name Numerology Calculator: Chaldean Chart',
     url: 'https://calculatelove.online/numerology/name-numerology/',
     description:
-      'Free name numerology calculator. Calculate Pythagorean and Chaldean name numbers, destiny root vibrations, and couple name compatibility.',
+      'Name numerology calculator: find your name number free with the Chaldean chart, check it by date of birth.',
     applicationCategory: 'EntertainmentApplication',
     operatingSystem: 'All',
   };
@@ -235,8 +232,8 @@ export const NameNumerologyPage: React.FC<Props> = ({ onNavigate }) => {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
       <SEOHead
-        title="Name Numerology Calculator | Pythagorean & Chaldean"
-        description="Use this free name numerology calculator to find your name number. Compare Pythagorean vs Chaldean name vibrations and couple destiny compatibility."
+        title="Name Numerology Calculator: Chaldean Chart | Calculate Love"
+        description="Name numerology calculator: find your name number free with the Chaldean chart, check it by date of birth."
         canonicalPath="/numerology/name-numerology/"
         schemaJson={schemaJson}
       />
@@ -257,10 +254,10 @@ export const NameNumerologyPage: React.FC<Props> = ({ onNavigate }) => {
           <span>Vibrational Sound Mathematics</span>
         </div>
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight font-display mb-3 text-balance">
-          Name Numerology Calculator – Explore Name Numbers
+          Name Numerology Calculator: Find Your Name Number, Soul Number and Personality Number
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed text-balance">
-          Use this free name numerology calculator to convert names into vibrational numbers and compare Pythagorean and Chaldean name totals for couple destiny compatibility.
+          Your name carries a number. In name numerology, every letter of your name has a value, and adding those values gives a single number that is read as the energy of your name. A name numerology calculator does that addition for you in seconds: enter two names and it gives each name number, with the letter values shown, and a compatibility score between the two. The same name also holds two more numbers, the soul number from the vowels and the personality number from the consonants, which the sections below show you how to work out by hand. This page explains how the calculation works, which letter chart it uses, what each number means, and how to check whether your name supports your date of birth.
         </p>
       </div>
 
@@ -474,278 +471,267 @@ export const NameNumerologyPage: React.FC<Props> = ({ onNavigate }) => {
         )}
       </div>
 
-      {/* System Comparison: Pythagorean vs Chaldean */}
-      <section className="bg-white rounded-3xl border border-purple-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12 space-y-10">
-        <div className="max-w-3xl">
-          <span className="text-xs font-bold text-purple-600 uppercase tracking-wider block mb-2">
-            Historical Systems &amp; Vibration
-          </span>
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display mb-3">
-            Pythagorean vs. Chaldean Name Numerology: Calculating Name Number Values
+      {/* Article */}
+      <section className="bg-white rounded-3xl border border-purple-200/90 shadow-sm p-6 sm:p-8 md:p-10 mb-12">
+        <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-8">
+          Type two names in the name numerology calculator above and it gives each name number at once, with the letter values shown, and a compatibility score between the two. To work the same sum out by hand, follow the{' '}
+          <a href="#how-to-calculate-name-number" className="text-purple-600 hover:underline font-semibold">
+            steps below
+          </a>
+          {' '}and check your answer against the Chaldean chart.
+        </p>
+
+        <div className="pt-8 border-t border-purple-100">
+          <h2 id="what-is-name-numerology" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight mb-3">
+            What Is Name Numerology?
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            The tool above is a numerology name calculator that runs both systems. Pick Pythagorean or Chaldean, and it turns every letter of a name into a value, adds them up, and shows the name number. In chaldean name numerology the values follow the sound of each letter rather than its place in the alphabet, which is why the same name can add up differently here than in the Pythagorean table. Worked by hand, the same four steps make a simple name number calculator: write the name, look up each letter in the chart below, add the values, and reduce the total.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
-          <div className="p-5 rounded-2xl bg-purple-50/40 border border-purple-100 space-y-2">
-            <h3 className="font-bold text-slate-900 text-sm">Pythagorean Numerology Name Calculator (Modern Western)</h3>
-            <ul className="text-slate-600 space-y-1.5 list-disc list-inside leading-relaxed">
-              <li>Created by the ancient Greek philosopher Pythagoras.</li>
-              <li>Numbers are assigned sequentially 1 through 9.</li>
-              <li>Standardized worldwide for Latin alphabet name calculations.</li>
-              <li>Focuses on life lessons, destiny expression, and outward communication.</li>
-              <li>Switch the toggle above to Pythagorean to run this page as a pythagorean name calculator.</li>
-            </ul>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-indigo-50/40 border border-indigo-100 space-y-2">
-            <h3 className="font-bold text-slate-900 text-sm">Chaldean Numerology Name Calculator (Ancient Babylonian)</h3>
-            <ul className="text-slate-600 space-y-1.5 list-disc list-inside leading-relaxed">
-              <li>One of the oldest documented metaphysical systems.</li>
-              <li>Numbers are assigned 1 through 8 based on phonetic acoustic vibration.</li>
-              <li>The number 9 is omitted from letter assignment as sacred and divine.</li>
-              <li>Focuses on inner soul desires and subconscious energetic chemistry.</li>
-              <li>Switch the toggle above to Chaldean to run this page as a chaldean name calculator.</li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Master Chart: Number Conversion Reference Table */}
-        <div className="pt-6 border-t border-purple-100">
-          <div className="max-w-3xl mb-4">
-            <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-display mb-2">
-              Name Numerology Chart: Letters to Numbers Reference Guide
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Use this reference table as a numerology name number chart: it shows how each letter converts to its numerical value in both the Pythagorean and Chaldean systems, so you can check the tool's result letter by letter or work a name out by hand. The Chaldean row works as a chaldean name number calculator on its own — look up each letter in the second row and add.
+          <div className="space-y-3">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Name numerology is the practice of turning the letters of a name into numbers and reading the result. Each letter is given a value from a fixed chart, the values are added, and the total is reduced to a single digit from 1 to 9. That digit is the name number, and it is read as the energy the name carries into the world.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Name numerology calculator results are read the same way whether the name belongs to a person, a business or a brand. The calculator only does the arithmetic, and the reading comes from what each number is traditionally said to mean. A name number never proves anything about a person, and it is best used as a prompt for reflection rather than a verdict.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The idea behind the practice is simple. A name is used every day, spoken, written and signed, so the tradition treats it as a vibration that shapes how a person is seen and how they move through life. The date of birth gives the other half of the picture, because it fixes the life path number, which no name change can alter. Together the name number and the life path number make a fuller reading than either one alone.
             </p>
           </div>
+        </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
-              <thead>
-                <tr className="border-b border-purple-200 bg-purple-50/60 text-slate-900 font-bold">
-                  <th className="py-2.5 px-3">System</th>
-                  <th className="py-2.5 px-2 text-center">1</th>
-                  <th className="py-2.5 px-2 text-center">2</th>
-                  <th className="py-2.5 px-2 text-center">3</th>
-                  <th className="py-2.5 px-2 text-center">4</th>
-                  <th className="py-2.5 px-2 text-center">5</th>
-                  <th className="py-2.5 px-2 text-center">6</th>
-                  <th className="py-2.5 px-2 text-center">7</th>
-                  <th className="py-2.5 px-2 text-center">8</th>
-                  <th className="py-2.5 px-2 text-center">9</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-purple-100 text-slate-700">
-                <tr>
-                  <td className="py-2.5 px-3 font-semibold text-purple-900 bg-purple-50/30">Pythagorean</td>
-                  <td className="py-2.5 px-2 text-center font-mono font-medium">A, J, S</td>
-                  <td className="py-2.5 px-2 text-center font-mono font-medium">B, K, T</td>
-                  <td className="py-2.5 px-2 text-center font-mono font-medium">C, L, U</td>
-                  <td className="py-2.5 px-2 text-center font-mono font-medium">D, M, V</td>
-                  <td className="py-2.5 px-2 text-center font-mono font-medium">E, N, W</td>
-                  <td className="py-2.5 px-2 text-center font-mono font-medium">F, O, X</td>
-                  <td className="py-2.5 px-2 text-center font-mono font-medium">G, P, Y</td>
-                  <td className="py-2.5 px-2 text-center font-mono font-medium">H, Q, Z</td>
-                  <td className="py-2.5 px-2 text-center font-mono font-medium">I, R</td>
-                </tr>
-                <tr>
-                  <td className="py-2.5 px-3 font-semibold text-indigo-900 bg-indigo-50/30">Chaldean</td>
-                  <td className="py-2.5 px-2 text-center font-mono font-medium">A, I, J, Q, Y</td>
-                  <td className="py-2.5 px-2 text-center font-mono font-medium">B, K, R</td>
-                  <td className="py-2.5 px-2 text-center font-mono font-medium">C, G, L, S</td>
-                  <td className="py-2.5 px-2 text-center font-mono font-medium">D, M, T</td>
-                  <td className="py-2.5 px-2 text-center font-mono font-medium">E, H, N, X</td>
-                  <td className="py-2.5 px-2 text-center font-mono font-medium">U, V, W</td>
-                  <td className="py-2.5 px-2 text-center font-mono font-medium">O, Z</td>
-                  <td className="py-2.5 px-2 text-center font-mono font-medium">F, P</td>
-                  <td className="py-2.5 px-2 text-center font-mono text-slate-400 italic font-medium">Sacred (None)</td>
-                </tr>
-              </tbody>
-            </table>
+        <div className="pt-8 mt-8 border-t border-purple-100">
+          <h2 id="how-to-calculate-name-number" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight mb-3">
+            How to Calculate Your Name Number
+          </h2>
+          <div className="space-y-3">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The calculation has four steps, and the same four steps work for a first name, a full name or a business name. You only need the letter chart and a pen, or the calculator above. A name numerology calculator does the same four steps instantly, and it shows each step so you can check the arithmetic.
+            </p>
+            <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-600 leading-relaxed">
+              <li>Write the name in English letters, exactly as it is used. Spaces and punctuation are ignored.</li>
+              <li>Give every letter its value from the Chaldean chart below.</li>
+              <li>Add all the values together. That total is the compound number.</li>
+              <li>Add the digits of the compound number until one digit is left. If the total reaches 11, 22 or 33, keep it as a master number.</li>
+            </ol>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Take the name Priya Sharma. In the Chaldean chart, P is 8, R is 2, I is 1, Y is 1 and A is 1, so PRIYA adds to 13. S is 3, H is 5, A is 1, R is 2, M is 4 and A is 1, so SHARMA adds to 16.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The full total is 29, and 2 + 9 gives 11, which is a master number with the root 2. Priya Sharma&apos;s name number is therefore 11, read as 11/2.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The same name also gives the soul number and the personality number. The vowels in Priya Sharma are I, A, A and A, which add to 4, so the soul number is 4. The consonants are P, R, Y, S, H, R and M, which add to 25, and 2 + 5 gives 7, so the personality number is 7.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Add the two together, 4 + 25, and you get 29, the same as the full total. That cross-check catches most arithmetic slips.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Use the name people actually call you. In the Chaldean system the name you are known by is the one that counts, so a nickname you use every day can matter more than the name on your birth certificate. In the Pythagorean system the full name on legal documents is used instead. Try both spellings if you use two names, and note which number each one gives.
+            </p>
           </div>
         </div>
 
-        {/* Step-by-Step: How to Calculate Name Number */}
-        <div className="pt-6 border-t border-purple-100">
-          <div className="max-w-3xl mb-4">
-            <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-display mb-2">
-              How to Calculate Name Numerology: Step-by-Step Guide
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-              Wondering how to find numerology number for your name? This is how to calculate numerology name totals by hand — together the four steps work as a numerology name number calculator you can run on paper:
+        <div className="pt-8 mt-8 border-t border-purple-100">
+          <h2 id="name-numerology-chart" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight mb-3">
+            Name Numerology Chart: The Chaldean Letter Values
+          </h2>
+          <div className="space-y-3">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The name numerology calculator on this page uses the Chaldean chart. Use the toggle above to switch to Pythagorean and see the same name in the other system. It gives every letter a value from 1 to 8, grouped by sound rather than by alphabetical order. Letters that sound alike share a value, so A, I, J, Q and Y are all 1, while F and P are both 8. No letter is given the value 9.
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs">
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-              <span className="w-6 h-6 rounded-full bg-purple-600 text-white font-bold text-[11px] flex items-center justify-center">1</span>
-              <h4 className="font-bold text-slate-900">Write Full Name</h4>
-              <p className="text-slate-600 leading-relaxed">
-                Write down your official birth name or everyday first name in capital letters without punctuation.
-              </p>
+            <div className="overflow-x-auto">
+              <table className="w-full max-w-2xl text-left text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-purple-200 bg-purple-50/60 text-slate-900 font-bold">
+                    <th scope="col" className="py-2.5 px-3">Value</th>
+                    <th scope="col" className="py-2.5 px-3">Letters</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-purple-100 text-slate-700">
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">1</td><td className="py-2.5 px-3">A, I, J, Q, Y</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">2</td><td className="py-2.5 px-3">B, K, R</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">3</td><td className="py-2.5 px-3">C, G, L, S</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">4</td><td className="py-2.5 px-3">D, M, T</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">5</td><td className="py-2.5 px-3">E, H, N, X</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">6</td><td className="py-2.5 px-3">U, V, W</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">7</td><td className="py-2.5 px-3">O, Z</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">8</td><td className="py-2.5 px-3">F, P</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">9</td><td className="py-2.5 px-3">No letter</td></tr>
+                </tbody>
+              </table>
             </div>
-
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-              <span className="w-6 h-6 rounded-full bg-purple-600 text-white font-bold text-[11px] flex items-center justify-center">2</span>
-              <h4 className="font-bold text-slate-900">Assign Numbers</h4>
-              <p className="text-slate-600 leading-relaxed">
-                Match each letter against the Pythagorean (1-9) or Chaldean (1-8) alphabet table.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-              <span className="w-6 h-6 rounded-full bg-purple-600 text-white font-bold text-[11px] flex items-center justify-center">3</span>
-              <h4 className="font-bold text-slate-900">Sum the Values</h4>
-              <p className="text-slate-600 leading-relaxed">
-                Add all individual letter numbers together to obtain a preliminary compound sum.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-              <span className="w-6 h-6 rounded-full bg-purple-600 text-white font-bold text-[11px] flex items-center justify-center">4</span>
-              <h4 className="font-bold text-slate-900">Reduce to Root</h4>
-              <p className="text-slate-600 leading-relaxed">
-                Reduce compound digits until a single root digit (1-9) or Master Number (11, 22, 33) remains.
-              </p>
-            </div>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The 9 is left out on purpose. Cheiro, who set out the table in his Book of Numbers in 1926, wrote that 9 was held sacred, and so no single letter was given it. The number 9 still appears, but only as the result of a calculation, never as the value of a letter.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The table is often called ancient, but the version in use today is Cheiro&apos;s. Cheiro was the pen name of William John Warner, an Irish palmist and astrologer who lived from 1866 to 1936, and he said he had learned the system in India. Babylonian scribes wrote in cuneiform and had no Latin alphabet, so no letter table of this kind survives from Babylon. The name describes a claimed lineage, and the documented record begins with Cheiro&apos;s book.
+            </p>
           </div>
         </div>
 
-        {/* Deep Meaning of Name Numbers 1 to 9 */}
-        <div className="pt-6 border-t border-purple-100">
-          <div className="max-w-3xl mb-6">
-            <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-display mb-2">
-              Name Numbers 1 to 9: Meaning, Personality &amp; Love Energy
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Every name root number carries distinct energetic properties that shape romance, communication, and interpersonal relationships:
+        <div className="pt-8 mt-8 border-t border-purple-100">
+          <h2 id="chaldean-vs-pythagorean" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight mb-3">
+            Chaldean vs Pythagorean Numerology
+          </h2>
+          <div className="space-y-3">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Two letter charts are in common use, and they often give the same name a different number. The Chaldean chart groups letters by sound and runs from 1 to 8. The Pythagorean chart runs through the alphabet in order and gives every letter a value from 1 to 9. That is why a name numerology calculator should always say which chart it uses, because the answer depends on it.
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs">
-            <div className="p-4 rounded-2xl bg-purple-50/30 border border-purple-100 space-y-1.5">
-              <span className="font-mono font-bold text-purple-700 text-sm">Number 1 · The Pioneer</span>
-              <p className="text-slate-600 leading-relaxed">
-                Independent, bold, and ambitious. Brings strong initiative and leadership into romantic partnerships.
-              </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-purple-200 bg-purple-50/60 text-slate-900 font-bold">
+                    <th scope="col" className="py-2.5 px-3"></th>
+                    <th scope="col" className="py-2.5 px-3">Chaldean</th>
+                    <th scope="col" className="py-2.5 px-3">Pythagorean</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-purple-100 text-slate-700">
+                  <tr><td className="py-2.5 px-3 font-semibold text-slate-900">Letter values</td><td className="py-2.5 px-3">1 to 8, no letter is 9</td><td className="py-2.5 px-3">1 to 9</td></tr>
+                  <tr><td className="py-2.5 px-3 font-semibold text-slate-900">How letters get numbers</td><td className="py-2.5 px-3">Grouped by sound</td><td className="py-2.5 px-3">Alphabetical order, restarting after 9</td></tr>
+                  <tr><td className="py-2.5 px-3 font-semibold text-slate-900">Name used</td><td className="py-2.5 px-3">The name people call you</td><td className="py-2.5 px-3">The full name on legal documents</td></tr>
+                  <tr><td className="py-2.5 px-3 font-semibold text-slate-900">Documented origin</td><td className="py-2.5 px-3">Cheiro&apos;s Book of Numbers, 1926</td><td className="py-2.5 px-3">L. Dow Balliett&apos;s book, 1905</td></tr>
+                  <tr><td className="py-2.5 px-3 font-semibold text-slate-900">Most used in</td><td className="py-2.5 px-3">Indian name-number practice</td><td className="py-2.5 px-3">Western books and most calculators</td></tr>
+                </tbody>
+              </table>
             </div>
-
-            <div className="p-4 rounded-2xl bg-purple-50/30 border border-purple-100 space-y-1.5">
-              <span className="font-mono font-bold text-purple-700 text-sm">Number 2 · The Peacemaker</span>
-              <p className="text-slate-600 leading-relaxed">
-                Empathetic, diplomatic, and tender. Prioritizes deep emotional connection, mutual listening, and balance.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-purple-50/30 border border-purple-100 space-y-1.5">
-              <span className="font-mono font-bold text-purple-700 text-sm">Number 3 · The Expresser</span>
-              <p className="text-slate-600 leading-relaxed">
-                Playful, creative, and conversational. Brings vibrant wit, laughter, and uplifting optimism to couples.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-purple-50/30 border border-purple-100 space-y-1.5">
-              <span className="font-mono font-bold text-purple-700 text-sm">Number 4 · The Builder</span>
-              <p className="text-slate-600 leading-relaxed">
-                Loyal, dependable, and grounded. Focuses on security, trustworthy actions, and long-term marital foundations.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-purple-50/30 border border-purple-100 space-y-1.5">
-              <span className="font-mono font-bold text-purple-700 text-sm">Number 5 · The Adventurer</span>
-              <p className="text-slate-600 leading-relaxed">
-                Spontaneous, free-spirited, and passionate. Needs mental stimulation, exciting journeys, and adaptable love.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-purple-50/30 border border-purple-100 space-y-1.5">
-              <span className="font-mono font-bold text-purple-700 text-sm">Number 6 · The Caregiver</span>
-              <p className="text-slate-600 leading-relaxed">
-                Nurturing, family-oriented, and harmonious. Naturally devoted to home comfort, protection, and unconditional support.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-purple-50/30 border border-purple-100 space-y-1.5">
-              <span className="font-mono font-bold text-purple-700 text-sm">Number 7 · The Seeker</span>
-              <p className="text-slate-600 leading-relaxed">
-                Introspective, analytical, and spiritual. Values emotional depth, intellectual connection, and private serenity.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-purple-50/30 border border-purple-100 space-y-1.5">
-              <span className="font-mono font-bold text-purple-700 text-sm">Number 8 · The Achiever</span>
-              <p className="text-slate-600 leading-relaxed">
-                Resilient, authoritative, and goal-driven. Creates material abundance and protective stability for their partner.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-purple-50/30 border border-purple-100 space-y-1.5">
-              <span className="font-mono font-bold text-purple-700 text-sm">Number 9 · The Humanitarian</span>
-              <p className="text-slate-600 leading-relaxed">
-                Compassionate, generous, and idealistic. Seeks profound universal understanding and selfless devotion.
-              </p>
-            </div>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The Pythagorean chart is named after Pythagoras, the Greek thinker of the 6th century BCE, but the table itself is modern. It is the chart printed by L. Dow Balliett in her 1905 book, where she divided the alphabet into nine parts. The two charts agree on only 10 of the 26 letters, A, B, C, D, E, J, K, L, M and N, and differ on the other 16. A calculator that does not say which chart it uses hides half the method.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Rajesh Kumar Sharma shows the gap clearly. In the Pythagorean chart the name totals 68, which reduces to 5. In the Chaldean chart the same name totals 48, which reduces to 3.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              One name, two numbers, and neither is wrong inside its own system. The choice of chart is the choice that matters most.
+            </p>
           </div>
         </div>
 
-        {/* Business & Brand Name Numerology */}
-        <div className="pt-6 border-t border-purple-100">
-          <div className="max-w-3xl mb-4">
-            <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-display mb-2">
-              Business Name Number &amp; Company Numerology Calculator
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
-              Beyond romantic couples, numerology is extensively applied in corporate branding. Founders regularly use a business name numerology calculator or company name numerology chart to calculate business name numerology and ensure favorable brand vibration. The company name numerology calculator on this page is the same tool above: type the company name in as the first name and compare its root number with a second name.
+        <div className="pt-8 mt-8 border-t border-purple-100">
+          <h2 id="three-name-numbers" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight mb-3">
+            Your Three Name Numbers: Destiny, Soul Urge and Personality
+          </h2>
+          <div className="space-y-3">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              One name gives three numbers, because the same letters can be added three different ways. The destiny number uses every letter. The soul urge number uses only the vowels. The personality number uses only the consonants.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-                <h4 className="font-bold text-slate-900">Commercial Magnetism &amp; Numbers</h4>
-                <p className="text-slate-600 leading-relaxed">
-                  Numbers like 1 (leadership and innovation), 5 (marketing and commerce), and 8 (financial prosperity and expansion) are frequently chosen for corporate and enterprise names.
-                </p>
-              </div>
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-                <h4 className="font-bold text-slate-900">Name Correction by Numerology</h4>
-                <p className="text-slate-600 leading-relaxed">
-                  Adding or modifying a letter in a personal or brand name (often called name correction or lucky name numerology) aligns the compound value with prosperous harmonic energies.
-                </p>
-              </div>
-            </div>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Each one reads a different part of the same person. The name numerology calculator gives the destiny number for each name you enter; the soul urge and personality numbers are worked out by hand from the vowel and consonant splits, as the sections below show.
+            </p>
+            <h3 id="destiny-number" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display tracking-tight mt-6 mb-3">
+              Destiny Number (Expression Number)
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The destiny number, also called the expression number, is the sum of all the letters in the name. It is the main number of the name, and it is read as the person&apos;s abilities and the way they operate in the world. For Priya Sharma it is 11/2, a master number with the root 2.
+            </p>
+            <h3 id="soul-urge-number" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display tracking-tight mt-6 mb-3">
+              Soul Urge Number (Heart&apos;s Desire)
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The soul urge number, also called the heart&apos;s desire number, comes from the vowels only. Vowels carry the sound a name is built around, so the tradition reads them as the inner motive, what a person truly wants and often keeps private. It is the quietest of the three numbers, and it often differs from the impression the name gives.
+            </p>
+            <h3 id="personality-number" className="text-lg sm:text-xl font-extrabold text-slate-900 font-display tracking-tight mt-6 mb-3">
+              Personality Number
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The personality number comes from the consonants only. Consonants shape the edges of a name, so the tradition reads them as the outer impression, the first thing strangers notice. For Priya Sharma the consonants add to 25, which reduces to 7, so the personality number is 7.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The letter Y needs care. In the Chaldean system Y is always counted as a consonant, because its value is 1 and it sits with the consonants in the chart. In the Pythagorean system whether Y counts as a vowel depends on where it stands in the word, for example at the end of Mary it sounds like a vowel.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The strict Chaldean rule is that Y is always a consonant, and the vowel-or-consonant rule for Y belongs to the Pythagorean system. If a name has a Y, check which rule the calculator follows before trusting the split.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The three numbers check each other. The vowel total and the consonant total must add back to the full name total, so if they do not, one of the sums is wrong. That single check catches most mistakes, and it is worth doing by hand even when a calculator gives the answer.
+            </p>
           </div>
         </div>
 
-        {/* Name Numerology with Date of Birth */}
-        <div className="pt-6 border-t border-purple-100">
-          <div className="max-w-3xl mb-4">
-            <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-display mb-2">
-              Name Numerology with Date of Birth: Reading the Two Numbers Together
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              A name on its own gives you one number, but most readers check it next to the number from the date of birth, because the two answer different questions. The numerology name number describes how you come across and communicate; the birth-date number describes the longer arc underneath. When the two point the same way, people usually read that as a steady match between personality and direction; when they pull apart, the gap itself is what the reading talks about. A numerology name check starts from the name alone and only brings the birth date in afterwards, so the name reading stays clean.
+        <div className="pt-8 mt-8 border-t border-purple-100">
+          <h2 id="name-number-meanings" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight mb-3">
+            Name Number Meanings 1 to 9
+          </h2>
+          <div className="space-y-3">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Each single digit carries a ruling planet and a set of themes. The table below uses the Indian and Vedic assignment of planets, which is the one most calculators in India follow. Read the number the name numerology calculator gives you against the table below, and read it alongside the soul and personality numbers, not on its own.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-purple-200 bg-purple-50/60 text-slate-900 font-bold">
+                    <th scope="col" className="py-2.5 px-3">Number</th>
+                    <th scope="col" className="py-2.5 px-3">Ruling planet</th>
+                    <th scope="col" className="py-2.5 px-3">Themes</th>
+                    <th scope="col" className="py-2.5 px-3">Watch out for</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-purple-100 text-slate-700">
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">1</td><td className="py-2.5 px-3">Sun</td><td className="py-2.5 px-3">Leadership, independence, originality</td><td className="py-2.5 px-3">Impatience, wanting to do everything alone</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">2</td><td className="py-2.5 px-3">Moon</td><td className="py-2.5 px-3">Sensitivity, cooperation, diplomacy</td><td className="py-2.5 px-3">Overthinking, taking things to heart</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">3</td><td className="py-2.5 px-3">Jupiter</td><td className="py-2.5 px-3">Creativity, expression, optimism</td><td className="py-2.5 px-3">Scattering energy across too many things</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">4</td><td className="py-2.5 px-3">Rahu</td><td className="py-2.5 px-3">Practicality, hard work, original thinking</td><td className="py-2.5 px-3">Rigidity, sudden ups and downs</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">5</td><td className="py-2.5 px-3">Mercury</td><td className="py-2.5 px-3">Adaptability, communication, business sense</td><td className="py-2.5 px-3">Restlessness, starting more than you finish</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">6</td><td className="py-2.5 px-3">Venus</td><td className="py-2.5 px-3">Care, artistry, responsibility, home</td><td className="py-2.5 px-3">Pleasing everyone, forgetting yourself</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">7</td><td className="py-2.5 px-3">Ketu</td><td className="py-2.5 px-3">Intuition, analysis, spirituality</td><td className="py-2.5 px-3">Withdrawing, overthinking alone</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">8</td><td className="py-2.5 px-3">Saturn</td><td className="py-2.5 px-3">Ambition, discipline, patience</td><td className="py-2.5 px-3">Delays, carrying too much alone</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">9</td><td className="py-2.5 px-3">Mars</td><td className="py-2.5 px-3">Courage, compassion, energy</td><td className="py-2.5 px-3">Anger, impatience when things move slowly</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The planets for 4 and 7 differ between traditions. Indian and Vedic practice puts Rahu at 4 and Ketu at 7. Cheiro&apos;s Western assignment puts Uranus at 4 and Neptune at 7.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The letter values are the same in both, so the name number does not change, but the planet named beside it does. If two readings give different planets for the same number, that is usually the reason.
             </p>
           </div>
+        </div>
 
-          <figure className="my-6">
-            <img
-              src={nameBirthDateImage}
-              alt="Name and birth date in numerology: a notebook with the name Elara and numbers under each letter, beside a July calendar page"
-              width="1200"
-              height="800"
-              loading="lazy"
-              className="w-full rounded-2xl object-cover"
-            />
-            <figcaption className="mt-2 text-center text-xs text-slate-500">
-              A name number and a birth-date number read side by side: one from the name, one from the date of birth.
-            </figcaption>
-          </figure>
+        <div className="pt-8 mt-8 border-t border-purple-100">
+          <h2 id="master-numbers" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight mb-3">
+            Master Numbers 11, 22 and 33
+          </h2>
+          <div className="space-y-3">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Three totals are kept whole instead of being reduced. When a calculation lands on 11, 22 or 33, the number is read as it stands, with its root noted beside it: 11/2, 22/4 and 33/6. Each one is read as its root number with extra weight.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The 11 is intuition, the 22 is building on a large scale, and the 33 is care and teaching widened to everyone. A name numerology calculator keeps these three totals whole, so a total of 11 stays 11 instead of reducing to 2.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The rule is a modern convention, not an ancient one. The classical tradition recognises only 11 and 22 as master numbers, and 33 is a later addition. Cheiro himself did not use master numbers at all.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              He read a name total as a compound number from 10 to 52, gave each compound a title and a meaning, and then reduced it to a single digit. A calculator that keeps 11, 22 and 33 is following the modern Pythagorean practice, and a calculator that reduces them is following Cheiro.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The 11 is the most common of the three. Many totals pass through 11 on the way down, while 22 and 33 need a total that lands on them exactly. A total of 29 gives 2 + 9 = 11, so the 11 is kept and read as 11/2.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A total of 38 gives 3 + 8 = 11 in the same way. The 22 and the 33 turn up far less often, which is part of why they carry a stronger reputation.
+            </p>
+          </div>
+        </div>
 
-          <div className="max-w-3xl space-y-3">
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              That is why a numerology name calculator with date of birth is one of the most used combinations on this site: you enter two names above, then check each person's life path number from their birth date and lay the two readings side by side. Running a numerology name calculator for date of birth checks means doing the name reading first, then the birth-date reading, and comparing the two root numbers — the tool on this page only needs the names, so the birth-date side comes from the{' '}
+        <div className="pt-8 mt-8 border-t border-purple-100">
+          <h2 id="name-numerology-by-date-of-birth" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight mb-3">
+            Name Numerology Calculator by Date of Birth
+          </h2>
+          <div className="space-y-3">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A name on its own gives one number. Add a date of birth and the reading gains a second number, the life path number, which comes from adding every digit of the full birth date and reducing it to a single digit. The two numbers are then read side by side: the name number shows how a person presents and works, and the life path number shows the longer direction of the life.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              That is what a name numerology calculator for date of birth is for: it reads the name number next to the life path number. This page&apos;s calculator takes names only, so the life path half comes from the life path calculator, and you read the two numbers side by side yourself.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Enter your name above and the calculator shows its name number. To check the name against the date of birth, take the life path number from the life path calculator and read the two numbers side by side; the comparison is what decides whether the name is working for you. The name number alone cannot answer that question, because it has nothing to be compared against.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              In Indian numerology the name number is called namank, and the life path number is called bhagyank. The birth number, or mulank, is the single digit from the day of birth alone. A full reading reads all three, and it adds the Lo Shu grid, a 3 by 3 square that maps which numbers are present or missing in the birth date, and the personal year number, which shifts each January and places a person in a nine-year cycle.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The life path number is the one number in a chart that a name change can never touch, because it is fixed at birth. To find yours, use the{' '}
               <a
                 href="/life-path-calculator/"
                 onClick={(e) => {
@@ -754,9 +740,35 @@ export const NameNumerologyPage: React.FC<Props> = ({ onNavigate }) => {
                 }}
                 className="text-purple-600 hover:underline font-semibold"
               >
-                Life Path Calculator
+                life path calculator
               </a>
-              {' '}or the{' '}
+              {' '}and compare it with the name number from this page. The comparison is the part of the reading that a name alone cannot give.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The same method is used for more than personal names. A mobile number, a vehicle number or a house number can be added up the same way, and many people check those too. The reading is the same in each case: the number describes the energy attached to the thing, and the question is whether it supports the numbers from the date of birth.
+            </p>
+          </div>
+        </div>
+
+        <div className="pt-8 mt-8 border-t border-purple-100">
+          <h2 id="business-name-numerology" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight mb-3">
+            Business Name Numerology
+          </h2>
+          <div className="space-y-3">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A business name is read with the same three numbers as a personal name. The expression number comes from all the letters and is the main number of the brand. The soul urge number comes from the vowels and shows what drives the business from inside. The personality number comes from the consonants and shows the first impression the name gives customers.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A business name numerology calculator reads a brand name the same way it reads a personal name, and it gives the same name number for it.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Use the public brand name, the name customers see and say, not the legal entity behind it. Legal suffixes such as Pvt Ltd, LLP or Inc are removed before the calculation, unless the suffix is part of the spoken brand. If the legal name and the brand name differ, calculate both and note which energy each one carries. A calculator must state which way it reads the name, because reading it word by word instead of whole changes the compound number.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Sunrise Bakery shows the method. In the Chaldean chart, SUNRISE adds to 25 and BAKERY adds to 13, so the full total is 38, which reduces to the master number 11. A bakery with an 11 name is read as a business that runs on intuition and inspiration, with the root 2 behind it, which suits a business built on care and repeat customers.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Add the owner&apos;s date of birth and the reading gains a second layer. A name that suits the owner&apos;s life path number is read as a business that works with its founder, and a name that clashes with it is read as one that will need more effort to carry. That comparison is the main reason business owners check a name before they register it. For the wider numbers behind a business, the{' '}
               <a
                 href="/numerology-calculator/"
                 onClick={(e) => {
@@ -765,152 +777,83 @@ export const NameNumerologyPage: React.FC<Props> = ({ onNavigate }) => {
                 }}
                 className="text-purple-600 hover:underline font-semibold"
               >
-                Numerology Calculator
+                numerology calculator
               </a>
-              {', '}a name calculator by date of birth that reads both the name and the birthday. If you want to find numerology name by date of birth for a partner, run both readings and compare the root numbers rather than expecting one tool to do both jobs.
+              {' '}gives the life path and birth numbers from the owner&apos;s date of birth, which is the other half of the comparison.
             </p>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              One caution: the two numbers will not always agree, and a mismatch is not a verdict on a relationship. The name number can change — a married name or a name change shifts it — while the birth-date number never moves. So if you check a name numerology calculator by date of birth and the two readings disagree, treat the birth-date number as the fixed point and the name number as the part that moves with how someone lives and presents themselves. The percentage the tool returns is a name numerology compatibility score built from the two root numbers, so read it as a comparison of two people, not a judgement on either one alone.
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Different numbers suit different kinds of work. A 1 name suits a startup or a personal brand that wants to lead. A 3 or a 5 suits a creative agency or a media business. A 4 suits a firm that sells trust and structure, such as a law firm or a finance company.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A 6 or a 33 suits healthcare and education. The number is a tiebreaker between names on a shortlist, not a substitute for market research, trademark checks or a clear offer.
             </p>
           </div>
         </div>
 
-        {/* Lucky Name Numerology */}
-        <div className="pt-6 border-t border-purple-100">
-          <div className="max-w-3xl mb-4">
-            <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-display mb-2">
-              Lucky Name Numerology: What a Lucky Name Number Actually Means
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-6 items-start">
-            <div className="md:col-span-3 space-y-3">
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                A lucky name number is not a promise — it is a preference inside numerology. Some numbers are read as easier to carry: 1 for leading, 5 for selling and moving, 8 for money and standing. So when people look for a lucky name numerology calculator, what they are really asking is which root number lines up with what they want the name to do — a name for a new baby, a stage name, or a business name that needs to sound confident.
-              </p>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                The honest way to use it is backwards from how most people try: decide what the name is for first, then check which numbers suit that purpose, then test the names you actually like. A lucky name calculator only helps if the name still sounds like the person or business it belongs to; a number 8 on a name nobody can pronounce buys nothing. The alphabets matter here too — the same name adds up differently in Pythagorean and Chaldean values, so check the name in both systems before settling.
-              </p>
+        <div className="pt-8 mt-8 border-t border-purple-100">
+          <h2 id="name-correction" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight mb-3">
+            Name Correction: Changing a Spelling to Change the Number
+          </h2>
+          <div className="space-y-3">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Name correction means changing the spelling of a name so that its total moves to a chosen number. The mechanism is plain arithmetic. Add a letter and you add its value to the total. Remove a letter and you subtract it.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Swap a letter and the total shifts by the difference. The sound of the name usually stays the same, but the numbers move. A name numerology calculator makes it easy to compare spellings, because it shows the total for each variant side by side.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full max-w-2xl text-left text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-purple-200 bg-purple-50/60 text-slate-900 font-bold">
+                    <th scope="col" className="py-2.5 px-3">Spelling</th>
+                    <th scope="col" className="py-2.5 px-3">Chaldean total</th>
+                    <th scope="col" className="py-2.5 px-3">Name number</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-purple-100 text-slate-700">
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">AARAV</td><td className="py-2.5 px-3">11</td><td className="py-2.5 px-3">11 (master)</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">ARAV</td><td className="py-2.5 px-3">10</td><td className="py-2.5 px-3">1</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">AARAAV</td><td className="py-2.5 px-3">12</td><td className="py-2.5 px-3">3</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">VIKRAM</td><td className="py-2.5 px-3">16</td><td className="py-2.5 px-3">7</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">VICKRAM</td><td className="py-2.5 px-3">19</td><td className="py-2.5 px-3">1</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">NEHA</td><td className="py-2.5 px-3">16</td><td className="py-2.5 px-3">7</td></tr>
+                  <tr><td className="py-2.5 px-3 font-mono font-medium">NEHAA</td><td className="py-2.5 px-3">17</td><td className="py-2.5 px-3">8</td></tr>
+                </tbody>
+              </table>
             </div>
-            <figure className="md:col-span-2">
-              <img
-                src={luckyNameImage}
-                alt="Lucky name numerology: a glowing golden number 8 among stars with a brass nameplate below"
-                width="800"
-                height="1200"
-                loading="lazy"
-                className="w-full rounded-2xl object-cover"
-              />
-              <figcaption className="mt-2 text-center text-xs text-slate-500">
-                The number 8 is the one most often called lucky — for money, standing, and growth.
-              </figcaption>
-            </figure>
-          </div>
-
-          <div className="max-w-3xl space-y-3 mt-4">
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              For business names the same thinking applies, and it is where lucky business name numerology gets used most: founders test a shortlist of names with a business name calculator, keep the ones whose root number fits the work — 5 for trade and marketing, 8 for finance and growth — and drop the ones that fight it. The calculator above doubles as a numerology business name calculator free to use: type the business name in as the first name and compare its total with a second name. A business name numerology calculator by date of birth goes one step further, checking the company name against the founder's birth-date number as well — the same pairing of name and birth date, applied to a business instead of a couple.
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The examples show how small the change can be. Adding one A to Neha gives Nehaa, and the name number moves from 7 to 8. Adding a C to Vikram gives Vickram, and the number moves from 7 to 1. The spoken name barely changes, which is the point: a correction keeps the name recognisable to friends and family while moving its total.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A correction only counts if the new spelling is used consistently. The tradition reads the name people actually use, so a spelling that appears on one document and nowhere else changes nothing. Use the corrected spelling on documents, in signatures and in introductions, and let people learn it. That is also why a correction is usually a small tweak, an extra letter or a doubled vowel, rather than a new name altogether.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A correction is not always needed. If the current name number already sits comfortably with the birth numbers, the best move is to leave it alone. A correction is worth considering only when the name number and the birth numbers pull in different directions, and even then it is a nudge, not a guarantee. Anyone who promises that a spelling change will change a life is overselling.
             </p>
           </div>
         </div>
 
-        {/* Name Correction in Numerology */}
-        <div className="pt-6 border-t border-purple-100">
-          <div className="max-w-3xl mb-4">
-            <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-display mb-2">
-              Name Correction in Numerology: Changing a Name to Change Its Number
-            </h3>
-          </div>
-          <div className="max-w-3xl space-y-3">
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Name correction is the practice of adjusting a name — usually by adding, dropping, or respelling a letter — so its total lands on a different root number. Behind every numerology name change is the same idea: the name you use every day carries the number, so a new spelling means a new number. A numerology name correction calculator does the checking: type the altered spelling in, see the new total, and try variants until the number you want appears.
+        <div className="pt-8 mt-8 border-t border-purple-100">
+          <h2 id="is-your-name-lucky" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 font-display tracking-tight mb-3">
+            Is Your Name Lucky?
+          </h2>
+          <div className="space-y-3">
+            <p className="text-sm text-slate-600 leading-relaxed">
+              There is no single lucky number. What counts is whether the name number supports the numbers from the date of birth. A name number that matches the life path number, or that shares its ruling planet, is read as lucky for that person. The same name number can be lucky for one person and unhelpful for another, because the birth numbers differ.
             </p>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Most corrections are small: an extra 'a' at the end, a 'y' swapped in for an 'i', a middle name added or dropped. The spelling still has to be usable — a corrected name that nobody spells right will keep being written the old way, which defeats the point. And the change is only as real as the belief behind it: numerology treats the name you actually use, every day, as the one that counts, so a correction written on paper but never spoken changes nothing.
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A lucky name numerology check therefore needs both pieces: the name and the date of birth. Enter two names above and you get each name number and a compatibility score between them. For the date of birth half, take the life path number from the life path calculator and read it next to the name number; that comparison is what decides whether the name is working for you.
             </p>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              A free numerology name correction takes a few minutes here: run the current spelling, note the number, then run the corrected spelling as a second name and compare. If you are weighing a new spelling, run it through the tool as a numerology name change calculator first — type the spelling you are considering and see its number before you start using it. If you want a second opinion, a numerology name correction online free of charge works the same way; what matters is testing the exact spelling you would actually use, letter by letter, in both the Pythagorean and Chaldean systems, because a spelling that fixes the number in one system can break it in the other.
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Use the name numerology calculator above to run the name check, and read the life path comparison rather than the single number. That comparison is the real question behind every lucky name search.
             </p>
-          </div>
-        </div>
-
-        {/* Namank and Name Numerology in India */}
-        <div className="pt-6 border-t border-purple-100">
-          <div className="max-w-3xl mb-4">
-            <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-display mb-2">
-              Namank and Name Numerology in India
-            </h3>
-          </div>
-          <div className="max-w-3xl space-y-3">
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              In India the same practice often goes by the name Namank — the number of a name, worked out from its letters. A namank calculator adds the letter values and reduces them to a root number, exactly as the tool on this page does. An indian numerology name calculator works from the same arithmetic, and Indian readers often weigh its result against the birth chart as well as the name alone, in the Vedic way of reading, while this page keeps the reading to the name itself.
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The letters of a name also carry their own luck in the tradition. The first letter of a name is sometimes read on its own, because it sets the tone of the whole name, and a name that begins with a letter whose value matches the life path number is read as a good start. This is a small detail beside the full total, but it is the reason some people care more about the first letter than about the rest.
             </p>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              If you grew up with the term, you can use this page the same way: type the name in Latin letters, pick a system, and read the root number. Wondering how to calculate namank for a numerology name in Tamil or Hindi? Transliterate it into Latin letters first, because the calculator works from the Latin alphabet — the letters A to Z and their values in the chart above. The number you get belongs to the transliterated spelling, so keep the spelling consistent every time you check it.
-            </p>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              That is also why searches for a name numerology calculator in Tamil or a name numerology calculator in Hindi lead here: the practice is the same, only the language of the name changes. The tool itself stays in English and the Latin alphabet, and the reading it gives — the root number, the breakdown, and the compatibility between two names — works the same way whatever language the name comes from.
+            <p className="text-sm text-slate-600 leading-relaxed">
+              If the name number and the birth numbers do not support each other, the usual next step is a spelling correction, not a new name. A small change to the spelling can move the name number to one that supports the birth numbers, and the correction section above shows how. That is the practical use of a lucky name check: it points to the smallest change that brings the numbers into line.
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* Internal Linking: Hubs & DOB */}
-      <section className="bg-purple-50/50 rounded-3xl border border-purple-200/80 p-6 sm:p-8 mb-12">
-        <h2 className="text-lg sm:text-xl font-bold text-slate-900 font-display mb-2">
-          Compare with Date of Birth Compatibility
-        </h2>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-          While Name Numerology evaluates active communication, your Date of Birth reveals your lifelong Life Path number triad (1-9):
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <a
-            href="/love-calculator-by-date-of-birth/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/love-calculator-by-date-of-birth/');
-            }}
-            className="p-4 rounded-2xl bg-white border border-purple-200 text-left hover:border-purple-300 transition-colors shadow-2xs group"
-          >
-            <span className="text-xs font-bold text-purple-600 group-hover:text-purple-700 block mb-1">
-              DOB Life Path Calculator →
-            </span>
-            <p className="text-[11px] text-slate-500 leading-relaxed">
-              Compute your Life Path number and check Pythagorean triad compatibility.
-            </p>
-          </a>
-
-          <a
-            href="/numerology/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/numerology/');
-            }}
-            className="p-4 rounded-2xl bg-white border border-purple-200 text-left hover:border-purple-300 transition-colors shadow-2xs group"
-          >
-            <span className="text-xs font-bold text-purple-600 group-hover:text-purple-700 block mb-1">
-              Numerology Hub &amp; Triads →
-            </span>
-            <p className="text-[11px] text-slate-500 leading-relaxed">
-              Read in-depth guides on numbers 1-9 archetypes and Master Numbers (11, 22, 33).
-            </p>
-          </a>
-
-          <a
-            href="/love-calculator/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/love-calculator/');
-            }}
-            className="p-4 rounded-2xl bg-white border border-purple-200 text-left hover:border-purple-300 transition-colors shadow-2xs group"
-          >
-            <span className="text-xs font-bold text-purple-600 group-hover:text-purple-700 block mb-1">
-              True Love Calculator →
-            </span>
-            <p className="text-[11px] text-slate-500 leading-relaxed">
-              Our 4-pillar true love percentage tool with downloadable certificate.
-            </p>
-          </a>
         </div>
       </section>
 
